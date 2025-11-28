@@ -24,6 +24,7 @@ export default function Home({ isloading }) {
         localStorage.setItem("favorites", JSON.stringify(favorites));
     }, [favorites]);
     const toggleFavorite = (id) => {
+
         setFavorites(prev => ({
             ...prev,
             [id]: !prev[id]
@@ -41,7 +42,6 @@ export default function Home({ isloading }) {
             <Skeleton width="285px" height="45px" borderRadius="6px" />
         </div>
     );
-
     const slides = [
         {
             type: 'content',
@@ -387,8 +387,8 @@ export default function Home({ isloading }) {
                     <Skeleton width="100%" height="400px" borderRadius="16px" />
                 ) : (
                     <div className='px-2 my-10'>
-                        <div className='w-full flex justify-center items-center h-[440px] rounded-2xl bg-gray-100 overflow-hidden hover:scale-500 transition-all duration-500'>
-                            <div className='px-5 flex gap-3 transform transition-all duration-500 hover:scale-105 justify-center h-[100%] items-center '>
+                        <div className='w-full flex justify-center items-center h-[440px] rounded-2xl bg-gray-100 overflow-hidden transition-all duration-500'>
+                            <div className='px-5 flex gap-3 transform transition-all duration-500  justify-center h-[100%] items-center '>
                                 <img className='h-[198px] object-cover cursor-pointer' src="/marketing.png" alt="Ultra Market" />
                                 <div>
                                     <h1 className='text-3xl font-semibold mb-3 text-[#004aad]'>ULTRA MARKET-texnologiya va zamonaviy mahsulotlar qulay dukon!</h1>

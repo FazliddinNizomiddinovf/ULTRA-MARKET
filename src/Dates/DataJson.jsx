@@ -1184,13 +1184,13 @@ const watch = [
     },
     {
         "id": 119,
-        "title": "",
-        "price": "",
-        "oyprice": "",
-        "key": "Quloqchin",
-        "category": "Quloqchin",
-        "img": "",
-        "imgs": ["", "", "", ""]
+        "title": "Smartfon Xiaomi Poco X7 PRO 5G 6000 mA/h 90W 12/512 GB gacha, Dimensity 8400-Ultra Face ID",
+        "price": "4 360 020 so'm",
+        "oyprice": "1 532 023 so'm/oyiga",
+        "key": "Poco",
+        "category": "Smartfon",
+        "img": "https://images.uzum.uz/d3to38dsp2tj49o6jqt0/original.jpg",
+        "imgs": ["https://images.uzum.uz/d3to38dsp2tj49o6jqt0/original.jpg", "	https://images.uzum.uz/d0o6a9q7s4fo7mqajhbg/original.jpg", "https://images.uzum.uz/d0o6a9r3uvph509vh4ug/original.jpg", "https://images.uzum.uz/d0o6a9r3uvph509vh4v0/original.jpg"]
     },
     {
         "id": 120,
@@ -1198,7 +1198,7 @@ const watch = [
         "price": "",
         "oyprice": "",
         "key": "Quloqchin",
-        "category": "Quloqchin",
+        "category": "Smartfon",
         "img": "",
         "imgs": ["", "", "", ""]
     },
@@ -1208,7 +1208,7 @@ const watch = [
         "price": "",
         "oyprice": "",
         "key": "Quloqchin",
-        "category": "Quloqchin",
+        "category": "Smartfon",
         "img": "",
         "imgs": ["", "", "", ""]
     },
@@ -1218,7 +1218,7 @@ const watch = [
         "price": "",
         "oyprice": "",
         "key": "Quloqchin",
-        "category": "Quloqchin",
+        "category": "Smartfon",
         "img": "",
         "imgs": ["", "", "", ""]
     },

@@ -3,6 +3,7 @@ import { Link, Outlet } from "react-router-dom";
 import ScrolTop from "../ScrolTop/ScrolTop";
 import "react-loading-skeleton/dist/skeleton.css";
 import Skeleton from "react-loading-skeleton";
+import Data from '../Dates/DataJson'
 
 export default function Navbar({ isloading }) {
     const [isScrolled, setScrolled] = useState(false)
@@ -29,6 +30,16 @@ export default function Navbar({ isloading }) {
         setmodals(false)
     )
 
+    const [query, setquery] = useState("")
+    const [filter, setfilter] = useState([])
+    useEffect(() => {
+        if (query.trim() === "") {
+            setfilter([])
+            return;
+        }
+        const result = Data.filter((e) => e.title.toLowerCase().includes(query.toLowerCase()))
+        setfilter(result)
+    }, [query, Data])
     return (
         <>
             <ScrolTop />
@@ -197,7 +208,7 @@ export default function Navbar({ isloading }) {
                                 ) : (
                                     <div className="border border-gray-400 rounded-lg">
                                         <span className="flex gap-3 px-3 py-1">
-                                            <input className="outline-none bg-transparent border-spacing-0 w-[330px]" type="text" placeholder="Mahsulotlar va kategorylar qidirish..." />
+                                            <input value={query} onChange={(e)=> setquery(e.target.value)} className="outline-none bg-transparent border-spacing-0 w-[330px]" type="text" placeholder="Mahsulotlar va kategorylar qidirish..." />
                                             <p className="">
                                                 <svg className="w-7 cursor-pointer fill-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" /></svg>
                                             </p>
@@ -429,7 +440,7 @@ export default function Navbar({ isloading }) {
                             </div>
                             <div>
                                 <h1 className="text-white text-xl font-semibold mb-2">Kontaktlar</h1>
-                                <div className="rounded-xl w-[280px] bg-[#015dd6a6]">
+                                <div className="rounded-xl w-[280px] ">
                                     <div className="py-3 px-3">
                                         <div className="flex items-center gap-4 mb-5">
                                             <div className="flex items-center gap-3 w-12 h-12 bg-[#006eff] rounded-full justify-center">

@@ -88,11 +88,11 @@ export default function Companit({ isloading }) {
     useEffect(() => {
         AOS.init({
             duration: 900,
-            once: false
+            once: true
         });
     }, []);
     return (
-        <div data-aos="flip-up">
+        <div>
             <form onSubmit={subbit}>
                 {
                     isloading ? (
@@ -105,7 +105,7 @@ export default function Companit({ isloading }) {
                                     <h1 className='text-3xl font-normal text-blue-700'>izoh yoki savolingiz</h1>
                                 </span>
                                 <div className='flex justify-between overflow-hidden'>
-                                    <div data-aos="zoom-in-down" className='py-10 px-10 flex items-center justify-between w-full'>
+                                    <div className='py-10 px-10 flex items-center justify-between w-full'>
                                         <div className='w-full'>
                                             <div className='w-[100%] mb-7'>
                                                 <h1 className='text-lg font-medium mb-2'>Ismingizdi kiriting</h1>
@@ -135,7 +135,7 @@ export default function Companit({ isloading }) {
                                                 <button className='py-2 px-7 text-[18px] rounded-lg bg-[#015bc1b0] transition-all duration-300 hover:bg-[#015bc1f0] text-white'>Junatish</button>
                                             </div>
                                         </div>
-                                        <div data-aos="zoom-in-left" className='w-full h-full'>
+                                        <div className='w-full h-full'>
                                             <iframe src="https://my.spline.design/genkubgreetingrobot-BEJT5t4bdIAhgacAXRzXgd9K/" frameborder="0" id="d-box" class="w-[500px] h-[500px] rounded-md"></iframe>
                                         </div>
                                     </div>

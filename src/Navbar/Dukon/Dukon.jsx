@@ -12,7 +12,7 @@ export default function Dukon({ isloading }) {
     useEffect(() => {
         AOS.init({
             duration: 900,
-            once: false
+            once: true
         });
     }, []);
     // const [inputs, setinputs] = useState(false)
@@ -41,20 +41,20 @@ export default function Dukon({ isloading }) {
                         <Skeleton width={'360px'} height={100} borderRadius={8} />
                     </div>
                 ) : (
-                    <div data-aos="zoom-in" className='grid grid-cols-3 gap-10 mb-10'>
+                    <div data-aos="fade-right" className='grid grid-cols-3 gap-10 mb-10'>
                         <div className='border border-gray-200 shadow-md rounded-lg'>
                             <div className='py-5 px-5'>
                                 <h1 className='mb-2 text-lg font-semibold'>Uzbekiston buylab yetkazib beramiz</h1>
                                 <p className='text-sm text-gray-500'>Buyurtmangizni eng qisqa muddatda yetkazamiz.</p>
                             </div>
                         </div>
-                        <div className='border border-gray-200 shadow-md rounded-lg'>
+                        <div data-aos="zoom-in" className='border border-gray-200 shadow-md rounded-lg'>
                             <div className='py-5 px-5'>
                                 <h1 className='mb-2 text-lg font-semibold'>100% ishonchli do'kon</h1>
                                 <p className='text-sm text-gray-500'>Do'konimizda tovarlarimiz arzon va ishonchli</p>
                             </div>
                         </div>
-                        <div className='border border-gray-200 shadow-md rounded-lg'>
+                        <div data-aos="fade-left" className='border border-gray-200 shadow-md rounded-lg'>
                             <div className='py-5 px-5'>
                                 <h1 className='mb-2 text-lg font-semibold'>24/7 Mijozlar qo‘llab-quvvatlovi</h1>
                                 <p className='text-sm text-gray-500'>Siz uchun har doim online qo‘llab-quvvatlov.</p>
@@ -73,8 +73,8 @@ export default function Dukon({ isloading }) {
                         </div>
                     ) : (
                         <div>
-                            <h1 data-aos="zoom-in" className='mb-5 text-2xl font-semibold text-center'>Bizning manzil</h1>
-                            <iframe data-aos="zoom-in" className='w-full h-[600px] rounded-xl' src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3095.511705081073!2d66.89108047566408!3d39.117585771677966!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f4cbb686357ed39%3A0xfd13d5677a926088!2sIqtidor%20IT%20Academy!5e0!3m2!1suz!2s!4v1764176496078!5m2!1suz!2s" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            <h1 data-aos="fade-right" className='mb-5 text-2xl font-semibold text-center'>Bizning manzil</h1>
+                            <iframe className='w-full h-[600px] rounded-xl' src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3095.511705081073!2d66.89108047566408!3d39.117585771677966!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f4cbb686357ed39%3A0xfd13d5677a926088!2sIqtidor%20IT%20Academy!5e0!3m2!1suz!2s!4v1764176496078!5m2!1suz!2s" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div>
                     )
                 }
@@ -104,7 +104,7 @@ export default function Dukon({ isloading }) {
                             loop={true}
                             className="mySwiper rounded-lg"
                         >
-                            <SwiperSlide>
+                            <SwiperSlide >
                                 <div className='border border-gray-200 rounded-lg'>
                                     <div className='py-5 px-5'>
                                         <h1 className='mb-2 text-base text-gray-600 font-semibold'>Yetkazib berishda hammasi yaxshi</h1>
