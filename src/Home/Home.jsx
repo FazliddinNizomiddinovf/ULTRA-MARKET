@@ -5,11 +5,11 @@ import 'swiper/css';
 import 'swiper/css/navigation';
 import 'swiper/css/pagination';
 import Data from "../Dates/DataJson";
-import { NavLink } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
 import Skeleton from 'react-loading-skeleton';
 import "react-loading-skeleton/dist/skeleton.css";
 
-export default function Home() {
+export default function Home({ isloading }) {
     console.log(Data);
     const notbooks = Data.slice(52, 56)
     const ktiob = Data.slice(96, 100)
@@ -31,12 +31,6 @@ export default function Home() {
         }));
     };
     const apis = Data.slice(0, 4);
-    const [isloading, setloading] = useState(true)
-    useEffect(() => {
-        setTimeout(() => {
-            setloading(false)
-        }, 2000);
-    }, [])
     const SkeletonCard = () => (
         <div className='mb-3'>
             <Skeleton width="285px" height="400px" borderRadius="12px 12px 0px 0px" className="mb-2" />
@@ -218,12 +212,14 @@ export default function Home() {
                 ) : (
                     <div className='py-5'>
                         <div className='cursor-pointer'>
-                            <span className='flex items-center'>
-                                <h1 className='text-2xl font-semibold'>Smart soatlar</h1>
-                                <svg className='w-8 translate-y-1' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                    <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
-                                </svg>
-                            </span>
+                            <Link to={'/smart-watchlar'}>
+                                <span className='flex items-center'>
+                                    <h1 className='text-2xl font-semibold'>Smart soatlar</h1>
+                                    <svg className='w-6' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                        <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
+                                    </svg>
+                                </span>
+                            </Link>
                         </div>
                     </div>
                 )
@@ -276,12 +272,14 @@ export default function Home() {
                 ) : (
                     <div className='py-5'>
                         <div className='cursor-pointer'>
-                            <span className='flex items-center'>
-                                <h1 className='text-2xl font-semibold'>Ofis ishlari uchun</h1>
-                                <svg className='w-8 translate-y-1' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                    <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
-                                </svg>
-                            </span>
+                            <Link to={'/ofis-ishlari-uchun'}>
+                                <span className='flex items-center'>
+                                    <h1 className='text-2xl font-semibold'>Ofis ishlari uchun</h1>
+                                    <svg className='w-6' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                        <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
+                                    </svg>
+                                </span>
+                            </Link>
                         </div>
                     </div>
                 )
@@ -333,12 +331,14 @@ export default function Home() {
                 ) : (
                     <div className='py-5'>
                         <div className='cursor-pointer'>
-                            <span className='flex items-center'>
-                                <h1 className='text-2xl font-semibold'>Kitoblar</h1>
-                                <svg className='w-8 translate-y-1' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                    <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
-                                </svg>
-                            </span>
+                            <Link to={'/kitoblar'}>
+                                <span className='flex items-center'>
+                                    <h1 className='text-2xl font-semibold'>Kitoblar</h1>
+                                    <svg className='w-6' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                        <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
+                                    </svg>
+                                </span>
+                            </Link>
                         </div>
                     </div>
                 )
@@ -408,12 +408,14 @@ export default function Home() {
                 ) : (
                     <div className='py-5'>
                         <div className='cursor-pointer'>
-                            <span className='flex items-center'>
-                                <h1 className='text-2xl font-semibold'>Maishiy texnika</h1>
-                                <svg className='w-8 translate-y-1' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                    <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
-                                </svg>
-                            </span>
+                            <Link to={'/maishiy-texnikalar'}>
+                                <span className='flex items-center'>
+                                    <h1 className='text-2xl font-semibold'>Maishiy texnika</h1>
+                                    <svg className='w-6' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                        <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
+                                    </svg>
+                                </span>
+                            </Link>
                         </div>
                     </div>
                 )
@@ -465,12 +467,14 @@ export default function Home() {
                 ) : (
                     <div className='py-5'>
                         <div className='cursor-pointer'>
-                            <span className='flex items-center'>
-                                <h1 className='text-2xl font-semibold'>Telefonlar</h1>
-                                <svg className='w-8 translate-y-1' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                    <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
-                                </svg>
-                            </span>
+                            <Link to={'/smartfonlar'}>
+                                <span className='flex items-center'>
+                                    <h1 className='text-2xl font-semibold'>Telefonlar</h1>
+                                    <svg className='w-6' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                        <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
+                                    </svg>
+                                </span>
+                            </Link>
                         </div>
                     </div>
                 )
@@ -522,12 +526,14 @@ export default function Home() {
                 ) : (
                     <div className='py-5'>
                         <div className='cursor-pointer'>
-                            <span className='flex items-center'>
-                                <h1 className='text-2xl font-semibold'>Quloqchinlar</h1>
-                                <svg className='w-8 translate-y-1' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                    <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
-                                </svg>
-                            </span>
+                            <Link to={'/quloqchinlar'}>
+                                <span className='flex items-center'>
+                                    <h1 className='text-2xl font-semibold'>Quloqchinlar</h1>
+                                    <svg className='w-6' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                        <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
+                                    </svg>
+                                </span>
+                            </Link>
                         </div>
                     </div>
                 )

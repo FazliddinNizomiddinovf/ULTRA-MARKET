@@ -3,7 +3,7 @@ import Api from '../Dates/DataJson'
 import "react-loading-skeleton/dist/skeleton.css";
 import Skeleton from "react-loading-skeleton";
 
-export default function Mahsulotlar() {
+export default function Mahsulotlar({ isloading }) {
     const [favorites, setFavorites] = useState(() => {
         const saved = localStorage.getItem("favorites");
         return saved ? JSON.parse(saved) : {};
@@ -23,12 +23,6 @@ export default function Mahsulotlar() {
     const kursatish = () => {
         setyana(items => items + 20)
     }
-    const [isloading, setloading] = useState(true)
-    useEffect(() => {
-        setTimeout(() => {
-            setloading(false)
-        }, 2000);
-    }, [])
     const SkeletonCard = () => (
         <div className='mb-3'>
             <Skeleton width="285px" height="400px" borderRadius="12px 12px 0px 0px" className="mb-2" />

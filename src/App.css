@@ -87,10 +87,12 @@ body {
   background: var(--scrollbar-thumb);
   opacity: 0.8;
 }
-.swiper-pagination-bullet-active{
+/* .swiper-pagination-bullet-active{
   width: 30px !important;
   border-radius: 20px !important;
-}::-webkit-scrollbar {
+} */
+
+::-webkit-scrollbar {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
@@ -110,4 +112,16 @@ body {
 
 ::-webkit-scrollbar-thumb:hover {
   background: #004aad; 
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-25px); } /* 20px tepaga */
+}
+
+.animate {
+  animation: float 2s ease-in-out infinite;
+}
+
+.savol{
+  background-image: url(/salov.webp);
 }

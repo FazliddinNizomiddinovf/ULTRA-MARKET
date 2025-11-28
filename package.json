@@ -10,6 +10,9 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@splinetool/react-spline": "^4.1.0",
+    "@splinetool/runtime": "^1.12.4",
+    "aos": "^2.3.4",
     "i18next": "^25.6.3",
     "i18next-browser-languagedetector": "^8.2.0",
     "react": "^19.1.1",
@@ -17,6 +20,7 @@
     "react-i18next": "^16.3.5",
     "react-loading-skeleton": "^3.5.0",
     "react-router-dom": "^7.9.6",
+    "react-toastify": "^11.0.5",
     "swiper": "^12.0.3"
   },
   "devDependencies": {

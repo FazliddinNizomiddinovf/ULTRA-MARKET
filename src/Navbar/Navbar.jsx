@@ -4,15 +4,9 @@ import ScrolTop from "../ScrolTop/ScrolTop";
 import "react-loading-skeleton/dist/skeleton.css";
 import Skeleton from "react-loading-skeleton";
 
-export default function Navbar() {
+export default function Navbar({ isloading }) {
     const [isScrolled, setScrolled] = useState(false)
     const [modals, setmodals] = useState(false)
-    const [isloading, setloading] = useState(true)
-    useEffect(() => {
-        setTimeout(() => {
-            setloading(false)
-        }, 2000);
-    }, [])
     useEffect(() => {
         function handleScrollTop() {
             if (window.scrollY > 300) {
@@ -34,7 +28,7 @@ export default function Navbar() {
     const handleModals = () => (
         setmodals(false)
     )
-    
+
     return (
         <>
             <ScrolTop />
@@ -61,7 +55,7 @@ export default function Navbar() {
                                                 isloading ? (
                                                     <Skeleton width="85px" height="17px" borderRadius="3px" />
                                                 ) : (
-                                                    <li className=" cursor-pointer">Bosh sahifa</li>
+                                                    <Link to={'/'}><li className=" cursor-pointer">Bosh sahifa</li></Link>
                                                 )
                                             }
                                             {
@@ -134,16 +128,18 @@ export default function Navbar() {
                         ) : (
                             <div className="w-full bg-slate-300">
                                 <div className="container px-14 py-1 flex justify-between items-center">
-                                    <div className="w-10 h-7 rounded-lg flex justify-center items-center cursor-pointer border bottom-2 border-gray-500">
-                                        <svg className="py-1 px-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M576 112C576 100.9 570.3 90.6 560.8 84.8C551.3 79 539.6 78.4 529.7 83.4L413.5 141.5L234.1 81.6C226 78.9 217.3 79.5 209.7 83.3L81.7 147.3C70.8 152.8 64 163.9 64 176L64 528C64 539.1 69.7 549.4 79.2 555.2C88.7 561 100.4 561.6 110.3 556.6L226.4 498.5L399.7 556.3C395.4 549.9 391.2 543.2 387.1 536.4C376.1 518.1 365.2 497.1 357.1 474.6L255.9 440.9L255.9 156.4L383.9 199.1L383.9 298.4C414.9 262.6 460.9 240 511.9 240C534.5 240 556.1 244.4 575.9 252.5L576 112zM392 405.9C392 474.8 456.1 556.3 490.6 595.2C502.2 608.2 521.9 608.2 533.5 595.2C568 556.3 632.1 474.8 632.1 405.9C632.1 340.8 578.4 288 512.1 288C445.8 288 392 340.8 392 405.9z" /></svg>
-                                    </div>
+                                    <Link to={'/market-joylashgan-urni'}>
+                                        <div className="w-10 h-7 rounded-lg flex justify-center items-center cursor-pointer border bottom-2 border-gray-500">
+                                            <svg className="py-1 px-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M576 112C576 100.9 570.3 90.6 560.8 84.8C551.3 79 539.6 78.4 529.7 83.4L413.5 141.5L234.1 81.6C226 78.9 217.3 79.5 209.7 83.3L81.7 147.3C70.8 152.8 64 163.9 64 176L64 528C64 539.1 69.7 549.4 79.2 555.2C88.7 561 100.4 561.6 110.3 556.6L226.4 498.5L399.7 556.3C395.4 549.9 391.2 543.2 387.1 536.4C376.1 518.1 365.2 497.1 357.1 474.6L255.9 440.9L255.9 156.4L383.9 199.1L383.9 298.4C414.9 262.6 460.9 240 511.9 240C534.5 240 556.1 244.4 575.9 252.5L576 112zM392 405.9C392 474.8 456.1 556.3 490.6 595.2C502.2 608.2 521.9 608.2 533.5 595.2C568 556.3 632.1 474.8 632.1 405.9C632.1 340.8 578.4 288 512.1 288C445.8 288 392 340.8 392 405.9z" /></svg>
+                                        </div>
+                                    </Link>
                                     <div>
                                         <ul className="flex gap-7">
-                                            <li className=" cursor-pointer">Bosh sahifa</li>
-                                            <li className=" cursor-pointer">Do'kon</li>
-                                            <li className=" cursor-pointer">Savol-javob</li>
-                                            <li className=" cursor-pointer">Biz haqimizda</li>
-                                            <li className=" cursor-pointer">Bog'lanish</li>
+                                            <Link to={'/'}><li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Bosh sahifa</li></Link>
+                                            <Link to={'/dukon'}><li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Do'kon</li></Link>
+                                            <Link to={'/savol-javob'}><li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Savol-javob</li></Link>
+                                            <li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Biz haqimizda</li>
+                                            <li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Bog'lanish</li>
                                         </ul>
                                     </div>
                                     <div className="flex gap-4 items-center">
@@ -214,10 +210,12 @@ export default function Navbar() {
                                     isloading ? (
                                         <Skeleton width="110px" height="25px" borderRadius="3px" />
                                     ) : (
-                                        <div className="flex gap-2 cursor-pointer">
-                                            <svg width="22" height="22" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M442.9 144C415.6 144 389.9 157.1 373.9 179.2L339.5 226.8C335 233 327.8 236.7 320.1 236.7C312.4 236.7 305.2 233 300.7 226.8L266.3 179.2C250.3 157.1 224.6 144 197.3 144C150.3 144 112.2 182.1 112.2 229.1C112.2 279 144.2 327.5 180.3 371.4C221.4 421.4 271.7 465.4 306.2 491.7C309.4 494.1 314.1 495.9 320.2 495.9C326.3 495.9 331 494.1 334.2 491.7C368.7 465.4 419 421.3 460.1 371.4C496.3 327.5 528.2 279 528.2 229.1C528.2 182.1 490.1 144 443.1 144zM335 151.1C360 116.5 400.2 96 442.9 96C516.4 96 576 155.6 576 229.1C576 297.7 533.1 358 496.9 401.9C452.8 455.5 399.6 502 363.1 529.8C350.8 539.2 335.6 543.9 320 543.9C304.4 543.9 289.2 539.2 276.9 529.8C240.4 502 187.2 455.5 143.1 402C106.9 358.1 64 297.7 64 229.1C64 155.6 123.6 96 197.1 96C239.8 96 280 116.5 305 151.1L320 171.8L335 151.1z" /></svg>
-                                            <h3>Saralangan</h3>
-                                        </div>
+                                        <Link to={'/saralangan'}>
+                                            <div className="flex gap-2 cursor-pointer">
+                                                <svg width="22" height="22" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M442.9 144C415.6 144 389.9 157.1 373.9 179.2L339.5 226.8C335 233 327.8 236.7 320.1 236.7C312.4 236.7 305.2 233 300.7 226.8L266.3 179.2C250.3 157.1 224.6 144 197.3 144C150.3 144 112.2 182.1 112.2 229.1C112.2 279 144.2 327.5 180.3 371.4C221.4 421.4 271.7 465.4 306.2 491.7C309.4 494.1 314.1 495.9 320.2 495.9C326.3 495.9 331 494.1 334.2 491.7C368.7 465.4 419 421.3 460.1 371.4C496.3 327.5 528.2 279 528.2 229.1C528.2 182.1 490.1 144 443.1 144zM335 151.1C360 116.5 400.2 96 442.9 96C516.4 96 576 155.6 576 229.1C576 297.7 533.1 358 496.9 401.9C452.8 455.5 399.6 502 363.1 529.8C350.8 539.2 335.6 543.9 320 543.9C304.4 543.9 289.2 539.2 276.9 529.8C240.4 502 187.2 455.5 143.1 402C106.9 358.1 64 297.7 64 229.1C64 155.6 123.6 96 197.1 96C239.8 96 280 116.5 305 151.1L320 171.8L335 151.1z" /></svg>
+                                                <h3>Saralangan</h3>
+                                            </div>
+                                        </Link>
                                     )
                                 }
                                 {
@@ -372,9 +370,15 @@ export default function Navbar() {
                     )
                 }
             </div>
-            <div className={`w-[45px] flex justify-center right-28 items-center text-center h-[45px] cursor-pointer rounded-full bg-[#006eff] z-50 fixed bottom-7 hover:bg-[#0154c1] transition-all duration-500 sm:right-2 ${isScrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
-                <svg className="w-7 tepa fill-white rotate-[270deg]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z" /></svg>
-            </div>
+            {
+                isloading ? (
+                    <Skeleton width="45px" height="45px" borderRadius={1000} />
+                ) : (
+                    <div className={`w-[45px] flex justify-center right-28 items-center text-center h-[45px] cursor-pointer rounded-full bg-[#006eff] z-50 fixed bottom-7 hover:bg-[#0154c1] transition-all duration-500 sm:right-2 ${isScrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                        <svg className="w-7 tepa fill-white rotate-[270deg]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z" /></svg>
+                    </div>
+                )
+            }
             <main className="mt-[80px]">
                 <Outlet />
             </main>
@@ -385,15 +389,17 @@ export default function Navbar() {
                     <div className="w-[100%] absolute left-0 bg-[#254c87]">
                         <div className="container py-10 px-10 grid grid-cols-4">
                             <div>
-                                <img className="h-20 mb-4 cursor-pointer" src="/public/logoma.png" alt="" />
+                                <img className="h-20 mb-4 cursor-pointer" src="/logoma.png" alt="" />
                                 <h2 className="text-gray-300">Siz UlTRA MARKET tanlab adashmadingiz. Bizning marketimiz siz uchun eng yaxshi va arzon narxlardadir.</h2>
                             </div>
                             <div className="px-10">
                                 <h1 className="text-white text-xl font-semibold mb-2">Foydalanuvchilar</h1>
                                 <ul>
-                                    <li className="text-white mb-1 cursor-pointer">Bosh sahifa</li>
-                                    <li className="text-white mb-1 cursor-pointer">Savol-javob</li>
-                                    <li className="text-white mb-1 cursor-pointer">Biz haqimizda</li>
+                                    <li className="text-white mb-1 cursor-pointer">Yusupov Javohir</li>
+                                    <li className="text-white mb-1 cursor-pointer">Nizomiddinov Fazliddin</li>
+                                    <li className="text-white mb-1 cursor-pointer">Ergashev Mashhurbek</li>
+                                    <li className="text-white mb-1 cursor-pointer">Sirojiddinov Shamsiddin</li>
+                                    <li className="text-white mb-1 cursor-pointer">Xolnazarov Og'abek</li>
                                 </ul>
                             </div>
                             <div>
@@ -440,7 +446,7 @@ export default function Navbar() {
                                             </div>
                                             <span>
                                                 <h1 className="text-white text-lg font-semibold">Email manzil</h1>
-                                                <h2 className="text-white text-sm">fazliddin19@gmail.com</h2>
+                                                <h2 className="text-white text-sm">ultramarket111@gmail.com</h2>
                                             </span>
                                         </div>
                                     </div>

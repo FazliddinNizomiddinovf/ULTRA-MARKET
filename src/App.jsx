@@ -6,20 +6,86 @@ import 'swiper/css';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 import Mahsulotlar from './Mahsulotlar/Mahsulotlar';
+import Saralanganlar from './Navbar/Saralanganlar/Saralanganlar';
+import Api from './Dates/DataJson'
+import { useEffect, useState } from 'react';
+import Notfound from './Notfound/Notfound';
+import Smartfonlar from './Smartfonlar/Smartfonlar';
+import Quloqchinlar from './Quloqchinlar/Quloqchinlar';
+import Smartwatch from './Smartwatch/Smartwatch';
+import Ofis from './Ofis/Ofis';
+import Kitoblar from './Kitoblar/Kitoblar';
+import Texnika from './Texnika/Texnika';
+import Map from './Map/Map';
+import Dukon from './Navbar/Dukon/Dukon';
+import Savol from './Savol/Savol';
 
 function App() {
+  const [isloading, setloading] = useState(true)
+  useEffect(() => {
+    setTimeout(() => {
+      setloading(false)
+    }, 2000);
+  }, [])
   const reques = createBrowserRouter([
     {
       path: '/',
-      element: <Navbar />,
+      element: <Navbar isloading={isloading} />,
       children: [
         {
           path: '/',
-          element: <Home />
+          element: <Home isloading={isloading} />
         },
         {
           path: '/mahsulotlar',
-          element: <Mahsulotlar/>
+          element: <Mahsulotlar isloading={isloading} />
+        },
+        {
+          path: '/saralangan',
+          element: <Saralanganlar api={Api} isloading={isloading} />
+        },
+        {
+          path: '/smartfonlar',
+          element: <Smartfonlar api={Api} isloading={isloading}/>
+        },
+        {
+          path: '/quloqchinlar',
+          element: <Quloqchinlar api={Api} isloading={isloading}/>
+        },
+        {
+          path: '/smart-watchlar',
+          element: <Smartwatch api={Api} isloading={isloading}/>
+        },
+        {
+          path: '/ofis-ishlari-uchun',
+          element: <Ofis api={Api} isloading={isloading}/>
+        },
+        {
+          path: '/kitoblar',
+          element: <Kitoblar api={Api} isloading={isloading}/>
+        },
+        {
+          path: '/maishiy-texnikalar',
+          element: <Texnika api={Api} isloading={isloading}/>
+        },
+        {
+          path: '/dukon',
+          element: <Dukon isloading={isloading}/>
+        },
+        {
+          path: '/market-joylashgan-urni',
+          element: <Map isloading={isloading}/>
+        },
+        {
+          path: '/savol-javob',
+          element: <Savol isloading={isloading}/>
+        },
+        {
+          element: <Comment isloading={isloading}/>
+        },
+        {
+          path: '*',
+          element: <Notfound/>
         }
       ]
     }
