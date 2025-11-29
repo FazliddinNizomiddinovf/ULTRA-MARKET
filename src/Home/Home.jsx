@@ -109,7 +109,7 @@ export default function Home({ isloading }) {
                             <h1 className='text-4xl text-[#004aad] font-semibold mb-5'>ULTRA MARKETDA-qiziqarli va chiroyli kitoblar arzon narxlarda</h1>
                             <NavLink to='/mahsulotlar'><button className='px-4 py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
                         </div>
-                        <img className='w-[450px]' src="/public/konditsioner.png" alt="Konditsioner" />
+                        <img className='w-[450px]' src="/konditsioner.png" alt="Konditsioner" />
                     </div>
                 </div>
             )

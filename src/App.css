@@ -125,3 +125,23 @@ body {
 .savol{
   background-image: url(/salov.webp);
 }
+@keyframes spinFade {
+  0% {
+    transform: rotate(0deg);
+    opacity: 1;
+  }
+  70% {      
+    transform: rotate(360deg);
+    opacity: 1;
+  }
+  85% {     
+    opacity: 0;
+  }
+  100% {     
+    opacity: 1;
+  }
+}
+
+.glow-circle {
+  animation: spinFade 7s linear infinite;
+}

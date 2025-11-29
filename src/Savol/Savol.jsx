@@ -17,11 +17,11 @@ export default function Savol({ isloading }) {
                 isloading ? (
                     <Skeleton className='mb-5' width={'100%'} height={400} borderRadius={8} />
                 ) : (
-                    <div  className='mb-5 savol rounded-lg z-10'>
+                    <div  className='mb-5 savol rounded-lg z-10 overflow-hidden'>
                         <div className='py-5 px-5'>
-                            <img className='w-[300px] mb-7' src="/logoma.png" alt="" />
-                            <h1 className='text-white text-4xl mb-7 w-[500px] font-semibold'>Ultra Market — Savollar ko‘pmi? Javoblar shu sahifada!</h1>
-                            <p className='text-white w-[700px]'>Ultra Market do‘konida xarid qilayotganingizda sizga kerak bo‘lishi mumkin bo‘lgan eng muhim ma'lumotlarni bir joyga to‘pladik. Mahsulotlarimiz, yetkazib berish tartibi, qaytarish siyosati va boshqa savollar bo‘yicha tez-tez so‘raladigan javoblarni bu yerda topishingiz mumkin.</p>
+                            <img data-aos="fade-right" className='w-[300px] mb-7' src="/logoma.png" alt="" />
+                            <h1 data-aos="fade-right" className='text-white text-4xl mb-7 w-[500px] font-semibold'>Ultra Market — Savollar ko‘pmi? Javoblar shu sahifada!</h1>
+                            <p data-aos="fade-right" className='text-white w-[700px]'>Ultra Market do‘konida xarid qilayotganingizda sizga kerak bo‘lishi mumkin bo‘lgan eng muhim ma'lumotlarni bir joyga to‘pladik. Mahsulotlarimiz, yetkazib berish tartibi, qaytarish siyosati va boshqa savollar bo‘yicha tez-tez so‘raladigan javoblarni bu yerda topishingiz mumkin.</p>
                         </div>
                     </div>
                 )
@@ -29,7 +29,7 @@ export default function Savol({ isloading }) {
             <div className='mb-10'>
                 {
                     isloading ? (
-                        <div className='text-center flex justify-center items-center'>
+                        <div className='text-center mb-10 flex justify-center items-center'>
                             <Skeleton width={530} height={30} borderRadius={8} />
                         </div>
                     ) : (

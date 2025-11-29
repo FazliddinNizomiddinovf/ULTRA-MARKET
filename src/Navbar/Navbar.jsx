@@ -149,8 +149,8 @@ export default function Navbar({ isloading }) {
                                             <Link to={'/'}><li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Bosh sahifa</li></Link>
                                             <Link to={'/dukon'}><li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Do'kon</li></Link>
                                             <Link to={'/savol-javob'}><li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Savol-javob</li></Link>
-                                            <li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Biz haqimizda</li>
-                                            <li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Bog'lanish</li>
+                                            <Link to={'/biz-haqimizda'}><li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Biz haqimizda</li></Link>
+                                            <Link to={'/biz-bilan-boglanish'}><li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Bog'lanish</li></Link>
                                         </ul>
                                     </div>
                                     <div className="flex gap-4 items-center">
@@ -167,9 +167,9 @@ export default function Navbar({ isloading }) {
                                                 </span>
                                             </div>
                                         </div>
-                                        <svg className="w-6 !cursor-pointer h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        {/* <svg className="w-6 !cursor-pointer h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                                        </svg>
+                                        </svg> */}
                                         {/* <svg className="w-8 h-8 cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                                 </svg> */}
@@ -208,7 +208,7 @@ export default function Navbar({ isloading }) {
                                 ) : (
                                     <div className="border border-gray-400 rounded-lg">
                                         <span className="flex gap-3 px-3 py-1">
-                                            <input value={query} onChange={(e)=> setquery(e.target.value)} className="outline-none bg-transparent border-spacing-0 w-[330px]" type="text" placeholder="Mahsulotlar va kategorylar qidirish..." />
+                                            <input value={query} onChange={(e) => setquery(e.target.value)} className="outline-none bg-transparent border-spacing-0 w-[330px]" type="text" placeholder="Mahsulotlar va kategorylar qidirish..." />
                                             <p className="">
                                                 <svg className="w-7 cursor-pointer fill-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" /></svg>
                                             </p>

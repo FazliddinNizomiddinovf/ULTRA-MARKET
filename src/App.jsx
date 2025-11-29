@@ -19,6 +19,8 @@ import Texnika from './Texnika/Texnika';
 import Map from './Map/Map';
 import Dukon from './Navbar/Dukon/Dukon';
 import Savol from './Savol/Savol';
+import Bizhaqimizda from './Navbar/Bizhaqimizda/Bizhaqimizda';
+import Boglanish from './Navbar/Boglanish/Boglanish';
 
 function App() {
   const [isloading, setloading] = useState(true)
@@ -79,6 +81,14 @@ function App() {
         {
           path: '/savol-javob',
           element: <Savol isloading={isloading}/>
+        },
+        {
+          path: '/biz-haqimizda',
+          element: <Bizhaqimizda isloading={isloading}/>
+        },
+        {
+          path: '/biz-bilan-boglanish',
+          element: <Boglanish isloading={isloading}/>
         },
         {
           element: <Comment isloading={isloading}/>
