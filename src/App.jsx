@@ -21,7 +21,7 @@ import Dukon from './Navbar/Dukon/Dukon';
 import Savol from './Savol/Savol';
 import Bizhaqimizda from './Navbar/Bizhaqimizda/Bizhaqimizda';
 import Boglanish from './Navbar/Boglanish/Boglanish';
-
+import Companiyats from './Companiyats/Companiyats';
 function App() {
   const [isloading, setloading] = useState(true)
   useEffect(() => {
@@ -93,6 +93,10 @@ function App() {
         {
           element: <Comment isloading={isloading}/>
         },
+        {
+         path: '/product/:title',
+          element: <Companiyats/>
+        }, 
         {
           path: '*',
           element: <Notfound/>

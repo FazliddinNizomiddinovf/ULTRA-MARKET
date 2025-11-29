@@ -9,10 +9,13 @@ export default {
       center: true,
       padding: "1rem",
       screens: {
-        sm: "640px",
-        md: "768px",
-        lg: "960px",
-        xl: "1184px",
+        'xs': '300px',    // juda kichik telefonlar
+        'sm': '480px',    // kichik telefonlar
+        'md': '640px',    // katta telefonlar / kichik tabletlar
+        'lg': '768px',    // tabletlar
+        'xl': '1024px',   // kichik laptoplar
+        '2xl': '1280px',  // desktop
+        '3xl': '1536px',  // katta desktop ekranlar
       },
     },
     extend: {},

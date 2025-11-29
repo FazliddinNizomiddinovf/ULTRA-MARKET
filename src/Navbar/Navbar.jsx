@@ -213,6 +213,57 @@ export default function Navbar({ isloading }) {
                                                 <svg className="w-7 cursor-pointer fill-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" /></svg>
                                             </p>
                                         </span>
+                                        {query && (
+                                            <div className="w-[395px] mt-2 h-auto max-h-[300px] border border-gray-400 bg-white rounded-lg absolute z-50 overflow-y-auto">
+                                                {
+                                                    filter.length > 0 ? (
+                                                        <div className="p-3">
+                                                            <div className="flex items-center gap-2 mb-3 p-2 bg-blue-50 rounded-lg">
+                                                                <svg className="w-5 fill-blue-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                                    <path d="M310.6 194.3L243.4 222.5L243.4 107.2L188.7 297.5L243.4 273.3L243.4 403.6L310.6 194.3zM227.4 97.6L226.1 102.3L210.9 155.2C170.6 170.7 142 209.8 142 255.5C142 307.8 176.3 351.4 225.4 361L225.4 414.6C147.5 404.1 90 336.4 90 255.6C90 175.1 149.8 108.4 227.4 97.6zM538.8 544.8C527.6 556 515.7 557.1 510.2 555.3C504.8 553.5 483.1 535.4 449.8 510.9C416.5 486.3 416.2 475.2 406.8 454.2C397.4 433.3 376.4 411.6 349.3 401.8L339.6 387.1C314.9 404 286.6 414 258.3 415.8L260.4 409.2L276.3 359.7C322.8 347.8 357.2 305.7 357.2 255.5C357.2 201 318.8 153.4 261.2 148.4L261.2 96.3C344.4 101.4 410 170.8 410 255.6C410 289.2 398.8 320.3 381 346L395.6 355.6C405.4 382.7 427.1 403.6 448 413C468.9 422.4 480.2 422.7 504.8 456C529.4 489.2 547.5 510.9 549.3 516.3C551.1 521.7 550 533.6 538.8 544.8zM528.9 526.9C528.9 522.5 525.3 518.9 520.9 518.9C516.5 518.9 512.9 522.5 512.9 526.9C512.9 531.3 516.5 534.9 520.9 534.9C525.3 534.9 528.9 531.3 528.9 526.9z" />
+                                                                </svg>
+                                                                <span className="text-blue-600 font-medium">
+                                                                    {filter.length} ta mahsulot topildi
+                                                                </span>
+                                                            </div>
+                                                            <div className=" space-y-2">
+                                                                {filter.map((item) => (
+                                                                    <Link to={`/product/${item.title}`}>
+                                                                        <div key={item.id} className="!flex group items-center gap-3 p-2 hover:bg-gray-100 rounded-lg cursor-pointer transition-all duration-500"
+                                                                            onClick={() => { setquery("") }}>
+                                                                            {item.img && (
+                                                                                <img src={item.img}
+                                                                                    alt={item.img}
+                                                                                    className="w-14 h-14 object-cover rounded-lg"
+                                                                                />
+                                                                            )}
+                                                                            <div className="flex-1">
+                                                                                <h4 className="font-medium line-clamp-2 text-gray-800 text-sm">{item.title}</h4>
+                                                                                {item.price && (
+                                                                                    <p className="text-[#015AC1] text-xs font-semibold">{item.price} so'm</p>
+                                                                                )}
+                                                                            </div>
+                                                                            <svg className="w-6 h-6 hidden group-hover:flex transition-all duration-500 rotate-[270deg] text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M160 128C142.3 128 128 113.7 128 96C128 78.3 142.3 64 160 64L256 64C309 64 352 107 352 160L352 466.7L425.4 393.3C437.9 380.8 458.2 380.8 470.7 393.3C483.2 405.8 483.2 426.1 470.7 438.6L342.7 566.6C330.2 579.1 309.9 579.1 297.4 566.6L169.4 438.6C156.9 426.1 156.9 405.8 169.4 393.3C181.9 380.8 202.2 380.8 214.7 393.3L288 466.7L288 160C288 142.3 273.7 128 256 128L160 128z" /></svg>
+                                                                        </div>
+                                                                    </Link>
+                                                                ))}
+                                                            </div>
+                                                        </div>
+                                                    ) : (
+                                                        <div className="p-4 text-center">
+                                                            <svg className="w-12 h-12 mx-auto text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                            </svg>
+                                                            <p className="text-gray-500 font-medium">Hech narsa topilmadi</p>
+                                                            <p className="text-gray-400 text-sm mt-1">
+                                                                "<span className="font-medium">{query}</span>" so'rovi bo'yicha natija yo'q
+                                                            </p>
+                                                        </div>
+                                                    )
+                                                }
+                                            </div>
+                                        )
+                                        }
                                     </div>
                                 )
                             }
@@ -380,12 +431,13 @@ export default function Navbar({ isloading }) {
                         ""
                     )
                 }
-            </div>
+            </div >
             {
                 isloading ? (
                     <Skeleton width="45px" height="45px" borderRadius={1000} />
                 ) : (
-                    <div className={`w-[45px] flex justify-center right-28 items-center text-center h-[45px] cursor-pointer rounded-full bg-[#006eff] z-50 fixed bottom-7 hover:bg-[#0154c1] transition-all duration-500 sm:right-2 ${isScrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'}`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
+                    <div className={`w-[45px] flex justify-center right-28 items-center text-center h-[45px] cursor-pointer rounded-full bg-[#006eff] z-50 fixed bottom-7 hover:bg-[#0154c1] transition-all duration-500 sm:right-2 ${isScrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                        }`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                         <svg className="w-7 tepa fill-white rotate-[270deg]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z" /></svg>
                     </div>
                 )
