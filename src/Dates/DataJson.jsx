@@ -137,7 +137,7 @@ const watch = [
         "key": "Aqlli Soat",
         "category": "Aqlli Soat",
         "img": "/tigir.jpg",
-        "imgs": ["/tigir.jpg", "/tigir1.jpg", "/tigir2.jpg", "/tigir3.jpg", "/tiger4.jpg"]
+        "imgs": ["/tigir.jpg", "/tiger4.jpg"]
     },
     {
         "id": 15,

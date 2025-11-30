@@ -3,7 +3,7 @@ import Skeleton from 'react-loading-skeleton'
 
 export default function Map({ isloading }) {
     return (
-        <div>
+        <div className='py-10 px-10'>
             {
                 isloading ? (
                     <div>
