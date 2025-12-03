@@ -176,20 +176,30 @@ export default function Bizhaqimizda({ isloading }) {
                     ) : (
                         <Marquee pauseOnHover={true} gradient={true} speed={50} gradientColor='white' gradientWidth={'200px'} className="flex mb-5 !gap-10 overflow-hidden">
                             <div className='flex gap-10'>
-                                <div className='border cursor-pointer w-full h-32 border-gray-500 flex justify-center items-center text-center rounded-lg'>
-                                    <img className='py-10 px-10 object-cover' src="/iqtidor.svg" alt="" />
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                    <a href="https://iqtidoracademy.uz/">
+                                        <img className='py-5 px-12 object-cover' src="/iqtidor.svg" alt="" />
+                                    </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-32 border-gray-500 flex justify-center items-center text-center rounded-lg'>
-                                    <img className='py-10 px-10 object-cover' src="/uic.svg" alt="" />
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                    <a href="https://uic.group/">
+                                        <img className='py-5 px-12 object-cover' src="/uic.svg" alt="" />
+                                    </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-32 border-gray-500 flex justify-center items-center text-center rounded-lg'>
-                                    <img className='py-10 px-10 object-cover' src="/asaka.svg" alt="" />
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                    <a href="https://asakabank.uz/ru">
+                                        <img className='py-5 px-12 object-cover' src="/asaka.svg" alt="" />
+                                    </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-32 border-gray-500 flex justify-center items-center text-center rounded-lg'>
-                                    <img className='py-10 px-10 object-cover' src="/itpark.svg" alt="" />
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                    <a href="https://it-park.uz/">
+                                        <img className='py-5 px-12 object-cover' src="/itpark.svg" alt="" />
+                                    </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-32 border-gray-500   justify-center items-center text-center rounded-lg'>
-                                    <img className='py-10 px-10 object-cover' src="/imkon.svg" alt="" />
+                                <div className='border cursor-pointer w-full h-28 border-gray-500   justify-center items-center text-center rounded-lg'>
+                                    <a href="https://imkon.uz/">
+                                        <img className='py-8 px-12 object-cover' src="/imkon.svg" alt="" />
+                                    </a>
                                 </div>
                             </div>
                         </Marquee>
@@ -201,20 +211,30 @@ export default function Bizhaqimizda({ isloading }) {
                     ) : (
                         <Marquee direction="right" pauseOnHover={true} gradient={true} speed={50} gradientColor='white' gradientWidth={'200px'} className="flex !gap-10 overflow-hidden">
                             <div className='flex gap-10'>
-                                <div className='border cursor-pointer w-full h-32 border-gray-500 flex justify-center items-center text-center rounded-lg'>
-                                    <img className='py-10 px-10 object-cover' src="/iqtidor.svg" alt="" />
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                    <a href="https://iqtidoracademy.uz/">
+                                        <img className='py-5 px-12 object-cover' src="/iqtidor.svg" alt="" />
+                                    </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-32 border-gray-500 flex justify-center items-center text-center rounded-lg'>
-                                    <img className='py-10 px-10 object-cover' src="/uic.svg" alt="" />
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                    <a href="https://uic.group/">
+                                        <img className='py-5 px-12 object-cover' src="/uic.svg" alt="" />
+                                    </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-32 border-gray-500 flex justify-center items-center text-center rounded-lg'>
-                                    <img className='py-10 px-10 object-cover' src="/asaka.svg" alt="" />
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                    <a href="https://asakabank.uz/ru">
+                                        <img className='py-5 px-12 object-cover' src="/asaka.svg" alt="" />
+                                    </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-32 border-gray-500 flex justify-center items-center text-center rounded-lg'>
-                                    <img className='py-10 px-10 object-cover' src="/itpark.svg" alt="" />
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                    <a href="https://it-park.uz/">
+                                        <img className='py-5 px-12 object-cover' src="/itpark.svg" alt="" />
+                                    </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-32 border-gray-500   justify-center items-center text-center rounded-lg'>
-                                    <img className='py-10 px-10 object-cover' src="/imkon.svg" alt="" />
+                                <div className='border cursor-pointer w-full h-28 border-gray-500   justify-center items-center text-center rounded-lg'>
+                                    <a href="https://imkon.uz/">
+                                        <img className='py-8 px-12 object-cover' src="/imkon.svg" alt="" />
+                                    </a>
                                 </div>
                             </div>
                         </Marquee>

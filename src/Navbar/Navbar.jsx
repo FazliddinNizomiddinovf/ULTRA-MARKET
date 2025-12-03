@@ -1,23 +1,23 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, Outlet } from "react-router-dom";
 import ScrolTop from "../ScrolTop/ScrolTop";
 import "react-loading-skeleton/dist/skeleton.css";
 import Skeleton from "react-loading-skeleton";
 import Data from '../Dates/DataJson'
+import { Flag } from "lucide-react";
 
 export default function Navbar({ isloading }) {
     const [isScrolled, setScrolled] = useState(false)
     const [modals, setmodals] = useState(false)
+    const [modal, setmodal] = useState(false)
+    const modalRef = useRef();
+
     useEffect(() => {
         function handleScrollTop() {
             if (window.scrollY > 300) {
                 setScrolled(true)
-                console.log("Succes");
-
             } else {
                 setScrolled(false)
-                console.log("Error");
-
             }
         }
         window.addEventListener("scroll", handleScrollTop)
@@ -29,7 +29,23 @@ export default function Navbar({ isloading }) {
     const handleModals = () => (
         setmodals(false)
     )
+    const toggleModal = () => setmodal(prev => !prev);
 
+    useEffect(() => {
+        function handleClickOutside(e) {
+            if (modalRef.current && !modalRef.current.contains(e.target)) {
+                setmodal(false);
+            }
+        }
+
+        if (modal) {
+            document.addEventListener("mousedown", handleClickOutside);
+        }
+
+        return () => {
+            document.removeEventListener("mousedown", handleClickOutside);
+        };
+    }, [modal]);
     const [query, setquery] = useState("")
     const [filter, setfilter] = useState([])
     useEffect(() => {
@@ -40,6 +56,12 @@ export default function Navbar({ isloading }) {
         const result = Data.filter((e) => e.title.toLowerCase().includes(query.toLowerCase()))
         setfilter(result)
     }, [query, Data])
+    // const close = () => {
+    //     setmodal(false)
+    // }
+    // const open = () => {
+    //     setmodal(true)
+    // }
     return (
         <>
             <ScrolTop />
@@ -123,8 +145,8 @@ export default function Navbar({ isloading }) {
                                         </div>
 
                                         {/* Darkmod pgs */}
-                                        
-                                        {/* {
+
+                                        {
                                             isloading ? (
                                                 <Skeleton width="27px" height="27px" borderRadius="5px" />
                                             ) : (
@@ -132,7 +154,7 @@ export default function Navbar({ isloading }) {
                                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                                                 </svg>
                                             )
-                                        } */}
+                                        }
                                         {/* <svg className="w-8 h-8 cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                                 </svg> */}
@@ -143,39 +165,53 @@ export default function Navbar({ isloading }) {
                             <div className="w-full bg-slate-300">
                                 <div className="container px-14 py-1 flex justify-between items-center">
                                     <Link to={'/market-joylashgan-urni'}>
-                                        <div className="w-10 h-7 rounded-lg flex justify-center items-center cursor-pointer border bottom-2 border-gray-500">
-                                            <svg className="py-1 px-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M576 112C576 100.9 570.3 90.6 560.8 84.8C551.3 79 539.6 78.4 529.7 83.4L413.5 141.5L234.1 81.6C226 78.9 217.3 79.5 209.7 83.3L81.7 147.3C70.8 152.8 64 163.9 64 176L64 528C64 539.1 69.7 549.4 79.2 555.2C88.7 561 100.4 561.6 110.3 556.6L226.4 498.5L399.7 556.3C395.4 549.9 391.2 543.2 387.1 536.4C376.1 518.1 365.2 497.1 357.1 474.6L255.9 440.9L255.9 156.4L383.9 199.1L383.9 298.4C414.9 262.6 460.9 240 511.9 240C534.5 240 556.1 244.4 575.9 252.5L576 112zM392 405.9C392 474.8 456.1 556.3 490.6 595.2C502.2 608.2 521.9 608.2 533.5 595.2C568 556.3 632.1 474.8 632.1 405.9C632.1 340.8 578.4 288 512.1 288C445.8 288 392 340.8 392 405.9z" /></svg>
+                                        <div className="w-10 h-7 rounded-lg max-lxx:w-8 max-lxx:h-5 flex justify-center items-center cursor-pointer border border-gray-500">
+                                            <svg className="py-1 px-2 xl:px-1 xl:py-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                <path d="M576 112C576 100.9 570.3 90.6 560.8 84.8C551.3 79 539.6 78.4 529.7 83.4L413.5 141.5L234.1 81.6C226 78.9 217.3 79.5 209.7 83.3L81.7 147.3C70.8 152.8 64 163.9 64 176L64 528C64 539.1 69.7 549.4 79.2 555.2C88.7 561 100.4 561.6 110.3 556.6L226.4 498.5L399.7 556.3C395.4 549.9 391.2 543.2 387.1 536.4C376.1 518.1 365.2 497.1 357.1 474.6L255.9 440.9L255.9 156.4L383.9 199.1L383.9 298.4C414.9 262.6 460.9 240 511.9 240C534.5 240 556.1 244.4 575.9 252.5L576 112zM392 405.9C392 474.8 456.1 556.3 490.6 595.2C502.2 608.2 521.9 608.2 533.5 595.2C568 556.3 632.1 474.8 632.1 405.9C632.1 340.8 578.4 288 512.1 288C445.8 288 392 340.8 392 405.9z" />
+                                            </svg>
                                         </div>
                                     </Link>
                                     <div>
-                                        <ul className="flex gap-7">
-                                            <Link to={'/'}><li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Bosh sahifa</li></Link>
-                                            <Link to={'/dukon'}><li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Do'kon</li></Link>
-                                            <Link to={'/savol-javob'}><li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Savol-javob</li></Link>
-                                            <Link to={'/biz-haqimizda'}><li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Biz haqimizda</li></Link>
-                                            <Link to={'/biz-bilan-boglanish'}><li className=" cursor-pointer text-gray-600 hover:text-black transition-all duration-300">Bog'lanish</li></Link>
+                                        <ul className="flex gap-7 xl:gap-4 max-lg:gap-3 max-md:hidden">
+                                            <li className="cursor-pointer max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                                <Link to={'/'}>Bosh sahifa</Link>
+                                            </li>
+                                            <li className="cursor-pointer max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                                <Link to={'/dukon'}>Do'kon</Link>
+                                            </li>
+                                            <li className="cursor-pointer max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                                <Link to={'/savol-javob'}>Savol-javob</Link>
+                                            </li>
+                                            <li className="cursor-pointer max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                                <Link to={'/biz-haqimizda'}>Biz haqimizda</Link>
+                                            </li>
+                                            <li className="cursor-pointer max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                                <Link to={'/biz-bilan-boglanish'}>Bog'lanish</Link>
+                                            </li>
                                         </ul>
+
                                     </div>
                                     <div className="flex gap-4 items-center">
                                         <div className="rounded-lg cursor-pointer border border-gray-400">
-                                            <div className="flex gap-3 px-2 py-1 items-center">
+                                            <div className="flex gap-3 px-2 py-1 max-lxx:px-1 max-lxx:py-[1px] items-center">
                                                 <span className="flex items-center gap-2 cursor-pointer">
-                                                    <img className="uzb w-[15px] h-[15px] rounded-full" src='/uzbs.png' alt="" />
-                                                    <p className="text-sm">Uz</p>
+                                                    <img className="uzb w-[15px] max-lxx:w-4 max-lxx:h-4 h-[15px] rounded-full" src='/uzbs.png' alt="" />
+                                                    <p className="text-sm max-lxx:text-[10px]">Uz</p>
                                                 </span>
-                                                <p className="border h-5 border-gray-700"></p>
+                                                <p className="border h-5 max-lxx:h-3 border-gray-700"></p>
                                                 <span className="flex gap-2">
-                                                    <img className="uzb w-[15px] rounded-full h-[15px]" src='/rus.webp' alt="" />
-                                                    <p className="text-sm">Ru</p>
+                                                    <img className="uzb w-[15px] max-lxx:w-4 max-lxx:h-4 rounded-full h-[15px]" src='/rus.webp' alt="" />
+                                                    <p className="text-sm max-lxx:text-[10px]">Ru</p>
                                                 </span>
                                             </div>
                                         </div>
-                                        {/* <svg className="w-6 !cursor-pointer h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <svg className="w-6 !cursor-pointer h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
-                                        </svg> */}
+                                        </svg>
                                         {/* <svg className="w-8 h-8 cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                                 </svg> */}
+                                        <svg stroke="currentColor" className="max-3 max-llx:hidden max-md:flex" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                                     </div>
                                 </div>
                             </div>
@@ -183,41 +219,43 @@ export default function Navbar({ isloading }) {
                     }
 
                     <div className="w-full container px-10 py-3">
-                        <div className="container mx-auto flex justify-between items-center">
-                            <div className="containeroverflow-hidden rounded-lg">
+                        <div className="container mx-auto flex justify-between max-mmd:grid max-mmd:grid-cols-1 gap-3 items-center">
+                            <div className="flex gap-10 max-mmd:justify-between">
+                                <div className="containeroverflow-hidden rounded-lg">
+                                    {
+                                        isloading ? (
+                                            <Skeleton width="100px" height="45px" borderRadius="5px" />
+                                        ) : (
+                                            <Link to={'/'}><img className="max-lxx:h-5 max-xl:h-10 h-10 cursor-pointer" src="/marketing.png" alt="" /></Link>
+                                        )
+                                    }
+                                </div>
                                 {
                                     isloading ? (
-                                        <Skeleton width="100px" height="45px" borderRadius="5px" />
+                                        <Skeleton width="110px" height="39px" borderRadius="8px" />
                                     ) : (
-                                        <Link to={'/'}><img className=" h-10 cursor-pointer" src="/marketing.png" alt="" /></Link>
+                                        <div onClick={handleModal} className="cursor-pointer max-lxx:rounded-md rounded-lg max-mmd:w-20 bg-[#DBE9FE] transition-all duration-500 hover:bg-[#b8d1f6]">
+                                            <span className="flex items-center max-lxx:py-1 max-lxx:px-2 py-2 px-3 gap-2">
+                                                <p className=" text-[#2762EA] max-lxx:text-[12px]">Katalog</p>
+                                                <svg className="fill-[#2762EA] w-5 max-lxx:w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M64 160C64 142.3 78.3 128 96 128L480 128C497.7 128 512 142.3 512 160C512 177.7 497.7 192 480 192L96 192C78.3 192 64 177.7 64 160zM128 320C128 302.3 142.3 288 160 288L544 288C561.7 288 576 302.3 576 320C576 337.7 561.7 352 544 352L160 352C142.3 352 128 337.7 128 320zM512 480C512 497.7 497.7 512 480 512L96 512C78.3 512 64 497.7 64 480C64 462.3 78.3 448 96 448L480 448C497.7 448 512 462.3 512 480z" /></svg>
+                                            </span>
+                                        </div>
                                     )
                                 }
                             </div>
                             {
                                 isloading ? (
-                                    <Skeleton width="110px" height="39px" borderRadius="8px" />
-                                ) : (
-                                    <div onClick={handleModal} className="cursor-pointer rounded-lg bg-[#DBE9FE] transition-all duration-500 hover:bg-[#b8d1f6]">
-                                        <span className="flex items-center py-2 px-3 gap-2">
-                                            <p className=" text-[#2762EA]">Katalog</p>
-                                            <svg className="fill-[#2762EA] w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M64 160C64 142.3 78.3 128 96 128L480 128C497.7 128 512 142.3 512 160C512 177.7 497.7 192 480 192L96 192C78.3 192 64 177.7 64 160zM128 320C128 302.3 142.3 288 160 288L544 288C561.7 288 576 302.3 576 320C576 337.7 561.7 352 544 352L160 352C142.3 352 128 337.7 128 320zM512 480C512 497.7 497.7 512 480 512L96 512C78.3 512 64 497.7 64 480C64 462.3 78.3 448 96 448L480 448C497.7 448 512 462.3 512 480z" /></svg>
-                                        </span>
-                                    </div>
-                                )
-                            }
-                            {
-                                isloading ? (
                                     <Skeleton width="400px" height="39px" borderRadius="8px" />
                                 ) : (
-                                    <div className="border border-gray-400 rounded-lg">
-                                        <span className="flex gap-3 px-3 py-1">
-                                            <input value={query} onChange={(e) => setquery(e.target.value)} className="outline-none bg-transparent border-spacing-0 w-[330px]" type="text" placeholder="Mahsulotlar va kategorylar qidirish..." />
+                                    <div className="border border-gray-400 rounded-lg max-lxx:hidden">
+                                        <span className="flex gap-3 px-3 py-1.5">
+                                            <input value={query} onChange={(e) => setquery(e.target.value)} className="outline-none max-xl:w-full max-xcc:text-sm bg-transparent border-spacing-0 w-[330px]" type="text" placeholder="Mahsulot yoki kategorylar..." />
                                             <p className="">
-                                                <svg className="w-7 cursor-pointer fill-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" /></svg>
+                                                <svg className="w-7 cursor-pointer fill-gray-400 max-xcc:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" /></svg>
                                             </p>
                                         </span>
                                         {query && (
-                                            <div className="w-[395px] mt-2 h-auto max-h-[300px] border border-gray-400 bg-white rounded-lg absolute z-50 overflow-y-auto">
+                                            <div className="w-[395px] max-xcc:w-[295px] mt-2 h-auto max-h-[300px] border border-gray-400 bg-white rounded-lg absolute z-50 overflow-y-auto">
                                                 {
                                                     filter.length > 0 ? (
                                                         <div className="p-3">
@@ -278,7 +316,7 @@ export default function Navbar({ isloading }) {
                                         <Link to={'/saralangan'}>
                                             <div className="flex gap-2 cursor-pointer">
                                                 <svg width="22" height="22" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M442.9 144C415.6 144 389.9 157.1 373.9 179.2L339.5 226.8C335 233 327.8 236.7 320.1 236.7C312.4 236.7 305.2 233 300.7 226.8L266.3 179.2C250.3 157.1 224.6 144 197.3 144C150.3 144 112.2 182.1 112.2 229.1C112.2 279 144.2 327.5 180.3 371.4C221.4 421.4 271.7 465.4 306.2 491.7C309.4 494.1 314.1 495.9 320.2 495.9C326.3 495.9 331 494.1 334.2 491.7C368.7 465.4 419 421.3 460.1 371.4C496.3 327.5 528.2 279 528.2 229.1C528.2 182.1 490.1 144 443.1 144zM335 151.1C360 116.5 400.2 96 442.9 96C516.4 96 576 155.6 576 229.1C576 297.7 533.1 358 496.9 401.9C452.8 455.5 399.6 502 363.1 529.8C350.8 539.2 335.6 543.9 320 543.9C304.4 543.9 289.2 539.2 276.9 529.8C240.4 502 187.2 455.5 143.1 402C106.9 358.1 64 297.7 64 229.1C64 155.6 123.6 96 197.1 96C239.8 96 280 116.5 305 151.1L320 171.8L335 151.1z" /></svg>
-                                                <h3>Saralangan</h3>
+                                                <h3 className="max-sm:hidden">Saralangan</h3>
                                             </div>
                                         </Link>
                                     )
@@ -291,7 +329,7 @@ export default function Navbar({ isloading }) {
                                             <svg className="transition-all duration-500" data-v-212921f5="" width="22" height="22" viewBox="0 0 24 24" fill="black" xmlns="http://www.w3.org/2000/svg" class="ui-icon  slightly transparent icon-cart">
                                                 <path fill-rule="evenodd" clip-rule="evenodd" d="M9 6.5C9 4.88779 10.2402 3.5 12 3.5C13.7598 3.5 15 4.88779 15 6.5V7.5H9V6.5ZM7.5 9V11.5H9V9H15V11.5H16.5V9H18.5V19.75C18.5 20.1642 18.1642 20.5 17.75 20.5H6.25C5.83579 20.5 5.5 20.1642 5.5 19.75V9H7.5ZM7.5 7.5V6.5C7.5 4.11221 9.35984 2 12 2C14.6402 2 16.5 4.11221 16.5 6.5V7.5H19.25H20V8.25V19.75C20 20.9926 18.9926 22 17.75 22H6.25C5.00736 22 4 20.9926 4 19.75V8.25V7.5H4.75H7.5Z"></path>
                                             </svg>
-                                            <h3>Savat</h3>
+                                            <h3 className="max-sm:hidden">Savat</h3>
                                         </div>
                                     )
                                 }
@@ -301,11 +339,82 @@ export default function Navbar({ isloading }) {
                                     ) : (
                                         <div className="flex gap-2 cursor-pointer transition-all duration-500">
                                             <svg className="transition-all duration-500" width="22" height="22" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M240 192C240 147.8 275.8 112 320 112C364.2 112 400 147.8 400 192C400 236.2 364.2 272 320 272C275.8 272 240 236.2 240 192zM448 192C448 121.3 390.7 64 320 64C249.3 64 192 121.3 192 192C192 262.7 249.3 320 320 320C390.7 320 448 262.7 448 192zM144 544C144 473.3 201.3 416 272 416L368 416C438.7 416 496 473.3 496 544L496 552C496 565.3 506.7 576 520 576C533.3 576 544 565.3 544 552L544 544C544 446.8 465.2 368 368 368L272 368C174.8 368 96 446.8 96 544L96 552C96 565.3 106.7 576 120 576C133.3 576 144 565.3 144 552L144 544z" /></svg>
-                                            <h3>Profil</h3>
+                                            <h3 className="max-sm:hidden">Profil</h3>
                                         </div>
                                     )
                                 }
+                                <p>
+                                    <svg onClick={() => toggleModal(true)} className="w-7 hidden max-lxx:flex cursor-pointe max-xcc:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" /></svg>
+                                </p>
                             </div>
+                            {modal ? (
+                                isloading ? (
+                                    <Skeleton width="400px" height="39px" borderRadius="8px" />
+                                ) : (
+                                    <div className="border border-gray-400 max-lg:hidden rounded-lg mb-3">
+                                        <span className="flex gap-3 px-3 py-1.5">
+                                            <input value={query} onChange={(e) => setquery(e.target.value)} className="outline-none max-xl:w-full max-sm:text-[12px] max-xcc:text-sm bg-transparent border-spacing-0 w-[330px]" type="text" placeholder="Mahsulot yoki kategorylar..." />
+                                            <p className="">
+                                                <svg className="w-7 cursor-pointer fill-gray-400 max-xcc:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" /></svg>
+                                            </p>
+                                        </span>
+                                        {query && (
+                                            <div className="w-[395px] mt-2 max-xcc:w-[295px] h-[300px] max-sm:w-[268px] border border-gray-400 bg-white rounded-lg absolute z-50 overflow-y-auto">
+                                                {
+                                                    filter.length > 0 ? (
+                                                        <div className="p-3">
+                                                            <div className="flex items-center gap-2 mb-3 p-2 bg-blue-50 rounded-lg">
+                                                                <svg className="w-5 fill-blue-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                                    <path d="M310.6 194.3L243.4 222.5L243.4 107.2L188.7 297.5L243.4 273.3L243.4 403.6L310.6 194.3zM227.4 97.6L226.1 102.3L210.9 155.2C170.6 170.7 142 209.8 142 255.5C142 307.8 176.3 351.4 225.4 361L225.4 414.6C147.5 404.1 90 336.4 90 255.6C90 175.1 149.8 108.4 227.4 97.6zM538.8 544.8C527.6 556 515.7 557.1 510.2 555.3C504.8 553.5 483.1 535.4 449.8 510.9C416.5 486.3 416.2 475.2 406.8 454.2C397.4 433.3 376.4 411.6 349.3 401.8L339.6 387.1C314.9 404 286.6 414 258.3 415.8L260.4 409.2L276.3 359.7C322.8 347.8 357.2 305.7 357.2 255.5C357.2 201 318.8 153.4 261.2 148.4L261.2 96.3C344.4 101.4 410 170.8 410 255.6C410 289.2 398.8 320.3 381 346L395.6 355.6C405.4 382.7 427.1 403.6 448 413C468.9 422.4 480.2 422.7 504.8 456C529.4 489.2 547.5 510.9 549.3 516.3C551.1 521.7 550 533.6 538.8 544.8zM528.9 526.9C528.9 522.5 525.3 518.9 520.9 518.9C516.5 518.9 512.9 522.5 512.9 526.9C512.9 531.3 516.5 534.9 520.9 534.9C525.3 534.9 528.9 531.3 528.9 526.9z" />
+                                                                </svg>
+                                                                <span className="text-blue-600 font-medium">
+                                                                    {filter.length} ta mahsulot topildi
+                                                                </span>
+                                                            </div>
+                                                            <div className=" space-y-2">
+                                                                {filter.map((item) => (
+                                                                    <Link to={`/product/${item.title}`}>
+                                                                        <div key={item.id} className="!flex group items-center gap-3 p-2 hover:bg-gray-100 rounded-lg cursor-pointer transition-all duration-500"
+                                                                            onClick={() => { setquery("") }}>
+                                                                            {item.img && (
+                                                                                <img src={item.img}
+                                                                                    alt={item.img}
+                                                                                    className="w-14 h-14 max-xs:w-10 max-xs:h-10 object-cover rounded-lg"
+                                                                                />
+                                                                            )}
+                                                                            <div className="flex-1">
+                                                                                <h4 className="font-medium line-clamp-2 text-gray-800 text-sm max-xs:text-[15px]">{item.title}</h4>
+                                                                                {item.price && (
+                                                                                    <p className="text-[#015AC1] text-xs font-semibold">{item.price} so'm</p>
+                                                                                )}
+                                                                            </div>
+                                                                            <svg className="w-6 h-6 hidden group-hover:flex transition-all duration-500 rotate-[270deg] text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M160 128C142.3 128 128 113.7 128 96C128 78.3 142.3 64 160 64L256 64C309 64 352 107 352 160L352 466.7L425.4 393.3C437.9 380.8 458.2 380.8 470.7 393.3C483.2 405.8 483.2 426.1 470.7 438.6L342.7 566.6C330.2 579.1 309.9 579.1 297.4 566.6L169.4 438.6C156.9 426.1 156.9 405.8 169.4 393.3C181.9 380.8 202.2 380.8 214.7 393.3L288 466.7L288 160C288 142.3 273.7 128 256 128L160 128z" /></svg>
+                                                                        </div>
+                                                                    </Link>
+                                                                ))}
+                                                            </div>
+                                                        </div>
+                                                    ) : (
+                                                        <div className="p-4 text-center">
+                                                            <svg className="w-12 h-12 mx-auto text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                            </svg>
+                                                            <p className="text-gray-500 font-medium">Hech narsa topilmadi</p>
+                                                            <p className="text-gray-400 text-sm mt-1">
+                                                                "<span className="font-medium">{query}</span>" so'rovi bo'yicha natija yo'q
+                                                            </p>
+                                                        </div>
+                                                    )
+                                                }
+                                            </div>
+                                        )
+                                        }
+                                    </div>
+                                )
+                            ) : (
+                                ''
+                            )
+                            }
                         </div>
                     </div>
                 </div>
@@ -453,30 +562,31 @@ export default function Navbar({ isloading }) {
                     <Skeleton width="100%" height="200px" className="!absolute left-0" />
                 ) : (
                     <div className="w-[100%] absolute left-0 bg-[#254c87]">
-                        <div className="container py-10 px-10 grid grid-cols-4">
+                        <div className="container py-10 px-10 grid grid-cols-1 sm:grid-cols-2 xm:grid-cols-1 lg:grid-cols-4 gap-4">
                             <div>
                                 <img className="h-20 mb-4 cursor-pointer" src="/logoma.png" alt="" />
                                 <h2 className="text-gray-300">Siz UlTRA MARKET tanlab adashmadingiz. Bizning marketimiz siz uchun eng yaxshi va arzon narxlardadir.</h2>
                             </div>
-                            <div className="px-10">
-                                <h1 className="text-white text-xl font-semibold mb-2">Foydalanuvchilar</h1>
-                                <ul>
-                                    <li className="text-white mb-1 cursor-pointer">Yusupov Javohir</li>
-                                    <li className="text-white mb-1 cursor-pointer">Nizomiddinov Fazliddin</li>
-                                    <li className="text-white mb-1 cursor-pointer">Ergashev Mashhurbek</li>
-                                    <li className="text-white mb-1 cursor-pointer">Sirojiddinov Shamsiddin</li>
-                                    <li className="text-white mb-1 cursor-pointer">Xolnazarov Og'abek</li>
+                            <div>
+                                <h1 className="text-white font-semibold mb-2 text-[15px] lg:text-xl">Foydalanuvchilar</h1>
+                                <ul className="text-white">
+                                    <li className="mb-1 cursor-pointer text-[12px] sm:text-sm md:text-base lg:text-base">Yusupov Javohir</li>
+                                    <li className="mb-1 cursor-pointer text-[12px] sm:text-sm md:text-base lg:text-base">Nizomiddinov Fazliddin</li>
+                                    <li className="mb-1 cursor-pointer text-[12px] sm:text-sm md:text-base lg:text-base">Ergashev Mashhurbek</li>
+                                    <li className="mb-1 cursor-pointer text-[12px] sm:text-sm md:text-base lg:text-base">Sirojiddinov Shamsiddin</li>
+                                    <li className="mb-1 cursor-pointer text-[12px] sm:text-sm md:text-base lg:text-base">Xolnazarov Og'abek</li>
                                 </ul>
+
                             </div>
                             <div>
-                                <h1 className="text-white text-xl font-semibold mb-2">Ishtimoiy Tarmoqlar</h1>
-                                <div className="flex gap-4">
+                                <h1 className="text-white font-semibold mb-2 text-[15px] lg:text-xl">Ishtimoiy Tarmoqlar</h1>
+                                <div className=" flex flex-wrap gap-4 lg:flex lg:gap-2 xl:flex-wrap">
                                     <a href="https://t.me/Fazliddin_iq">
                                         <div className="w-11 h-11 bg-[#015dd6a6] cursor-pointer rounded-lg flex items-center justify-center transition-all duration-500 hover:bg-[#0165e0]">
                                             <svg className="w-9 fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M320 72C183 72 72 183 72 320C72 457 183 568 320 568C457 568 568 457 568 320C568 183 457 72 320 72zM435 240.7C431.3 279.9 415.1 375.1 406.9 419C403.4 437.6 396.6 443.8 390 444.4C375.6 445.7 364.7 434.9 350.7 425.7C328.9 411.4 316.5 402.5 295.4 388.5C270.9 372.4 286.8 363.5 300.7 349C304.4 345.2 367.8 287.5 369 282.3C369.2 281.6 369.3 279.2 367.8 277.9C366.3 276.6 364.2 277.1 362.7 277.4C360.5 277.9 325.6 300.9 258.1 346.5C248.2 353.3 239.2 356.6 231.2 356.4C222.3 356.2 205.3 351.4 192.6 347.3C177.1 342.3 164.7 339.6 165.8 331C166.4 326.5 172.5 322 184.2 317.3C256.5 285.8 304.7 265 328.8 255C397.7 226.4 412 221.4 421.3 221.2C423.4 221.2 427.9 221.7 430.9 224.1C432.9 225.8 434.1 228.2 434.4 230.8C434.9 234 435 237.3 434.8 240.6z" /></svg>
                                         </div>
                                     </a>
-                                    <a href="https://www.instagram.com/fazliddin_nizomiddinov_/">
+                                    <a href="https://www.instagram.com/nizomiddinov_2o11/">
                                         <div className="w-11 h-11 bg-[#015dd6a6] cursor-pointer rounded-lg flex items-center justify-center transition-all duration-500 hover:bg-[#0165e0]">
                                             <svg className="w-9 fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M320.3 205C256.8 204.8 205.2 256.2 205 319.7C204.8 383.2 256.2 434.8 319.7 435C383.2 435.2 434.8 383.8 435 320.3C435.2 256.8 383.8 205.2 320.3 205zM319.7 245.4C360.9 245.2 394.4 278.5 394.6 319.7C394.8 360.9 361.5 394.4 320.3 394.6C279.1 394.8 245.6 361.5 245.4 320.3C245.2 279.1 278.5 245.6 319.7 245.4zM413.1 200.3C413.1 185.5 425.1 173.5 439.9 173.5C454.7 173.5 466.7 185.5 466.7 200.3C466.7 215.1 454.7 227.1 439.9 227.1C425.1 227.1 413.1 215.1 413.1 200.3zM542.8 227.5C541.1 191.6 532.9 159.8 506.6 133.6C480.4 107.4 448.6 99.2 412.7 97.4C375.7 95.3 264.8 95.3 227.8 97.4C192 99.1 160.2 107.3 133.9 133.5C107.6 159.7 99.5 191.5 97.7 227.4C95.6 264.4 95.6 375.3 97.7 412.3C99.4 448.2 107.6 480 133.9 506.2C160.2 532.4 191.9 540.6 227.8 542.4C264.8 544.5 375.7 544.5 412.7 542.4C448.6 540.7 480.4 532.5 506.6 506.2C532.8 480 541 448.2 542.8 412.3C544.9 375.3 544.9 264.5 542.8 227.5zM495 452C487.2 471.6 472.1 486.7 452.4 494.6C422.9 506.3 352.9 503.6 320.3 503.6C287.7 503.6 217.6 506.2 188.2 494.6C168.6 486.8 153.5 471.7 145.6 452C133.9 422.5 136.6 352.5 136.6 319.9C136.6 287.3 134 217.2 145.6 187.8C153.4 168.2 168.5 153.1 188.2 145.2C217.7 133.5 287.7 136.2 320.3 136.2C352.9 136.2 423 133.6 452.4 145.2C472 153 487.1 168.1 495 187.8C506.7 217.3 504 287.3 504 319.9C504 352.5 506.7 422.6 495 452z" /></svg>
                                         </div>
@@ -494,25 +604,27 @@ export default function Navbar({ isloading }) {
                                 </div>
                             </div>
                             <div>
-                                <h1 className="text-white text-xl font-semibold mb-2">Kontaktlar</h1>
-                                <div className="rounded-xl w-[280px] ">
-                                    <div className="py-3 px-3">
-                                        <div className="flex items-center gap-4 mb-5">
-                                            <div className="flex items-center gap-3 w-12 h-12 bg-[#006eff] rounded-full justify-center">
-                                                <svg className="w-8 fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M224.2 89C216.3 70.1 195.7 60.1 176.1 65.4L170.6 66.9C106 84.5 50.8 147.1 66.9 223.3C104 398.3 241.7 536 416.7 573.1C493 589.3 555.5 534 573.1 469.4L574.6 463.9C580 444.2 569.9 423.6 551.1 415.8L453.8 375.3C437.3 368.4 418.2 373.2 406.8 387.1L368.2 434.3C297.9 399.4 241.3 341 208.8 269.3L253 233.3C266.9 222 271.6 202.9 264.8 186.3L224.2 89z" /></svg>
+                                <h1 className="text-white font-semibold mb-4 text-[15px] lg:text-xl">Kontaktlar</h1>
+                                <div>
+                                    <div>
+                                        <div className="flex items-center gap-2 mb-5">
+                                            <div className="flex items-center gap-3 !w-10 !h-10 md:w-10 md:h-10 lg:w-6 lg:h-6 bg-[#006eff] rounded-full justify-center">
+                                                <svg className="!w-7 !h-7 xl:w-5 xl:h-5 fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                    <path d="M224.2 89C216.3 70.1 195.7 60.1 176.1 65.4L170.6 66.9C106 84.5 50.8 147.1 66.9 223.3C104 398.3 241.7 536 416.7 573.1C493 589.3 555.5 534 573.1 469.4L574.6 463.9C580 444.2 569.9 423.6 551.1 415.8L453.8 375.3C437.3 368.4 418.2 373.2 406.8 387.1L368.2 434.3C297.9 399.4 241.3 341 208.8 269.3L253 233.3C266.9 222 271.6 202.9 264.8 186.3L224.2 89z" />
+                                                </svg>
                                             </div>
                                             <span>
                                                 <h1 className="text-white text-lg font-semibold">Telefon raqam</h1>
                                                 <h2 className="text-white text-sm">+998 91 226 2988</h2>
                                             </span>
                                         </div>
-                                        <div className="flex items-center gap-4">
-                                            <div className="flex items-center gap-3 w-12 h-12 bg-[#006eff] rounded-full justify-center">
-                                                <svg className="w-8 fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M112 128C85.5 128 64 149.5 64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176C576 149.5 554.5 128 528 128L112 128zM64 260L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 260L377.6 408.8C343.5 434.4 296.5 434.4 262.4 408.8L64 260z" /></svg>
+                                        <div className="flex items-center gap-2">
+                                            <div className="flex items-center gap-3 !w-10 !h-10 md:w-10 md:h-10 lg:w-6 lg:h-6 bg-[#006eff] xl:w-8 xl:h-8 rounded-full justify-center">
+                                                <svg className="!w-7 !h-7 xl:w-5 xl:h-5 fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M112 128C85.5 128 64 149.5 64 176C64 191.1 71.1 205.3 83.2 214.4L291.2 370.4C308.3 383.2 331.7 383.2 348.8 370.4L556.8 214.4C568.9 205.3 576 191.1 576 176C576 149.5 554.5 128 528 128L112 128zM64 260L64 448C64 483.3 92.7 512 128 512L512 512C547.3 512 576 483.3 576 448L576 260L377.6 408.8C343.5 434.4 296.5 434.4 262.4 408.8L64 260z" /></svg>
                                             </div>
                                             <span>
                                                 <h1 className="text-white text-lg font-semibold">Email manzil</h1>
-                                                <h2 className="text-white text-sm">ultramarket111@gmail.com</h2>
+                                                <h2 className="text-white text-sm xl:text-[10px]">ultramarket111@gmail.com</h2>
                                             </span>
                                         </div>
                                     </div>

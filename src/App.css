@@ -143,5 +143,5 @@ body {
 }
 
 .glow-circle {
-  animation: spinFade 7s linear infinite;
+  animation: spinFade 5s linear infinite;
 }

@@ -43,12 +43,12 @@ export default function Mahsulotlar({ isloading }) {
                             <Skeleton width="380px" height="33px" borderRadius="3px" />
                         ) : (
                             <div className='cursor-pointer'>
-                                <h1 className='text-2xl font-semibold'>Ultra Marketda barcha mahsulotlar</h1>
+                                <h1 className='text-2xl font-semibold max-xs:text-base'>Ultra Marketda barcha mahsulotlar</h1>
                             </div>
                         )
                     }
                 </div>
-                <div className='grid grid-cols-4 gap-4'>
+                <div className='grid grid-cols-4 gap-4 max-xs:grid-cols-1'>
                     {
                         isloading ? (
                             [...Array(20)].map((_, i) => (

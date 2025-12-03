@@ -13,7 +13,16 @@ export default function Companiyats() {
     const filtrs = Dates.find(item =>
         item.title.toLowerCase() === decodeURIComponent(title).toLowerCase()
     );
-    const [moth, setmoth] = useState('24')
+    const [moth, setmoth] = useState(24)
+    const mothe = (e) => {
+        setmoth(e)
+    }
+    const cleanPrice = Number(String(filtrs.price).replace(/[^\d]/g, ""));
+    const formatNumber = (num) => {
+        return Number(num).toLocaleString("uz-UZ");
+    };
+
+
     if (!filtrs) {
         return (
             <div className="container py-20">
@@ -23,12 +32,6 @@ export default function Companiyats() {
             </div>
         );
     }
-    const oyNarxlari = {
-        "24": "21 499 so'm/oyiga",
-        "12": "42 998 so'm/oyiga",
-        "6": "85 996 so'm/oyiga",
-        "3": "171 992 so'm/oyiga",
-    };
     const [favorites, setFavorites] = useState(() => {
         const saved = localStorage.getItem("favorites");
         return saved ? JSON.parse(saved) : {};
@@ -71,14 +74,14 @@ export default function Companiyats() {
                         <button className="slider-next absolute right-0 top-52 z-20 w-[40px] h-[40px] rounded-full bg-gray-600/20 border border-white text-white flex items-center justify-center">
                             <ChevronRight className="w-7 h-7" />
                         </button>
-                        {filtrs?.imgs?.map((img, i) => (
+                        {filtrs?.imgs?.slice(0, 4).map((img, i) => (
                             <SwiperSlide key={i} className="rounded-lg overflow-hidden border">
                                 <img src={img} className="" />
                             </SwiperSlide>
                         ))}
                     </Swiper>
                 </div>
-                <div className='border border-[#D7D7D9] -translate-y-9 rounded-lg'>
+                <div className='border border-[#D7D7D9] rounded-lg'>
                     <div className='py-2 px-2'>
                         <div className='flex flex-wrap mb-3 gap-2 w-full'>
                             {filtrs?.imgs?.slice(0, 4).map((imgSrc, i) => (
@@ -93,17 +96,31 @@ export default function Companiyats() {
                             <div className='py-5 px-5'>
                                 <div className='bg-[#E9EAF1] mb-2 rounded-lg'>
                                     <div className=' items-center gap-1 px-1 flex py-2'>
-                                        {['24', '12', '6', '3'].map((oy) => (
-                                            <div key={oy} onClick={() => setmoth(oy)} className={`py-1 px-5 rounded-lg text-sm cursor-pointer transition-all duration-500 hover:bg-gray-300 ${moth === oy ? "bg-blue-500 text-white" : "hover:bg-gray-100"}`}>
-                                                {oy} oy
-                                            </div>
-                                        ))}
+                                        <div onClick={() => mothe(24)} className={`py-1 px-5 rounded-lg text-sm cursor-pointer transition-all duration-300 hover:bg-gray-300 ${moth === 24 ? ' bg-[#025BC1] text-white hover:bg-[#025BC1]' : ''}`}>
+                                            24 oy
+                                        </div>
+                                        <div onClick={() => mothe(12)} className={`py-1 px-5 rounded-lg text-sm cursor-pointer transition-all duration-300 hover:bg-gray-300 ${moth === 12 ? ' bg-[#025BC1] text-white hover:bg-[#025BC1]' : ''}`}>
+                                            12 oy
+                                        </div>
+                                        <div onClick={() => mothe(6)} className={`py-1 px-5 rounded-lg text-sm cursor-pointer transition-all duration-300 hover:bg-gray-300 ${moth === 6 ? ' bg-[#025BC1] text-white hover:bg-[#025BC1]' : ''}`}>
+                                            6 oy
+                                        </div>
+                                        <div onClick={() => mothe(3)} className={`py-1 px-5 rounded-lg text-sm cursor-pointer transition-all duration-300 hover:bg-gray-300 ${moth === 3 ? ' bg-[#025BC1] text-white hover:bg-[#025BC1]' : ''}`}>
+                                            3 oy
+                                        </div>
                                     </div>
-                                    {/* </div> */}
                                 </div>
                                 <div className='rounded-lg'>
-                                    <div className='text-[15px] py-2 px-3 font-semibold text-blue-700'>
-                                        {oyNarxlari[moth]} x {moth}
+                                    <div className='text-[15px] py-2 font-semibold flex  items-center text-blue-700'>
+                                        <div className='py-1 px-3 rounded-l-lg '>
+                                            {formatNumber(
+                                                moth === 24 ? (cleanPrice / 24).toFixed(1) :
+                                                    moth === 12 ? (cleanPrice / 12).toFixed(1) :
+                                                        moth === 6 ? (cleanPrice / 6).toFixed(1) :
+                                                            moth === 3 ? (cleanPrice / 3).toFixed(1) : ""
+                                            )} so'm
+                                        </div>
+                                         x {moth}
                                     </div>
                                 </div>
                             </div>

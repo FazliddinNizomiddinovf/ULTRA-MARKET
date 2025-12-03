@@ -1,6 +1,16 @@
 const watch = [
     {
         "id": 1,
+        "title": "Aqlli soat Smart Watch BIG T800 Pro Max, Android va iOS uchun.",
+        "price": "201 600 so'm",
+        "oyprice": "14 875 som/oyiga",
+        "key": "Aqlli Soat",
+        "category": "Aqlli Soat",
+        "img": "/aqlli_watch.jpg",
+        "imgs": ["/aqlli_watch.jpg", "/watchs.jpg", "/watchs1.jpg", "/watchs2.jpg", "/watchs3.jpg"]
+    },
+    {
+        "id": 2,
         "title": "Smart soat Smart Watch HK 10 Pro Max Full Amoled, 46 mm",
         "price": "439 680 so'm",
         "oyprice": "32 441 so'm/oyiga",
@@ -10,20 +20,10 @@ const watch = [
         "imgs": ["/soat.jpg", "/soat1.jpg", "/soat2.jpg", "/soat3.jpg", "/soat4.jpg"]
     },
     {
-        "id": 2,
-        "title": "Smart Watch BIG T800 Pro Max, Android/iOS, simsiz zaryadlash, bildirishnomalar",
-        "price": "62 400 so'm",
-        "oyprice": "4 604 so'm/oyiga",
-        "key": "Aqlli Soat",
-        "category": "Aqlli Soat",
-        "img": "/watch.jpg",
-        "imgs": ["/watch.jpg", "/watch1.jpg", "/watch2.jpg"]
-    },
-    {
         "id": 3,
         "title": "Aqlli soatlar Apple Watch Ultra 2 2024 GPS + Cellular 49 mm, qora titan korpus, kamarlar qora, okean",
-        "price": "18 915 000 so'm",
-        "oyprice": "250 000 so'm/oyiga",
+        "price": "453 000 so'm",
+        "oyprice": "35 890 so'm/oyiga",
         "key": "Aqlli Soat",
         "category": "Aqlli Soat",
         "img": "/nine.jpg",
@@ -46,8 +46,8 @@ const watch = [
         "oyprice": "4 604 so'm/oyiga",
         "key": "Aqlli Soat",
         "category": "Aqlli Soat",
-        "img": "/watch8.jpg",
-        "imgs": ["/watch8.jpg", "/watch9.jpg", "/watch10.jpg", "/watch11.jpg"]
+        "img": "/watch.jpg",
+        "imgs": ["/watch.jpg", "/watch1.jpg", "/watch2.jpg"]
     },
     {
         "id": 6,
@@ -71,13 +71,14 @@ const watch = [
     },
     {
         "id": 8,
-        "title": "Aqlli soat Smart Watch BIG T800 Pro Max, Android va iOS uchun.",
-        "price": "201 600 so'm",
-        "oyprice": "14 875 som/oyiga",
+
+        "title": "Smart Watch BIG T800 Pro Max, Android/iOS, simsiz zaryadlash, bildirishnomalar",
+        "price": "62 400 so'm",
+        "oyprice": "4 604 so'm/oyiga",
         "key": "Aqlli Soat",
         "category": "Aqlli Soat",
-        "img": "/aqlli_watch.jpg",
-        "imgs": ["/aqlli_watch.jpg", "/watchs.jpg", "/watchs1.jpg", "/watchs2.jpg", "/watchs3.jpg"]
+        "img": "/watch8.jpg",
+        "imgs": ["/watch8.jpg", "/watch9.jpg", "/watch10.jpg", "/watch11.jpg"]
     },
     {
         "id": 9,
@@ -1503,7 +1504,7 @@ const watch = [
         "imgs": ["", "", "", ""]
     },
     {
-        "id": 149,
+        "id": 150,
         "title": "",
         "price": "",
         "oyprice": "",

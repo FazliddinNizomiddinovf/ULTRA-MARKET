@@ -9,16 +9,28 @@ export default {
       center: true,
       padding: "1rem",
       screens: {
-        'xs': '300px',    // juda kichik telefonlar
-        'sm': '480px',    // kichik telefonlar
-        'md': '640px',    // katta telefonlar / kichik tabletlar
-        'lg': '768px',    // tabletlar
-        'xl': '1024px',   // kichik laptoplar
-        '2xl': '1280px',  // desktop
-        '3xl': '1536px',  // katta desktop ekranlar
+        'sm': '480px',
+        'xm': '570px',
+        'md': '640px',
+        'lg': '768px',
+        'xl': '1000px',
+        '2xl': '1280px',
       },
     },
-    extend: {},
+    extend: {
+      screens: {
+        xss: '340px',
+        xs: '380px',
+        xxs: "400px",
+        ll: "450px",
+        xxl: "480px",
+        ms: "500px",
+        mmd: '680px',
+        lxx: '850px',
+        xcc: "1100px",
+        llx: '1536px',
+      },
+    },
   },
   plugins: [],
 }
