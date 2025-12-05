@@ -52,7 +52,7 @@ export default function Home({ isloading }) {
                         <div>
                             <h1 className='text-3xl font-semibold mb-3 text-[#004aad] max-xs:text-lg max-xs:text-center'>ULTRA MARKET-texnologiya va zamonaviy mahsulotlar qulay dukon!</h1>
                             <p className='font-normal mb-3 text-[#004aad max-xs:text-center'>Planshetlar, Noutbooklar, Smartfonlar, Maishiy texnikalar, Bollar uchun uyiinchoqlar, Qishki kiyimlar, Turli tarmoqlar, Kiyiladigan gajetlar va boshqalar...</p>
-                            <NavLink to='/mahsulotlar' className={'flex justify-center'}><button className='px-4 py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1] max-xs:flex max-xs:justify-center max-xs:items-center xs:py-1 max-xs:px-2 max-xs:text-lg'>Mahsulotlarni ko'rish</button></NavLink>
+                            <NavLink to='/mahsulotlar'><button className='px-4 py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
                         </div>
                     </div>
                 </div>

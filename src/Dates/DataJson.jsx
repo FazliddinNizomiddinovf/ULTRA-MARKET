@@ -41,7 +41,7 @@ const watch = [
     },
     {
         "id": 5,
-        "title": "Smart Watch BIG T800 Pro Max, Android/iOS, simsiz zaryadlash, bildirishnomalar",
+        "title": "Smart Watch BIG T800 Pro Max, Android iOS, simsiz zaryadlash, bildirishnomalar",
         "price": "62 400 so'm",
         "oyprice": "4 604 so'm/oyiga",
         "key": "Aqlli Soat",
@@ -71,8 +71,7 @@ const watch = [
     },
     {
         "id": 8,
-
-        "title": "Smart Watch BIG T800 Pro Max, Android/iOS, simsiz zaryadlash, bildirishnomalar",
+        "title": "Smart Watch BIG T800 Pro Max, Androidi OS, simsiz zaryadlash, bildirishnomalar",
         "price": "62 400 so'm",
         "oyprice": "4 604 so'm/oyiga",
         "key": "Aqlli Soat",
@@ -92,7 +91,7 @@ const watch = [
     },
     {
         "id": 10,
-        "title": "Smart Watch 8 Big T800 Pro Max - Android/iPhone uchun, simsiz quvvatlash",
+        "title": "Smart Watch 8 Big T800 Pro Max - Android iPhone uchun, simsiz quvvatlash",
         "price": "66 240 so'm",
         "oyprice": "4 640 so'm/oyiga",
         "key": "Aqlli Soat",
@@ -102,7 +101,7 @@ const watch = [
     },
     {
         "id": 11,
-        "title": "Smart Watch 8 Big T800 Pro Max - Android/iPhone uchun, simsiz quvvatlash",
+        "title": "Smart Watch 8 Big T800 Pro Max - Android iPhone uchun, simsiz quvvatlash",
         "price": "66 240 so'm",
         "oyprice": "4 640 so'm/oyiga",
         "key": "Aqlli Soat",
@@ -292,7 +291,7 @@ const watch = [
     },
     {
         "id": 30,
-        "title": "Smart Watch BIG T800 Pro Max, Android/iOS, simsiz zaryadlash, bildirishnomalar aqlli soat",
+        "title": "Smart Watch BIG T800 Pro Max, Android iOS, simsiz zaryadlash, bildirishnomalar aqlli soat",
         "price": "58 100 so'm",
         "oyprice": "1 833 so'm/oyiga",
         "key": "Aqlli Soat",
@@ -520,12 +519,9 @@ const watch = [
         "img": "/galaxy.jpg",
         "imgs": ["/galaxy.jpg", "/galaxy1.jpg", "/galaxy2.jpg", "/galaxy3.jpg", "/galaxy4.jpg"]
     },
-
-
-
     {
         "id": 53,
-        "title": "Noutbuk MacBook Air 13 M1, M2, M3, 8GB/256GB, 16GB/256GB",
+        "title": "Noutbuk MacBook Air 13 M1, M2, M3, 8GB 256GB, 16GB 256GB",
         "price": "9 107 010 so'm",
         "oyprice": "651 545 so'm/oyiga",
         "key": "Notbook",
@@ -575,7 +571,7 @@ const watch = [
     },
     {
         "id": 58,
-        "title": "Noutbuk Davon DDR4 8 GB 512 GB SSD, 15.6/ FullHD/ IPS/ Windows pro/ Microsoft office",
+        "title": "Noutbuk Davon DDR4 8 GB 512 GB SSD, 15.6 FullHD IPS Windows pro Microsoft office",
         "price": "3 960 000 so'm",
         "oyprice": "324 000 so'm/oyiga",
         "key": "Notbook",
@@ -635,7 +631,7 @@ const watch = [
     },
     {
         "id": 64,
-        "title": "Noutbuk HP ryzen 5 7520U 8/512, Microsoft Office, Windows, Sichqoncha, Ful HD 15.6",
+        "title": "Noutbuk HP ryzen 5 7520U 8 512, Microsoft Office, Windows, Sichqoncha, Ful HD 15.6",
         "price": "4 949 010 so'm",
         "oyprice": "500 945 so'm/oyiga",
         "key": "Notbook",
@@ -655,7 +651,7 @@ const watch = [
     },
     {
         "id": 66,
-        "title": "O'yin uchun kompyuter Core i5 / RAM 16 GB / 512 GB SSD / RX 550 4 GB / RGB CASE",
+        "title": "O'yin uchun kompyuter Core i5  RAM 16 GB  512 GB SSD  RX 550 4 GB  RGB CASE",
         "price": "2 721 510 so'm",
         "oyprice": "543 145 so'm/oyiga",
         "key": "Notbook",
@@ -665,7 +661,7 @@ const watch = [
     },
     {
         "id": 67,
-        "title": "Noutbuk Zett Book 5 N4020/8GB/256GB 15.6 / Win11 / Office2021/Simsiz siqchqoncha sovg'a",
+        "title": "Noutbuk Zett Book 5 N4020 8GB 256GB 15.6  Win11  Office2021 Simsiz siqchqoncha sovg'a",
         "price": "2 563 110 so'm",
         "oyprice": "427 185 so'm/oyiga",
         "key": "Notbook",
@@ -745,7 +741,7 @@ const watch = [
     },
     {
         "id": 75,
-        "title": "Noutbuk Asus Expertbook Intel Core I5 13420H 15.6 FHD IPS RAM16GB DDR5 /512GB SSD",
+        "title": "Noutbuk Asus Expertbook Intel Core I5 13420H 15.6 FHD IPS RAM16GB DDR5 512GB SSD",
         "price": "6 632 990 so'm",
         "oyprice": "1 545 833 so'm/oyiga",
         "key": "Notbook",
@@ -1065,7 +1061,7 @@ const watch = [
     },
     {
         "id": 107,
-        "title": "Jiaenova S25 Ultra – telefon 8GB/256GB, Titanium Black",
+        "title": "Jiaenova S25 Ultra – telefon 8GB 256GB, Titanium Black",
         "price": "1 361 220 so'm",
         "oyprice": "453 145 so'm/oyiga",
         "key": "Smartfon",
@@ -1085,7 +1081,7 @@ const watch = [
     },
     {
         "id": 109,
-        "title": "Smartfon W&O X 16 8/128 GB, X 15 pro max 4/64 GB, 6.8 dyuym, 50 MP, 6000 mAh",
+        "title": "Smartfon W&O X 16 8 128 GB, X 15 pro max 4/64 GB, 6.8 dyuym, 50 MP, 6000 mAh",
         "price": "1 057 420 so'm",
         "oyprice": "323 145 so'm/oyiga",
         "key": "Smartfon",
@@ -1185,30 +1181,30 @@ const watch = [
     },
     {
         "id": 119,
-        "title": "Smartfon Xiaomi Poco X7 PRO 5G 6000 mA/h 90W 12/512 GB gacha, Dimensity 8400-Ultra Face ID",
-        "price": "4 360 020 so'm",
-        "oyprice": "1 532 023 so'm/oyiga",
+        "title": "Poco F5 uchun g'ilof",
+        "price": "27 020 so'm",
+        "oyprice": "4 023 so'm/oyiga",
         "key": "Poco",
         "category": "Smartfon",
-        "img": "https://images.uzum.uz/d3to38dsp2tj49o6jqt0/original.jpg",
-        "imgs": ["https://images.uzum.uz/d3to38dsp2tj49o6jqt0/original.jpg", "	https://images.uzum.uz/d0o6a9q7s4fo7mqajhbg/original.jpg", "https://images.uzum.uz/d0o6a9r3uvph509vh4ug/original.jpg", "https://images.uzum.uz/d0o6a9r3uvph509vh4v0/original.jpg"]
+        "img": "https://images.uzum.uz/cmvnjbjifoubkc6qj2q0/original.jpg",
+        "imgs": ["https://images.uzum.uz/cmvnjbjifoubkc6qj2q0/original.jpg", "https://images.uzum.uz/cmvnjbjifoubkc6qj2pg/original.jpg", "https://images.uzum.uz/cmvnjbjifoubkc6qj2qg/original.jpg"]
     },
     {
         "id": 120,
-        "title": "",
-        "price": "",
-        "oyprice": "",
-        "key": "Quloqchin",
+        "title": "Smartfon Xiaomi POCO M7, bonus Bluetooth quloqchin TWS M10, 7000mAh 33W, 144Hz, 50MP, 8 256GB",
+        "price": "2 381 302 so'm",
+        "oyprice": "543 045 so'm/oyiga",
+        "key": "Poco",
         "category": "Smartfon",
-        "img": "",
-        "imgs": ["", "", "", ""]
+        "img": "https://images.uzum.uz/d2jjfd7iub35i07h4osg/original.jpg",
+        "imgs": ["https://images.uzum.uz/d2jjfd7iub35i07h4osg/original.jpg", "https://images.uzum.uz/d2jjglviub35i07h4p7g/original.jpg", "https://images.uzum.uz/d2jjg9niub35i07h4p3g/original.jpg"]
     },
     {
         "id": 121,
         "title": "",
         "price": "",
-        "oyprice": "",
-        "key": "Quloqchin",
+        "oyprice": "so'm/oyiga",
+        "key": "Poco",
         "category": "Smartfon",
         "img": "",
         "imgs": ["", "", "", ""]
@@ -1217,8 +1213,8 @@ const watch = [
         "id": 122,
         "title": "",
         "price": "",
-        "oyprice": "",
-        "key": "Quloqchin",
+        "oyprice": "so'm/oyiga",
+        "key": "Poco",
         "category": "Smartfon",
         "img": "",
         "imgs": ["", "", "", ""]
@@ -1227,9 +1223,9 @@ const watch = [
         "id": 123,
         "title": "",
         "price": "",
-        "oyprice": "",
-        "key": "Quloqchin",
-        "category": "Quloqchin",
+        "oyprice": "so'm/oyiga",
+        "key": "Poco",
+        "category": "Smartfon",
         "img": "",
         "imgs": ["", "", "", ""]
     },
@@ -1237,9 +1233,9 @@ const watch = [
         "id": 124,
         "title": "",
         "price": "",
-        "oyprice": "",
-        "key": "Quloqchin",
-        "category": "Quloqchin",
+        "oyprice": "so'm/oyiga",
+        "key": "Poco",
+        "category": "Smartfon",
         "img": "",
         "imgs": ["", "", "", ""]
     },
@@ -1247,9 +1243,9 @@ const watch = [
         "id": 125,
         "title": "",
         "price": "",
-        "oyprice": "",
-        "key": "Quloqchin",
-        "category": "Quloqchin",
+        "oyprice": "so'm/oyiga",
+        "key": "Poco",
+        "category": "Smartfon",
         "img": "",
         "imgs": ["", "", "", ""]
     },
@@ -1257,9 +1253,9 @@ const watch = [
         "id": 126,
         "title": "",
         "price": "",
-        "oyprice": "",
-        "key": "Quloqchin",
-        "category": "Quloqchin",
+        "oyprice": "so'm/oyiga",
+        "key": "Poco",
+        "category": "Smartfon",
         "img": "",
         "imgs": ["", "", "", ""]
     },
@@ -1267,9 +1263,9 @@ const watch = [
         "id": 127,
         "title": "",
         "price": "",
-        "oyprice": "",
-        "key": "Quloqchin",
-        "category": "Quloqchin",
+        "oyprice": "so'm/oyiga",
+        "key": "Poco",
+        "category": "Smartfon",
         "img": "",
         "imgs": ["", "", "", ""]
     },
@@ -1277,9 +1273,9 @@ const watch = [
         "id": 128,
         "title": "",
         "price": "",
-        "oyprice": "",
-        "key": "Quloqchin",
-        "category": "Quloqchin",
+        "oyprice": "so'm/oyiga",
+        "key": "Poco",
+        "category": "Smartfon",
         "img": "",
         "imgs": ["", "", "", ""]
     },
@@ -1287,9 +1283,9 @@ const watch = [
         "id": 129,
         "title": "",
         "price": "",
-        "oyprice": "",
-        "key": "Quloqchin",
-        "category": "Quloqchin",
+        "oyprice": "so'm/oyiga",
+        "key": "Poco",
+        "category": "Smartfon",
         "img": "",
         "imgs": ["", "", "", ""]
     },
