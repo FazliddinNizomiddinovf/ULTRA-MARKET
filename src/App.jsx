@@ -22,6 +22,8 @@ import Savol from './Savol/Savol';
 import Bizhaqimizda from './Navbar/Bizhaqimizda/Bizhaqimizda';
 import Boglanish from './Navbar/Boglanish/Boglanish';
 import Companiyats from './Companiyats/Companiyats';
+import Profil from './Navbar/Profil/Profil';
+import Savat from './Navbar/Savat/Savat';
 function App() {
   const [isloading, setloading] = useState(true)
   useEffect(() => {
@@ -91,6 +93,14 @@ function App() {
           element: <Boglanish isloading={isloading}/>
         },
         {
+          path: '/card',
+          element: <Savat isloading={isloading}/>
+        },
+        {
+          path: '/profil',
+          element: <Profil isloading={isloading}/>
+        },
+        {
           element: <Comment isloading={isloading}/>
         },
         {
@@ -99,7 +109,7 @@ function App() {
         }, 
         {
           path: '*',
-          element: <Notfound/>
+          element: <Notfound isloading={isloading}/>
         }
       ]
     }

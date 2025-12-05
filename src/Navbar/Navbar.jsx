@@ -247,7 +247,7 @@ export default function Navbar({ isloading }) {
                                 isloading ? (
                                     <Skeleton width="400px" height="39px" borderRadius="8px" />
                                 ) : (
-                                    <div className="border border-gray-400 rounded-lg max-lxx:hidden">
+                                    <div className="border border-gray-400 rounded-lg max-lx:hidden">
                                         <span className="flex gap-3 px-3 py-1.5">
                                             <input value={query} onChange={(e) => setquery(e.target.value)} className="outline-none max-xl:w-full max-xcc:text-sm bg-transparent border-spacing-0 w-[330px]" type="text" placeholder="Mahsulot yoki kategorylar..." />
                                             <p className="">
@@ -325,33 +325,35 @@ export default function Navbar({ isloading }) {
                                     isloading ? (
                                         <Skeleton width="75px" height="25px" borderRadius="3px" />
                                     ) : (
-                                        <div className="flex gap-2 cursor-pointer transition-all duration-500">
-                                            <svg className="transition-all duration-500" data-v-212921f5="" width="22" height="22" viewBox="0 0 24 24" fill="black" xmlns="http://www.w3.org/2000/svg" class="ui-icon  slightly transparent icon-cart">
-                                                <path fill-rule="evenodd" clip-rule="evenodd" d="M9 6.5C9 4.88779 10.2402 3.5 12 3.5C13.7598 3.5 15 4.88779 15 6.5V7.5H9V6.5ZM7.5 9V11.5H9V9H15V11.5H16.5V9H18.5V19.75C18.5 20.1642 18.1642 20.5 17.75 20.5H6.25C5.83579 20.5 5.5 20.1642 5.5 19.75V9H7.5ZM7.5 7.5V6.5C7.5 4.11221 9.35984 2 12 2C14.6402 2 16.5 4.11221 16.5 6.5V7.5H19.25H20V8.25V19.75C20 20.9926 18.9926 22 17.75 22H6.25C5.00736 22 4 20.9926 4 19.75V8.25V7.5H4.75H7.5Z"></path>
-                                            </svg>
-                                            <h3 className="max-sm:hidden">Savat</h3>
-                                        </div>
+                                        <Link to={'/card'}>
+                                            <div className="flex gap-2 cursor-pointer transition-all duration-500">
+                                                <svg className="transition-all duration-500" data-v-212921f5="" width="22" height="22" viewBox="0 0 24 24" fill="black" xmlns="http://www.w3.org/2000/svg" class="ui-icon  slightly transparent icon-cart">
+                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9 6.5C9 4.88779 10.2402 3.5 12 3.5C13.7598 3.5 15 4.88779 15 6.5V7.5H9V6.5ZM7.5 9V11.5H9V9H15V11.5H16.5V9H18.5V19.75C18.5 20.1642 18.1642 20.5 17.75 20.5H6.25C5.83579 20.5 5.5 20.1642 5.5 19.75V9H7.5ZM7.5 7.5V6.5C7.5 4.11221 9.35984 2 12 2C14.6402 2 16.5 4.11221 16.5 6.5V7.5H19.25H20V8.25V19.75C20 20.9926 18.9926 22 17.75 22H6.25C5.00736 22 4 20.9926 4 19.75V8.25V7.5H4.75H7.5Z"></path>
+                                                </svg>
+                                                <h3 className="max-sm:hidden">Savat</h3>
+                                            </div>
+                                        </Link>
                                     )
                                 }
                                 {
                                     isloading ? (
                                         <Skeleton width="70px" height="25px" borderRadius="3px" />
                                     ) : (
-                                        <div className="flex gap-2 cursor-pointer transition-all duration-500">
+                                        <Link to={'/profil'}><div className="flex gap-2 cursor-pointer transition-all duration-500">
                                             <svg className="transition-all duration-500" width="22" height="22" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M240 192C240 147.8 275.8 112 320 112C364.2 112 400 147.8 400 192C400 236.2 364.2 272 320 272C275.8 272 240 236.2 240 192zM448 192C448 121.3 390.7 64 320 64C249.3 64 192 121.3 192 192C192 262.7 249.3 320 320 320C390.7 320 448 262.7 448 192zM144 544C144 473.3 201.3 416 272 416L368 416C438.7 416 496 473.3 496 544L496 552C496 565.3 506.7 576 520 576C533.3 576 544 565.3 544 552L544 544C544 446.8 465.2 368 368 368L272 368C174.8 368 96 446.8 96 544L96 552C96 565.3 106.7 576 120 576C133.3 576 144 565.3 144 552L144 544z" /></svg>
                                             <h3 className="max-sm:hidden">Profil</h3>
-                                        </div>
+                                        </div></Link>
                                     )
                                 }
                                 <p>
-                                    <svg onClick={() => toggleModal(true)} className="w-7 hidden max-lxx:flex cursor-pointe max-xcc:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" /></svg>
+                                    <svg onClick={() => toggleModal(true)} className="w-7 hidden max-lx:flex cursor-pointe max-xcc:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" /></svg>
                                 </p>
                             </div>
                             {modal ? (
                                 isloading ? (
                                     <Skeleton width="400px" height="39px" borderRadius="8px" />
                                 ) : (
-                                    <div className="border border-gray-400 max-lg:hidden rounded-lg mb-3">
+                                    <div className="border border-gray-400 block max-xl:hidden rounded-lg mb-3">
                                         <span className="flex gap-3 px-3 py-1.5">
                                             <input value={query} onChange={(e) => setquery(e.target.value)} className="outline-none max-xl:w-full max-sm:text-[12px] max-xcc:text-sm bg-transparent border-spacing-0 w-[330px]" type="text" placeholder="Mahsulot yoki kategorylar..." />
                                             <p className="">
@@ -544,11 +546,15 @@ export default function Navbar({ isloading }) {
                     )
                 }
             </div >
+            <div className={` fill-white flex justify-center right-0 group items-center text-center rounded-l-lg py-2 px-2 gap-1 cursor-pointer bg-[#006eff] z-50 fixed bottom-3 transition-all duration-500`}>
+                <svg xmlns="http://www.w3.org/2000/svg" className=' w-7 h-7' viewBox="0 0 640 640"><path d="M128 128C128 110.3 113.7 96 96 96C78.3 96 64 110.3 64 128L64 464C64 508.2 99.8 544 144 544L544 544C561.7 544 576 529.7 576 512C576 494.3 561.7 480 544 480L144 480C135.2 480 128 472.8 128 464L128 128zM534.6 214.6C547.1 202.1 547.1 181.8 534.6 169.3C522.1 156.8 501.8 156.8 489.3 169.3L384 274.7L326.6 217.4C314.1 204.9 293.8 204.9 281.3 217.4L185.3 313.4C172.8 325.9 172.8 346.2 185.3 358.7C197.8 371.2 218.1 371.2 230.6 358.7L304 285.3L361.4 342.7C373.9 355.2 394.2 355.2 406.7 342.7L534.7 214.7z" /></svg>
+                <p className="text-base font-semibold group-hover:max-w-[200px] group-hover:opacity-100 max-w-0  text-white opacity-0 overflow-hidden transition-all duration-500">Dashboard</p>
+            </div>
             {
                 isloading ? (
                     <Skeleton width="45px" height="45px" borderRadius={1000} />
                 ) : (
-                    <div className={`w-[45px] flex justify-center right-28 items-center text-center h-[45px] cursor-pointer rounded-full bg-[#006eff] z-50 fixed bottom-7 hover:bg-[#0154c1] transition-all duration-500 sm:right-2 ${isScrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                    <div className={`flex justify-center right-25 items-center text-center py-2 px-2 cursor-pointer rounded-full bg-[#006eff] z-50 fixed bottom-16 hover:bg-[#0154c1] transition-all duration-500 sm:right-1 ${isScrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'
                         }`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                         <svg className="w-7 tepa fill-white rotate-[270deg]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z" /></svg>
                     </div>

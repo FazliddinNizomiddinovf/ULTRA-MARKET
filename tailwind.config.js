@@ -27,6 +27,7 @@ export default {
         ms: "500px",
         mmd: '680px',
         lxx: '850px',
+        lx: '950px',
         xcc: "1100px",
         llx: '1536px',
       },
