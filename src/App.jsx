@@ -24,6 +24,7 @@ import Boglanish from './Navbar/Boglanish/Boglanish';
 import Companiyats from './Companiyats/Companiyats';
 import Profil from './Navbar/Profil/Profil';
 import Savat from './Navbar/Savat/Savat';
+import Dasgboard from './Navbar/Dasgboard/Dasgboard';
 function App() {
   const [isloading, setloading] = useState(true)
   useEffect(() => {
@@ -99,6 +100,10 @@ function App() {
         {
           path: '/profil',
           element: <Profil isloading={isloading}/>
+        },
+        {
+          path: '/dashboard',
+          element: <Dasgboard isloading={isloading}/>
         },
         {
           element: <Comment isloading={isloading}/>
