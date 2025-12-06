@@ -145,3 +145,15 @@ body {
 .glow-circle {
   animation: spinFade 5s linear infinite;
 }
+/* JivoSite floating button’ni dumaloq qilish */
+#jivo_container {
+    border-radius: 50% !important; /* dumaloq qilish */
+    width: 60px !important;        /* o‘lchamini belgilash */
+    height: 60px !important;
+    overflow: hidden !important;
+    bottom: 20px !important;       /* pastdan masofani sozlash */
+    right: 20px !important;        /* o‘ngdan masofani sozlash */
+}
+iframe[id^="jivo-"] {
+    border-radius: 50% !important;
+}

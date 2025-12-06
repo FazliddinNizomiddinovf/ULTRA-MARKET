@@ -435,11 +435,11 @@ export default function Navbar({ isloading }) {
                                             </div>
                                         </div>
                                     </div>
-                                    <div className=" grid w-full grid-cols-4 gap-10">
+                                    <div className=" grid w-full grid-cols-4 gap-10 max-lx:grid max-lx:grid-cols-3 max-lxx:grid-cols-2 max-mml:grid-cols-2 max-xmm:grid-cols-1">
                                         <div className="">
                                             <div className="flex gap-2 items-center mb-1 cursor-pointer">
-                                                <svg className="fill-blue-500 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M144 128C144 92.7 172.7 64 208 64L432 64C467.3 64 496 92.7 496 128L496 512C496 547.3 467.3 576 432 576L208 576C172.7 576 144 547.3 144 512L144 128zM208 128L208 432L432 432L432 128L208 128zM320 536C337.7 536 352 521.7 352 504C352 486.3 337.7 472 320 472C302.3 472 288 486.3 288 504C288 521.7 302.3 536 320 536z" /></svg>
-                                                <h1 className="text-2xl text-blue-500">Smartfonlar</h1>
+                                                <svg className="fill-blue-500 w-7 max-ms:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M144 128C144 92.7 172.7 64 208 64L432 64C467.3 64 496 92.7 496 128L496 512C496 547.3 467.3 576 432 576L208 576C172.7 576 144 547.3 144 512L144 128zM208 128L208 432L432 432L432 128L208 128zM320 536C337.7 536 352 521.7 352 504C352 486.3 337.7 472 320 472C302.3 472 288 486.3 288 504C288 521.7 302.3 536 320 536z" /></svg>
+                                                <h1 className="text-2xl max-ms:text-lg text-blue-500">Smartfonlar</h1>
                                             </div>
                                             <ul>
                                                 <li className="cursor-pointer mb-[1px]">Poco</li>
@@ -453,8 +453,8 @@ export default function Navbar({ isloading }) {
                                         </div>
                                         <div className="">
                                             <div className="flex gap-2 items-center mb-1 cursor-pointer">
-                                                <svg className="fill-blue-500 w-7" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M9 5a.5.5 0 0 0-1 0v3H6a.5.5 0 0 0 0 1h2.5a.5.5 0 0 0 .5-.5z"></path><path d="M4 1.667v.383A2.5 2.5 0 0 0 2 4.5v7a2.5 2.5 0 0 0 2 2.45v.383C4 15.253 4.746 16 5.667 16h4.666c.92 0 1.667-.746 1.667-1.667v-.383a2.5 2.5 0 0 0 2-2.45V8h.5a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 0-.5-.5H14v-.5a2.5 2.5 0 0 0-2-2.45v-.383C12 .747 11.254 0 10.333 0H5.667C4.747 0 4 .746 4 1.667M4.5 3h7A1.5 1.5 0 0 1 13 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 11.5v-7A1.5 1.5 0 0 1 4.5 3"></path></svg>
-                                                <h1 className="text-2xl text-blue-500">Aqlli Soatlar</h1>
+                                                <svg className="fill-blue-500 w-7 max-ms:w-5" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M9 5a.5.5 0 0 0-1 0v3H6a.5.5 0 0 0 0 1h2.5a.5.5 0 0 0 .5-.5z"></path><path d="M4 1.667v.383A2.5 2.5 0 0 0 2 4.5v7a2.5 2.5 0 0 0 2 2.45v.383C4 15.253 4.746 16 5.667 16h4.666c.92 0 1.667-.746 1.667-1.667v-.383a2.5 2.5 0 0 0 2-2.45V8h.5a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 0-.5-.5H14v-.5a2.5 2.5 0 0 0-2-2.45v-.383C12 .747 11.254 0 10.333 0H5.667C4.747 0 4 .746 4 1.667M4.5 3h7A1.5 1.5 0 0 1 13 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 11.5v-7A1.5 1.5 0 0 1 4.5 3"></path></svg>
+                                                <h1 className="text-2xl max-ms:text-lg text-blue-500">Aqlli Soatlar</h1>
                                             </div>
                                             <div className="flex  items-center mb-1 cursor-pointer">
                                                 <ul>
@@ -466,8 +466,8 @@ export default function Navbar({ isloading }) {
                                         </div>
                                         <div className="">
                                             <div className="flex gap-2 items-center mb-1 cursor-pointer">
-                                                <svg className="fill-blue-500 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M380.8 96C372.7 110.1 368 126.5 368 144L368 160L96 160L96 384L368 384L368 448L96 448C60.7 448 32 419.3 32 384L32 160C32 124.7 60.7 96 96 96L380.8 96zM368 496C368 513.5 372.7 529.9 380.8 544L152 544C138.7 544 128 533.3 128 520C128 506.7 138.7 496 152 496L368 496zM464 96L560 96C586.5 96 608 117.5 608 144L608 496C608 522.5 586.5 544 560 544L464 544C437.5 544 416 522.5 416 496L416 144C416 117.5 437.5 96 464 96zM488 160C474.7 160 464 170.7 464 184C464 197.3 474.7 208 488 208L536 208C549.3 208 560 197.3 560 184C560 170.7 549.3 160 536 160L488 160zM488 256C474.7 256 464 266.7 464 280C464 293.3 474.7 304 488 304L536 304C549.3 304 560 293.3 560 280C560 266.7 549.3 256 536 256L488 256zM544 400C544 382.3 529.7 368 512 368C494.3 368 480 382.3 480 400C480 417.7 494.3 432 512 432C529.7 432 544 417.7 544 400z" /></svg>
-                                                <h1 className="text-2xl text-blue-500">Kompyuterlar</h1>
+                                                <svg className="fill-blue-500 w-7 max-ms:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M380.8 96C372.7 110.1 368 126.5 368 144L368 160L96 160L96 384L368 384L368 448L96 448C60.7 448 32 419.3 32 384L32 160C32 124.7 60.7 96 96 96L380.8 96zM368 496C368 513.5 372.7 529.9 380.8 544L152 544C138.7 544 128 533.3 128 520C128 506.7 138.7 496 152 496L368 496zM464 96L560 96C586.5 96 608 117.5 608 144L608 496C608 522.5 586.5 544 560 544L464 544C437.5 544 416 522.5 416 496L416 144C416 117.5 437.5 96 464 96zM488 160C474.7 160 464 170.7 464 184C464 197.3 474.7 208 488 208L536 208C549.3 208 560 197.3 560 184C560 170.7 549.3 160 536 160L488 160zM488 256C474.7 256 464 266.7 464 280C464 293.3 474.7 304 488 304L536 304C549.3 304 560 293.3 560 280C560 266.7 549.3 256 536 256L488 256zM544 400C544 382.3 529.7 368 512 368C494.3 368 480 382.3 480 400C480 417.7 494.3 432 512 432C529.7 432 544 417.7 544 400z" /></svg>
+                                                <h1 className="text-2xl max-ms:text-lg text-blue-500">Kompyuterlar</h1>
                                             </div>
                                             <div>
                                                 <ul>
@@ -483,8 +483,8 @@ export default function Navbar({ isloading }) {
                                         </div>
                                         <div className="">
                                             <div className="flex gap-2 items-center mb-1 cursor-pointer">
-                                                <svg className="fill-blue-500 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M128 96C92.7 96 64 124.7 64 160L64 400L128 400L128 160L512 160L512 400L576 400L576 160C576 124.7 547.3 96 512 96L128 96zM19.2 448C8.6 448 0 456.6 0 467.2C0 509.6 34.4 544 76.8 544L563.2 544C605.6 544 640 509.6 640 467.2C640 456.6 631.4 448 620.8 448L19.2 448z" /></svg>
-                                                <h1 className="text-2xl text-blue-500">Noutbooklar</h1>
+                                                <svg className="fill-blue-500 w-7 max-ms:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M128 96C92.7 96 64 124.7 64 160L64 400L128 400L128 160L512 160L512 400L576 400L576 160C576 124.7 547.3 96 512 96L128 96zM19.2 448C8.6 448 0 456.6 0 467.2C0 509.6 34.4 544 76.8 544L563.2 544C605.6 544 640 509.6 640 467.2C640 456.6 631.4 448 620.8 448L19.2 448z" /></svg>
+                                                <h1 className="text-2xl max-ms:text-lg text-blue-500">Noutbooklar</h1>
                                             </div>
                                             <div>
                                                 <ul>
@@ -499,8 +499,8 @@ export default function Navbar({ isloading }) {
                                         </div>
                                         <div className="">
                                             <div className="flex gap-2 items-center mb-1 cursor-pointer">
-                                                <svg className="fill-blue-500 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M96 160L96 400L544 400L544 160L96 160zM32 160C32 124.7 60.7 96 96 96L544 96C579.3 96 608 124.7 608 160L608 400C608 435.3 579.3 464 544 464L96 464C60.7 464 32 435.3 32 400L32 160zM192 512L448 512C465.7 512 480 526.3 480 544C480 561.7 465.7 576 448 576L192 576C174.3 576 160 561.7 160 544C160 526.3 174.3 512 192 512z" /></svg>
-                                                <h1 className="text-2xl text-blue-500">Televirozlar</h1>
+                                                <svg className="fill-blue-500 w-7 max-ms:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M96 160L96 400L544 400L544 160L96 160zM32 160C32 124.7 60.7 96 96 96L544 96C579.3 96 608 124.7 608 160L608 400C608 435.3 579.3 464 544 464L96 464C60.7 464 32 435.3 32 400L32 160zM192 512L448 512C465.7 512 480 526.3 480 544C480 561.7 465.7 576 448 576L192 576C174.3 576 160 561.7 160 544C160 526.3 174.3 512 192 512z" /></svg>
+                                                <h1 className="text-2xl max-ms:text-lg text-blue-500">Televirozlar</h1>
                                             </div>
                                             <div>
                                                 <ul>
@@ -513,8 +513,8 @@ export default function Navbar({ isloading }) {
                                         </div>
                                         <div className="">
                                             <div className="flex gap-2 items-center mb-1 cursor-pointer">
-                                                <svg className="fill-blue-500 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M144 128C144 92.7 172.7 64 208 64L432 64C467.3 64 496 92.7 496 128L496 512C496 547.3 467.3 576 432 576L208 576C172.7 576 144 547.3 144 512L144 128zM256 504C256 517.3 266.7 528 280 528L360 528C373.3 528 384 517.3 384 504C384 490.7 373.3 480 360 480L280 480C266.7 480 256 490.7 256 504zM432 128L208 128L208 432L432 432L432 128z" /></svg>
-                                                <h1 className="text-2xl text-blue-500">Planshet</h1>
+                                                <svg className="fill-blue-500 w-7 max-ms:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M144 128C144 92.7 172.7 64 208 64L432 64C467.3 64 496 92.7 496 128L496 512C496 547.3 467.3 576 432 576L208 576C172.7 576 144 547.3 144 512L144 128zM256 504C256 517.3 266.7 528 280 528L360 528C373.3 528 384 517.3 384 504C384 490.7 373.3 480 360 480L280 480C266.7 480 256 490.7 256 504zM432 128L208 128L208 432L432 432L432 128z" /></svg>
+                                                <h1 className="text-2xl max-ms:text-lg text-blue-500">Planshet</h1>
                                             </div>
                                             <div>
                                                 <ul>
@@ -526,8 +526,8 @@ export default function Navbar({ isloading }) {
                                         </div>
                                         <div className="">
                                             <div className="flex gap-2 items-center mb-1 cursor-pointer">
-                                                <svg className="fill-blue-500 w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M336 70.1C326.9 61.9 313.1 61.9 304 70.1L72 278.1C62.1 286.9 61.3 302.1 70.2 312C79.1 321.9 94.2 322.7 104.1 313.8L112.1 306.6L112.1 511.9C112.1 547.2 140.8 575.9 176.1 575.9L464.1 575.9C499.4 575.9 528.1 547.2 528.1 511.9L528.1 306.6L536.1 313.8C546 322.6 561.1 321.8 570 312C578.9 302.2 578 287 568.2 278.1L528.2 242.2L528.2 152C528.2 138.7 517.5 128 504.2 128C490.9 128 480.2 138.7 480.2 152L480.2 199.2L336.2 70.1zM480 263.7L480 512C480 520.8 472.8 528 464 528L357.9 528L320 467.8L399.7 404.5C407.9 398 407.7 385.4 399.3 379.2L284.2 293C269.3 281.9 250.6 300.8 261.9 315.5L320 391.6L235.2 458.9C228.8 464 227.3 473.1 231.6 480L261.9 528.1L176 528.1C167.2 528.1 160 520.9 160 512.1L160 263.7L320 120.2L480 263.7z" /></svg>
-                                                <h1 className="text-2xl text-blue-500">Maishiy texnika</h1>
+                                                <svg className="fill-blue-500 w-7 max-ms:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M336 70.1C326.9 61.9 313.1 61.9 304 70.1L72 278.1C62.1 286.9 61.3 302.1 70.2 312C79.1 321.9 94.2 322.7 104.1 313.8L112.1 306.6L112.1 511.9C112.1 547.2 140.8 575.9 176.1 575.9L464.1 575.9C499.4 575.9 528.1 547.2 528.1 511.9L528.1 306.6L536.1 313.8C546 322.6 561.1 321.8 570 312C578.9 302.2 578 287 568.2 278.1L528.2 242.2L528.2 152C528.2 138.7 517.5 128 504.2 128C490.9 128 480.2 138.7 480.2 152L480.2 199.2L336.2 70.1zM480 263.7L480 512C480 520.8 472.8 528 464 528L357.9 528L320 467.8L399.7 404.5C407.9 398 407.7 385.4 399.3 379.2L284.2 293C269.3 281.9 250.6 300.8 261.9 315.5L320 391.6L235.2 458.9C228.8 464 227.3 473.1 231.6 480L261.9 528.1L176 528.1C167.2 528.1 160 520.9 160 512.1L160 263.7L320 120.2L480 263.7z" /></svg>
+                                                <h1 className="text-2xl max-ms:text-base text-blue-500">Maishiy texnika</h1>
                                             </div>
                                             <div>
                                                 <ul>
@@ -547,7 +547,7 @@ export default function Navbar({ isloading }) {
                 }
             </div >
             <Link to={'/dashboard'}>
-                <div className={` fill-white flex justify-center right-0 group items-center text-center rounded-l-lg py-2 px-2 gap-1 cursor-pointer bg-[#006eff] z-50 fixed bottom-3 transition-all duration-500`}>
+                <div className={` fill-white flex justify-center right-0 group items-center text-center rounded-l-lg py-2 px-2 gap-1 cursor-pointer bg-[#006eff] z-50 fixed bottom-24 transition-all duration-500`}>
                     <svg xmlns="http://www.w3.org/2000/svg" className=' w-7 h-7' viewBox="0 0 640 640"><path d="M128 128C128 110.3 113.7 96 96 96C78.3 96 64 110.3 64 128L64 464C64 508.2 99.8 544 144 544L544 544C561.7 544 576 529.7 576 512C576 494.3 561.7 480 544 480L144 480C135.2 480 128 472.8 128 464L128 128zM534.6 214.6C547.1 202.1 547.1 181.8 534.6 169.3C522.1 156.8 501.8 156.8 489.3 169.3L384 274.7L326.6 217.4C314.1 204.9 293.8 204.9 281.3 217.4L185.3 313.4C172.8 325.9 172.8 346.2 185.3 358.7C197.8 371.2 218.1 371.2 230.6 358.7L304 285.3L361.4 342.7C373.9 355.2 394.2 355.2 406.7 342.7L534.7 214.7z" /></svg>
                     <p className="text-base font-semibold group-hover:max-w-[200px] group-hover:opacity-100 max-w-0  text-white opacity-0 overflow-hidden transition-all duration-500">Dashboard</p>
                 </div>
@@ -556,7 +556,7 @@ export default function Navbar({ isloading }) {
                 isloading ? (
                     <Skeleton width="45px" height="45px" borderRadius={1000} />
                 ) : (
-                    <div className={`flex justify-center right-25 items-center text-center py-2 px-2 cursor-pointer rounded-full bg-[#006eff] z-50 fixed bottom-16 hover:bg-[#0154c1] transition-all duration-500 sm:right-1 ${isScrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'
+                    <div className={`flex justify-center right-25 items-center text-center py-2 px-2 cursor-pointer rounded-full bg-[#006eff] z-50 fixed bottom-36 hover:bg-[#0154c1] transition-all duration-500 sm:right-1 ${isScrolled ? 'opacity-100' : 'opacity-0 pointer-events-none'
                         }`} onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}>
                         <svg className="w-7 tepa fill-white rotate-[270deg]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M566.6 342.6C579.1 330.1 579.1 309.8 566.6 297.3L406.6 137.3C394.1 124.8 373.8 124.8 361.3 137.3C348.8 149.8 348.8 170.1 361.3 182.6L466.7 288L96 288C78.3 288 64 302.3 64 320C64 337.7 78.3 352 96 352L466.7 352L361.3 457.4C348.8 469.9 348.8 490.2 361.3 502.7C373.8 515.2 394.1 515.2 406.6 502.7L566.6 342.7z" /></svg>
                     </div>

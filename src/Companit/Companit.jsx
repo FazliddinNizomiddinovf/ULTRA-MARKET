@@ -90,12 +90,12 @@ export default function Companit({ isloading }) {
                         <>
                             <div className='bg-slate-300 rounded-lg'>
                                 <span data-aos="fade-right" className='text-center py-4 flex gap-1 justify-center items-center'>
-                                    <h1 className='text-3xl font-normal'>Har qanday</h1>
-                                    <h1 className='text-3xl font-normal text-blue-700'>izoh yoki savolingiz</h1>
+                                    <h1 className='text-3xl font-normal max-md:text-lg'>Har qanday</h1>
+                                    <h1 className='text-3xl font-normal text-blue-700 max-md:text-lg'>izoh yoki savolingiz</h1>
                                 </span>
                                 <div className='flex justify-between overflow-hidden'>
-                                    <div data-aos="fade-right" className='py-10 px-10 flex items-center justify-between w-full'>
-                                        <div className='w-full'>
+                                    <div data-aos="fade-right" className='py-10 px-10 flex items-center gap-5 justify-between w-full max-lxx:block max-sm:px-4'>
+                                        <div className='w-full max-lx:mb-10'>
                                             <div className='w-[100%] mb-7'>
                                                 <h1 className='text-lg font-medium mb-2'>Ismingiz kiriting</h1>
                                                 <input value={name} onChange={(e) => setname(e.target.value)} className={`mb-1 outline-none border border-gray-500 w-full rounded-lg py-2 px-2 ${name === '' ? 'border border-gray-500' : name.length <= 3 ? 'border border-red-500' : 'border border-green-500'} ${!submitted ? 'border-gray-500' : name.trim() === '' ? 'border-red-500' : name.length <= 3 ? 'border-red-500' : 'border-green-500'}`} type="text" placeholder='Ismingiz' />
@@ -125,7 +125,7 @@ export default function Companit({ isloading }) {
                                             </div>
                                         </div>
                                         <div data-aos="fade-left" className='w-full h-full'>
-                                            <iframe src="https://my.spline.design/genkubgreetingrobot-BEJT5t4bdIAhgacAXRzXgd9K/" frameborder="0" id="d-box" class="w-[500px] h-[500px] rounded-md"></iframe>
+                                            <iframe src="https://my.spline.design/genkubgreetingrobot-BEJT5t4bdIAhgacAXRzXgd9K/" frameborder="0" id="d-box" class="w-[500px] h-[500px] rounded-md max-lx:w-[400px]"></iframe>
                                         </div>
                                     </div>
                                 </div>

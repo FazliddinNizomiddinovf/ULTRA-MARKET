@@ -17,8 +17,8 @@ export default function Boglanish({ isloading }) {
                     <Skeleton className=' !absolute !left-0' borderRadius={0} width={'100%'} height={500} />
                 ) : (
                     <div className="w-full flex justify-center gap-3 items-center text-center absolute left-0 h-[500px] bg-gradient-to-b from-slate-900 to-slate-600">
-                        <h1 data-aos="zoom-in" className='text-[70px] font-bold text-white'>Biz bilan</h1>
-                        <h1 data-aos="zoom-in" className='text-[70px] text-[#025BC1] font-bold'>bog'lanish</h1>
+                        <h1 data-aos="zoom-in" className='text-[70px] font-bold text-white max-mmd:text-[40px] max-xxs:text-[30px]'>Biz bilan</h1>
+                        <h1 data-aos="zoom-in" className='text-[70px] text-[#025BC1] font-bold max-mmd:text-[40px] max-xxs:text-[30px]'>bog'lanish</h1>
                     </div>
                 )
             }
@@ -32,8 +32,8 @@ export default function Boglanish({ isloading }) {
                         </div>
                     ) : (
                         <div className='text-center'>
-                            <h1 data-aos="zoom-in" className='text-[34px] mb-3 text-center font-bold'>Har doim siz bilan aloqa qilishga tayyormiz</h1>
-                            <p data-aos="zoom-in" className='text-[20px] mb-10 px-32 text-gray-500'>Agar sizda savollar bo‘lsa, takliflaringiz bo‘lsa yoki biz bilan hamkorlik qilmoqchi bo‘lsangiz, biz bilan bog‘laning. Sizga tez orada javob beramiz!</p>
+                            <h1 data-aos="zoom-in" className='text-[34px] mb-3 text-center font-bold max-mmd:text-[25px] max-xxs:text-[20px]'>Har doim siz bilan aloqa qilishga tayyormiz</h1>
+                            <p data-aos="zoom-in" className='text-[20px] mb-10 px-32 text-gray-500 max-mmd:px-0'>Agar sizda savollar bo‘lsa, takliflaringiz bo‘lsa yoki biz bilan hamkorlik qilmoqchi bo‘lsangiz, biz bilan bog‘laning. Sizga tez orada javob beramiz!</p>
                         </div>
                     )
                 }

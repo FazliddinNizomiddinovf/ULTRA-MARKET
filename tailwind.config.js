@@ -10,7 +10,6 @@ export default {
       padding: "1rem",
       screens: {
         'sm': '480px',
-        'xm': '570px',
         'md': '640px',
         'lg': '768px',
         'xl': '1000px',
@@ -25,7 +24,9 @@ export default {
         ll: "450px",
         xxl: "480px",
         ms: "500px",
+        xmm: '1280px',
         mmd: '680px',
+        mml: '780px',
         lxx: '850px',
         lx: '950px',
         xcc: "1100px",
