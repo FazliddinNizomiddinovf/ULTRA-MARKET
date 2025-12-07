@@ -20,7 +20,7 @@ export default function Mahsulotlar({ isloading }) {
         }));
     };
     const [yana, setyana] = useState(16)
-    const soat = Api.slice(1, 130)
+    const soat = Api
     const kursatish = () => {
         setyana(items => items + 20)
     }
