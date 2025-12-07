@@ -252,7 +252,7 @@ export default function Navbar({ isloading }) {
                                 <div className="containeroverflow-hidden rounded-lg">
                                     {
                                         isloading ? (
-                                            <Skeleton width="100px" height="45px" borderRadius="5px" />
+                                            <Skeleton width="100px" height="40px" borderRadius="5px" />
                                         ) : (
                                             <Link to={'/'}><img className="max-lxx:h-5 max-xl:h-10 h-10 cursor-pointer" src="/marketing.png" alt="" /></Link>
                                         )
@@ -591,7 +591,7 @@ export default function Navbar({ isloading }) {
                     </div>
                 )
             }
-            <main className="mt-[80px]">
+            <main className={`mt-[80px] ${isloading ? "mt-0" : "mt-[80px]"}`}>
                 <Outlet />
             </main>
             {

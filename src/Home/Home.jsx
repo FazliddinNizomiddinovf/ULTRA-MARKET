@@ -91,7 +91,7 @@ export default function Home({ isloading }) {
             content: (
                 <div className='w-full max-lxx:h-[300px] h-[400px] bg-[#FCFCFC] overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className=' px-5 flex gap-3 justify-between items-center'>
-                        <div className='-translate-y-16'>
+                        <div className='-translate-y-28'>
                             <h1 className='text-4xl text-[#004aad] font-semibold mb-5 max-lxx:text-lg'>ULTRA MARKETDA-quloqchinlar arzon narxlarda</h1>
                             <NavLink to='/mahsulotlar'><button className='px-4 max-lxx:px-2 max-lxx:py-2 max-lxx:text-baseu py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
                         </div>
@@ -142,7 +142,7 @@ export default function Home({ isloading }) {
     // ];
 
     return (
-        <div className="container px-10 py-10 relative">
+        <div className="container px-10 py-10">
             <div>
                 {
                     isloading ? (
