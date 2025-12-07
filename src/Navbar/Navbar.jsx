@@ -591,7 +591,7 @@ export default function Navbar({ isloading }) {
                     </div>
                 )
             }
-            <main className={`mt-[80px] ${isloading ? "mt-0" : "mt-[80px]"}`}>
+            <main className={isloading ? "mt-0" : "mt-[80px]"}>
                 <Outlet />
             </main>
             {
