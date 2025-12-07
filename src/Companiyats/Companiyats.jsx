@@ -53,6 +53,24 @@ export default function Companiyats() {
             refsher.current.slideToLoop(index);
         }
     };
+
+    const [imgCount, setImgCount] = useState(5);
+
+    useEffect(() => {
+        const updateSize = () => {
+            if (window.innerWidth === 1536) {
+                setImgCount(5); // faqat MacBook Air M1
+            } else {
+                setImgCount(4);
+            }
+        };
+
+        updateSize();
+        window.addEventListener("resize", updateSize);
+        return () => window.removeEventListener("resize", updateSize);
+    }, []);
+
+
     return (
         <div className='container py-10 px-10'>
             <h5 className='text-[23px] mb-5 font-medium'>{filtrs.title}</h5>
@@ -83,8 +101,8 @@ export default function Companiyats() {
                 </div>
                 <div className='border border-[#D7D7D9] rounded-lg'>
                     <div className='py-2 px-2'>
-                        <div className='flex flex-wrap mb-3 gap-2 w-full'>
-                            {filtrs?.imgs?.slice(0, 4).map((imgSrc, i) => (
+                        <div className='flex justify-between mb-3 w-full'>
+                            {filtrs?.imgs?.slice(0, imgCount).map((imgSrc, i) => (
                                 <div key={i} onClick={() => goToSlide(i)} className='w-[80px] h-[100px] mb-3 cursor-pointer rounded-lg overflow-hidden border border-gray-300 group'>
                                     <img src={imgSrc} className='w-full h-full object-cover group-hover:scale-110 duration-200' />
                                 </div>
@@ -120,7 +138,7 @@ export default function Companiyats() {
                                                             moth === 3 ? (cleanPrice / 3).toFixed(1) : ""
                                             )} so'm
                                         </div>
-                                         x {moth}
+                                        x {moth}
                                     </div>
                                 </div>
                             </div>

@@ -11,8 +11,8 @@ i18n
   .use(initReactI18next)
   .init({
     debug: true,
-    lng: "en",
-    fallbackLng: 'en',
+    lng: "uz",
+    fallbackLng: 'ru',
     resources: {
       uz: { translation: uzLanguage },
       ru: { translation: ruLanguage },

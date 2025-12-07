@@ -46,13 +46,13 @@ export default function Home({ isloading }) {
         {
             type: 'content',
             content: (
-                <div className='w-full flex justify-center items-center h-[400px] bg-gray-100'>
+                <div className='w-full  max-lxx:h-[300px] h-[400px] bg-gray-100 max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className='px-5 flex gap-3 justify-center h-[100%] items-center'>
-                        <img className='h-[198px] max-xs:hidden object-cover cursor-pointer' src="/marketing.png" alt="Ultra Market" />
+                        <img className='h-[198px] max-xs:hidden object-cover cursor-pointer max-lxx:h-[80px]' src="/marketing.png" alt="Ultra Market" />
                         <div>
-                            <h1 className='text-3xl font-semibold mb-3 text-[#004aad] max-xs:text-lg max-xs:text-center'>ULTRA MARKET-texnologiya va zamonaviy mahsulotlar qulay dukon!</h1>
-                            <p className='font-normal mb-3 text-[#004aad max-xs:text-center'>Planshetlar, Noutbooklar, Smartfonlar, Maishiy texnikalar, Bollar uchun uyiinchoqlar, Qishki kiyimlar, Turli tarmoqlar, Kiyiladigan gajetlar va boshqalar...</p>
-                            <NavLink to='/mahsulotlar'><button className='px-4 py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
+                            <h1 className='text-3xl font-semibold mb-3 text-[#004aad] max-xs:text-lg max-xs:text-center max-lxx:text-lg'>ULTRA MARKET-texnologiya va zamonaviy mahsulotlar qulay dukon!</h1>
+                            <p className='font-normal mb-3 text-[#004aad max-xs:text-center text-sm'>Planshetlar, Noutbooklar, Smartfonlar, Maishiy texnikalar, Bollar uchun uyiinchoqlar, Qishki kiyimlar, Turli tarmoqlar, Kiyiladigan gajetlar va boshqalar...</p>
+                            <NavLink to='/mahsulotlar'><button className='px-4 py-3 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
                         </div>
                     </div>
                 </div>
@@ -61,13 +61,27 @@ export default function Home({ isloading }) {
         {
             type: 'content',
             content: (
-                <div className='w-full h-[400px] bg-gray-200 overflow-hidden'>
+                <div className='w-full max-lxx:h-[300px] h-[400px] bg-gray-200 overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
+                    <div className='py-10 px-5 flex  gap-3 justify-between items-center max-lxx:py-20'>
+                        <div className='-translate-y-16 max-lxx:translate-y-0'>
+                            <h1 className='text-4xl text-[#004aad] font-semibold mb-5 max-lxx:text-lg'>ULTRA MARKETDA-yozni uzingizdi uyingizda salqinginada utkazing!</h1>
+                            <NavLink to='/mahsulotlar'><button className='px-4 py-3 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
+                        </div>
+                        <img className='w-[450px] max-xs:hidden max-lxx:w-[200px]' src="/konditsioner.png" alt="Konditsioner" />
+                    </div>
+                </div>
+            )
+        },
+        {
+            type: 'content',
+            content: (
+                <div className='w-full max-lxx:h-[300px] h-[400px] bg-[#EFEFEF] overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className='py-10 px-5 flex gap-3 justify-between items-center'>
                         <div className='-translate-y-16'>
-                            <h1 className='text-4xl text-[#004aad] font-semibold mb-5'>ULTRA MARKETDA-yozni uzingizdi uyingizda salqinginada utkazing!</h1>
-                            <NavLink to='/mahsulotlar'><button className='px-4 py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
+                            <h1 className='text-4xl text-[#004aad] font-semibold mb-5 max-lxx:text-lg'>ULTRA MARKETDA-arzon narxda Smart Soatlar</h1>
+                            <NavLink to='/mahsulotlar'><button className='px-4 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
                         </div>
-                        <img className='w-[450px] max-xs:hidden' src="/konditsioner.png" alt="Konditsioner" />
+                        <img className='w-[350px] max-xs:hidden max-lxx:w-[200px] -translate-y-11' src="/nine.jpg" alt="" />
                     </div>
                 </div>
             )
@@ -75,27 +89,13 @@ export default function Home({ isloading }) {
         {
             type: 'content',
             content: (
-                <div className='w-full h-[400px] bg-[#EFEFEF] overflow-hidden'>
-                    <div className='py-10 px-5 flex gap-3 justify-between items-center'>
-                        <div className='-translate-y-16'>
-                            <h1 className='text-4xl text-[#004aad] font-semibold mb-5 '>ULTRA MARKETDA-arzon narxda Smart Soatlar</h1>
-                            <NavLink to='/mahsulotlar'><button className='px-4 py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
-                        </div>
-                        <img className='w-[350px] max-xs:hidden -translate-y-11' src="/nine.jpg" alt="" />
-                    </div>
-                </div>
-            )
-        },
-        {
-            type: 'content',
-            content: (
-                <div className='w-full h-[400px] bg-[#FCFCFC] overflow-hidden'>
+                <div className='w-full max-lxx:h-[300px] h-[400px] bg-[#FCFCFC] overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className=' px-5 flex gap-3 justify-between items-center'>
                         <div className='-translate-y-16'>
-                            <h1 className='text-4xl text-[#004aad] font-semibold mb-5'>ULTRA MARKETDA-quloqchinlar arzon narxlarda</h1>
-                            <NavLink to='/mahsulotlar'><button className='px-4 py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
+                            <h1 className='text-4xl text-[#004aad] font-semibold mb-5 max-lxx:text-lg'>ULTRA MARKETDA-quloqchinlar arzon narxlarda</h1>
+                            <NavLink to='/mahsulotlar'><button className='px-4 max-lxx:px-2 max-lxx:py-2 max-lxx:text-baseu py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
                         </div>
-                        <img className='w-[450px] max-xs:hidden' src="/quloqchinp.jpg" alt="Konditsioner" />
+                        <img className='w-[450px] max-xs:hidden max-lxx:w-[200px]' src="/quloqchinp.jpg" alt="Konditsioner" />
                     </div>
                 </div>
             )
@@ -103,13 +103,13 @@ export default function Home({ isloading }) {
         {
             type: 'content',
             content: (
-                <div className='w-full h-[400px] bg-gray-200 overflow-hidden'>
+                <div className='w-full max-lxx:h-[300px] h-[400px] bg-gray-200 overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className='py-10 px-5 flex gap-3 justify-between items-center'>
                         <div className='-translate-y-16'>
-                            <h1 className='text-4xl text-[#004aad] font-semibold mb-5'>ULTRA MARKETDA-qiziqarli va chiroyli kitoblar arzon narxlarda</h1>
+                            <h1 className='text-4xl text-[#004aad] font-semibold mb-5 max-lxx:text-lg'>ULTRA MARKETDA-qiziqarli va chiroyli kitoblar arzon narxlarda</h1>
                             <NavLink to='/mahsulotlar'><button className='px-4 py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
                         </div>
-                        <img className='w-[450px] max-xs:hidden' src="/konditsioner.png" alt="Konditsioner" />
+                        <img className='w-[450px] max-xs:hidden max-lxx:w-[200px]' src="/konditsioner.png" alt="Konditsioner" />
                     </div>
                 </div>
             )
@@ -117,13 +117,13 @@ export default function Home({ isloading }) {
         {
             type: 'content',
             content: (
-                <div className='w-full h-[400px] bg-[#10326B] overflow-hidden'>
-                    <div className='py-10 px-5 flex gap-3 justify-between items-center'>
+                <div className='w-full h-[400px] bg-[#10326B] max-lxx:h-[300px] overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
+                    <div className='py-10 px-5 flex gap-3 justify-between items-center max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                         <div className=''>
-                            <h1 className='text-4xl text-white font-semibold mb-5'>ULTRA MARKETDA-yozni uzingizdi uyingizda salqinginada utkazing!</h1>
+                            <h1 className='text-4xl text-white font-semibold mb-5 max-lxx:text-lg'>ULTRA MARKETDA-yozni uzingizdi uyingizda salqinginada utkazing!</h1>
                             <NavLink to='/mahsulotlar'><button className='px-4 py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
                         </div>
-                        <img className='w-[250px] max-xs:hidden' src="/kafan.jpg" alt="Konditsioner" />
+                        <img className='w-[250px] max-xs:hidden max-lxx:w-[100px]' src="/kafan.jpg" alt="Konditsioner" />
                     </div>
                 </div>
             )

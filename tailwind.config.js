@@ -1,9 +1,12 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  dark: 'class',   // 🔥 Dark mode shu joyga qo‘shiladi
+  
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
   ],
+
   theme: {
     container: {
       center: true,
@@ -16,6 +19,7 @@ export default {
         '2xl': '1280px',
       },
     },
+
     extend: {
       screens: {
         xss: '340px',
@@ -34,5 +38,6 @@ export default {
       },
     },
   },
+
   plugins: [],
-}
+};
