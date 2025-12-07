@@ -488,7 +488,6 @@ export default function Navbar({ isloading }) {
                                                 <ul>
                                                     <li className="cursor-pointer mb-[1px]">{t("bollar")}</li>
                                                     <li className="cursor-pointer mb-[1px]">{t("tasmali")}</li>
-                                                    <li className="cursor-pointer mb-[1px]">{t("gilofka")}</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -502,10 +501,7 @@ export default function Navbar({ isloading }) {
                                                     <li className="cursor-pointer mb-1">{t("acer")}</li>
                                                     <li className="cursor-pointer mb-1">{t("lenovo")}</li>
                                                     <li className="cursor-pointer mb-1">{t("asus")}</li>
-                                                    <li className="cursor-pointer mb-1">{t("qubit")}</li>
                                                     <li className="cursor-pointer mb-1">{t("hp")}</li>
-                                                    <li className="cursor-pointer mb-1">{t("gamer")}</li>
-                                                    <li className="cursor-pointer mb-1">{t("arzon")}</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -520,7 +516,6 @@ export default function Navbar({ isloading }) {
                                                     <li className="cursor-pointer mb-1">{t("lenovo")}</li>
                                                     <li className="cursor-pointer mb-1">{t("acer")}</li>
                                                     <li className="cursor-pointer mb-1">{t("hp")}</li>
-                                                    <li className="cursor-pointer mb-1">{t("qubit")}</li>
                                                     <li className="cursor-pointer mb-1">{t("macbook")}</li>
                                                 </ul>
                                             </div>

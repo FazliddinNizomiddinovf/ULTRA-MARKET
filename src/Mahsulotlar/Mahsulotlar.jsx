@@ -95,7 +95,7 @@ export default function Mahsulotlar({ isloading }) {
                             <Skeleton width="140px" height="37px" borderRadius="8px" />
                         ) : (
                             yana < soat.length && (
-                                <button onClick={kursatish} className='px-5 py-2 rounded-lg bg-slate-200 cursor-pointer hover:bg-slate-300 transition-all duration-300'>Yana kursatish</button>
+                                <button onClick={kursatish} className='px-5 py-2 rounded-lg bg-slate-200 cursor-pointer hover:bg-slate-300 transition-all duration-300'>Yana 20ta kursatish</button>
                             )
                         )
                     }

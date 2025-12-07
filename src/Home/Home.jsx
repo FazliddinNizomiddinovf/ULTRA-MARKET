@@ -142,7 +142,7 @@ export default function Home({ isloading }) {
     // ];
 
     return (
-        <div className="container px-10 mt-70 py-10 relative">
+        <div className="container px-10 py-10 relative">
             <div>
                 {
                     isloading ? (
