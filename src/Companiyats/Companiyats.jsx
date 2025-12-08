@@ -10,18 +10,26 @@ import "swiper/css/navigation";
 
 export default function Companiyats() {
     const { title } = useParams();
+    const [plus, setplus] = useState(1)
+    const handleplus = () => {
+        setplus(plus + 1)
+    }
+    const handleminus = () => {
+        if (plus > 1) {
+            setplus(plus - 1);
+        }
+    };
     const filtrs = Dates.find(item =>
         item.title.toLowerCase() === decodeURIComponent(title).toLowerCase()
     );
+    const cleanPrice = Number(String(filtrs.price).replace(/[^\d]/g, ""));
     const [moth, setmoth] = useState(24)
     const mothe = (e) => {
         setmoth(e)
     }
-    const cleanPrice = Number(String(filtrs.price).replace(/[^\d]/g, ""));
     const formatNumber = (num) => {
         return Number(num).toLocaleString("uz-UZ");
     };
-
 
     if (!filtrs) {
         return (
@@ -53,6 +61,17 @@ export default function Companiyats() {
             refsher.current.slideToLoop(index);
         }
     };
+    const addtocart = (product) => {
+        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+        const newItem = {
+            ...product,
+            count: plus
+        };
+        cart.push(newItem);
+        localStorage.setItem("cart", JSON.stringify(cart));
+        window.dispatchEvent(new Event("cartUpdated"));
+    };
+
     return (
         <div className='container py-10 px-10'>
             <h5 className='text-[23px] mb-5 font-medium'>{filtrs.title}</h5>
@@ -91,10 +110,15 @@ export default function Companiyats() {
                             ))}
                         </div>
                         <h5 className='text-[20px] mb-6 font-medium'>{filtrs.title}</h5>
-                        <h1 className='text-[30px] mb-3 font-semibold text-[#0059C1]'>{filtrs.price}</h1>
+                        <h1 className='text-[30px] mb-3 font-semibold text-[#0059C1]'>{formatNumber(cleanPrice * plus)}</h1>
+                        <div className='flex mb-3 justify-between items-center py-2 px-2 border border-gray-400 rounded-lg'>
+                            <div onClick={handleplus} className='cursor-pointer p-3 flex items-center justify-center bg-gray-300 rounded-lg'><svg className='w-5 fill-gray-600' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z" /></svg></div>
+                            <h1 className='text-2xl font-medium'>{plus}</h1>
+                            <div onClick={handleminus} className='cursor-pointer p-3 flex items-center justify-center bg-gray-300 rounded-lg'><svg className='w-5 fill-gray-600' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320z" /></svg></div>
+                        </div>
                         <div className='bg-[#F1F2F5] rounded-lg mb-3'>
-                            <div className='py-5 px-5'>
-                                <div className='bg-[#E9EAF1] mb-2 rounded-lg'>
+                            <div className='py-3 px-5'>
+                                <div className='bg-[#E9EAF1] rounded-lg'>
                                     <div className=' items-center gap-1 px-1 flex py-2'>
                                         <div onClick={() => mothe(24)} className={`py-1 px-5 rounded-lg text-sm cursor-pointer transition-all duration-300 hover:bg-gray-300 ${moth === 24 ? ' bg-[#025BC1] text-white hover:bg-[#025BC1]' : ''}`}>
                                             24 oy
@@ -111,7 +135,7 @@ export default function Companiyats() {
                                     </div>
                                 </div>
                                 <div className='rounded-lg'>
-                                    <div className='text-[15px] py-2 font-semibold flex  items-center text-blue-700'>
+                                    <div className='text-[15px] cursor-pointer py-2 font-semibold flex  items-center text-blue-700'>
                                         <div className='py-1 px-3 rounded-l-lg '>
                                             {formatNumber(
                                                 moth === 24 ? (cleanPrice / 24).toFixed(1) :
@@ -126,7 +150,7 @@ export default function Companiyats() {
                             </div>
                         </div>
                         <div className='flex gap-4'>
-                            <button className='py-2 px-3 w-full border border-gray-200 rounded-lg'>Sotib olish</button>
+                            <button onClick={() => addtocart(filtrs)} className='py-2 px-3 w-full border border-gray-200 rounded-lg'>Sotib olish</button>
                             <div
                                 className="w-12 h-10 bg-white border border-gray-400 flex justify-center items-center rounded-lg opacity-70 hover:opacity-100 transition-opacity duration-300 cursor-pointer"
                                 onClick={(e) => {
@@ -138,9 +162,7 @@ export default function Companiyats() {
                                     stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                                 </svg>
-
                             </div>
-
                         </div>
                     </div>
                 </div>

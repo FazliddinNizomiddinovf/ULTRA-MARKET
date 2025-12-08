@@ -23,7 +23,7 @@ import Bizhaqimizda from './Navbar/Bizhaqimizda/Bizhaqimizda';
 import Boglanish from './Navbar/Boglanish/Boglanish';
 import Companiyats from './Companiyats/Companiyats';
 import Profil from './Navbar/Profil/Profil';
-import Savat from './Navbar/Savat/Savat';
+import Savat from './Companiyats/Savat/Savat';
 import Dasgboard from './Navbar/Dasgboard/Dasgboard';
 function App() {
   const [isloading, setloading] = useState(true)

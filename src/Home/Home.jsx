@@ -48,8 +48,8 @@ export default function Home({ isloading }) {
             content: (
                 <div className='w-full  max-lxx:h-[300px] h-[400px] bg-gray-100 max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className='px-5 flex gap-3 justify-center h-[100%] items-center'>
-                        <img className='h-[198px] max-xs:hidden object-cover cursor-pointer max-lxx:h-[80px]' src="/marketing.png" alt="Ultra Market" />
-                        <div>
+                        <img className='h-[198px] max-xs:hidden object-cover cursor-pointer max-lxx:h-[80px] max-md:hidden' src="/marketing.png" alt="Ultra Market" />
+                        <div className='max-md:text-center'>
                             <h1 className='text-3xl font-semibold mb-3 text-[#004aad] max-xs:text-lg max-xs:text-center max-lxx:text-lg'>ULTRA MARKET-texnologiya va zamonaviy mahsulotlar qulay dukon!</h1>
                             <p className='font-normal mb-3 text-[#004aad max-xs:text-center text-sm'>Planshetlar, Noutbooklar, Smartfonlar, Maishiy texnikalar, Bollar uchun uyiinchoqlar, Qishki kiyimlar, Turli tarmoqlar, Kiyiladigan gajetlar va boshqalar...</p>
                             <NavLink to='/mahsulotlar'><button className='px-4 py-3 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
@@ -63,11 +63,11 @@ export default function Home({ isloading }) {
             content: (
                 <div className='w-full max-lxx:h-[300px] h-[400px] bg-gray-200 overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className='py-10 px-5 flex  gap-3 justify-between items-center max-lxx:py-20'>
-                        <div className='-translate-y-16 max-lxx:translate-y-0'>
+                        <div className='-translate-y-16 max-lxx:translate-y-0 max-md:text-center'>
                             <h1 className='text-4xl text-[#004aad] font-semibold mb-5 max-lxx:text-lg'>ULTRA MARKETDA-yozni uzingizdi uyingizda salqinginada utkazing!</h1>
                             <NavLink to='/mahsulotlar'><button className='px-4 py-3 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
                         </div>
-                        <img className='w-[450px] max-xs:hidden max-lxx:w-[200px]' src="/konditsioner.png" alt="Konditsioner" />
+                        <img className='w-[450px] max-xs:hidden max-lxx:w-[200px] max-md:hidden' src="/konditsioner.png" alt="Konditsioner" />
                     </div>
                 </div>
             )
@@ -77,11 +77,11 @@ export default function Home({ isloading }) {
             content: (
                 <div className='w-full max-lxx:h-[300px] h-[400px] bg-[#EFEFEF] overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className='py-10 px-5 flex gap-3 justify-between items-center'>
-                        <div className='-translate-y-16'>
+                        <div className='-translate-y-16 max-lxx:translate-y-0 max-md:text-center'>
                             <h1 className='text-4xl text-[#004aad] font-semibold mb-5 max-lxx:text-lg'>ULTRA MARKETDA-arzon narxda Smart Soatlar</h1>
                             <NavLink to='/mahsulotlar'><button className='px-4 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
                         </div>
-                        <img className='w-[350px] max-xs:hidden max-lxx:w-[200px] -translate-y-11' src="/nine.jpg" alt="" />
+                        <img className='w-[350px] max-xs:hidden max-lxx:w-[200px] max-md:hidden -translate-y-11 max-lxx:translate-y-0' src="/nine.jpg" alt="" />
                     </div>
                 </div>
             )
@@ -91,11 +91,11 @@ export default function Home({ isloading }) {
             content: (
                 <div className='w-full max-lxx:h-[300px] h-[400px] bg-[#FCFCFC] overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className=' px-5 flex gap-3 justify-between items-center'>
-                        <div className='-translate-y-28'>
+                        <div className='-translate-y-28 max-lxx:translate-y-0 max-md:text-center'>
                             <h1 className='text-4xl text-[#004aad] font-semibold mb-5 max-lxx:text-lg'>ULTRA MARKETDA-quloqchinlar arzon narxlarda</h1>
                             <NavLink to='/mahsulotlar'><button className='px-4 max-lxx:px-2 max-lxx:py-2 max-lxx:text-baseu py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
                         </div>
-                        <img className='w-[450px] max-xs:hidden max-lxx:w-[200px]' src="/quloqchinp.jpg" alt="Konditsioner" />
+                        <img className='w-[450px] max-xs:hidden max-lxx:w-[200px] max-lxx:translate-y-0 max-md:hidden' src="/quloqchinp.jpg" alt="Konditsioner" />
                     </div>
                 </div>
             )
@@ -105,11 +105,11 @@ export default function Home({ isloading }) {
             content: (
                 <div className='w-full max-lxx:h-[300px] h-[400px] bg-gray-200 overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className='py-10 px-5 flex gap-3 justify-between items-center'>
-                        <div className='-translate-y-16'>
+                        <div className='-translate-y-16 max-lxx:translate-y-0 max-md:text-center'>
                             <h1 className='text-4xl text-[#004aad] font-semibold mb-5 max-lxx:text-lg'>ULTRA MARKETDA-qiziqarli va chiroyli kitoblar arzon narxlarda</h1>
                             <NavLink to='/mahsulotlar'><button className='px-4 py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
                         </div>
-                        <img className='w-[450px] max-xs:hidden max-lxx:w-[200px]' src="/konditsioner.png" alt="Konditsioner" />
+                        <img className='w-[450px] max-xs:hidden max-lxx:w-[200px] max-lxx:translate-y-0 max-md:hidden' src="/konditsioner.png" alt="Konditsioner" />
                     </div>
                 </div>
             )
@@ -119,11 +119,11 @@ export default function Home({ isloading }) {
             content: (
                 <div className='w-full h-[400px] bg-[#10326B] max-lxx:h-[300px] overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className='py-10 px-5 flex gap-3 justify-between items-center max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
-                        <div className=''>
+                        <div className='max-md:text-center'>
                             <h1 className='text-4xl text-white font-semibold mb-5 max-lxx:text-lg'>ULTRA MARKETDA-yozni uzingizdi uyingizda salqinginada utkazing!</h1>
                             <NavLink to='/mahsulotlar'><button className='px-4 py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
                         </div>
-                        <img className='w-[250px] max-xs:hidden max-lxx:w-[100px]' src="/kafan.jpg" alt="Konditsioner" />
+                        <img className='w-[250px] max-xs:hidden max-lxx:w-[100px] max-md:hidden' src="/kafan.jpg" alt="Konditsioner" />
                     </div>
                 </div>
             )
@@ -224,7 +224,7 @@ export default function Home({ isloading }) {
                     </div>
                 )
             }
-            <div className='grid grid-cols-4 gap-4 xl:grid-cols-4 xl:gap-4'>
+            <div className='grid grid-cols-4 gap-4 max-xcc:grid-cols-3 max-lx:grid-cols-2 max-lx:gap-20 max-ms:grid-cols-1 max-ms:gap-5'>
                 {
                     isloading ? (
                         [...Array(4)].map((_, i) => (
@@ -232,7 +232,7 @@ export default function Home({ isloading }) {
                         ))
                     ) : (
                         apis.map((item, index) => (
-                            <div key={index} className='xl:w-[285px] w-[240px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                                <div key={index} className='w-[285px] max-2xl:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] xss:w-[250px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                 <div className="overflow-hidden cursor-pointer relative">
                                     <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                     <div
@@ -286,7 +286,7 @@ export default function Home({ isloading }) {
                     </div>
                 )
             }
-            <div className='grid grid-cols-4 gap-4'>
+            <div className='grid grid-cols-4 gap-4 max-xcc:grid-cols-3 max-lx:grid-cols-2 max-lx:gap-20 max-ms:grid-cols-1 max-ms:gap-5'>
                 {
                     isloading ? (
                         [...Array(4)].map((_, i) => (
@@ -294,7 +294,7 @@ export default function Home({ isloading }) {
                         ))
                     ) : (
                         notbooks.map((item, index) => (
-                            <div key={index} className='xl:w-[285px] w-[240px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                                <div key={index} className='w-[285px] max-2xl:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] xss:w-[250px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                 <div className="overflow-hidden bg-white cursor-pointer relative">
                                     <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                     <div
@@ -347,7 +347,7 @@ export default function Home({ isloading }) {
                     </div>
                 )
             }
-            <div className='grid grid-cols-4 gap-4'>
+            <div className='grid grid-cols-4 gap-4 max-xcc:grid-cols-3 max-lx:grid-cols-2 max-lx:gap-20 max-ms:grid-cols-1 max-ms:gap-5'>
                 {
                     isloading ? (
                         [...Array(4)].map((_, i) => (
@@ -355,7 +355,7 @@ export default function Home({ isloading }) {
                         ))
                     ) : (
                         ktiob.map((item, index) => (
-                            <div key={index} className='xl:w-[285px] w-[240px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                                <div key={index} className='w-[285px] max-2xl:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] xss:w-[250px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                 <div className="overflow-hidden bg-white cursor-pointer relative">
                                     <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                     <div
@@ -392,14 +392,14 @@ export default function Home({ isloading }) {
                 isloading ? (
                     <Skeleton width="100%" height="400px" borderRadius="16px" />
                 ) : (
-                    <div className='px-2 my-10'>
-                        <div className='w-full flex justify-center items-center h-[440px] rounded-2xl bg-gray-100 overflow-hidden transition-all duration-500'>
-                            <div className='px-5 flex gap-3 transform transition-all duration-500  justify-center h-[100%] items-center '>
-                                <img className='h-[198px] object-cover cursor-pointer' src="/marketing.png" alt="Ultra Market" />
-                                <div>
-                                    <h1 className='text-3xl font-semibold mb-3 text-[#004aad]'>ULTRA MARKET-texnologiya va zamonaviy mahsulotlar qulay dukon!</h1>
-                                    <p className='font-normal mb-3 text-[#004aad]'>Planshetlar, Noutbooklar, Smartfonlar, Maishiy texnikalar, Bollar uchun uyiinchoqlar, Qishki kiyimlar, Turli tarmoqlar, Kiyiladigan gajetlar va boshqalar...</p>
-                                    <NavLink to='/mahsulotlar'><button className='px-4 py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>Mahsulotlarni ko'rish</button></NavLink>
+                    <div className='my-10'>
+                        <div className='w-full max-lxx:h-[300px] rounded-lg bg-gray-100 py-24 max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
+                            <div className='px-5 flex gap-3 justify-center h-[100%] items-center'>
+                                <img className='h-[198px] max-xs:hidden object-cover cursor-pointer max-lxx:h-[80px] max-md:hidden' src="/marketing.png" alt="Ultra Market" />
+                                <div className='max-md:text-center'>
+                                    <h1 className='text-3xl font-semibold mb-3 text-[#004aad] max-xs:text-lg max-xs:text-center max-lxx:text-lg'>ULTRA MARKET-texnologiya va zamonaviy mahsulotlar qulay dukon!</h1>
+                                    <p className='font-normal mb-3 text-[#004aad max-xs:text-center text-sm'>Planshetlar, Noutbooklar, Smartfonlar, Maishiy texnikalar, Bollar uchun uyiinchoqlar, Qishki kiyimlar, Turli tarmoqlar, Kiyiladigan gajetlar va boshqalar...</p>
+                                    <NavLink to='/mahsulotlar'><button className='px-4 py-3 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1] max-xss:mb-5'>Mahsulotlarni ko'rish</button></NavLink>
                                 </div>
                             </div>
                         </div>
@@ -426,7 +426,7 @@ export default function Home({ isloading }) {
                     </div>
                 )
             }
-            <div className='grid grid-cols-4 gap-4'>
+            <div className='grid grid-cols-4 gap-4 max-xcc:grid-cols-3 max-lx:grid-cols-2 max-lx:gap-20 max-ms:grid-cols-1 max-ms:gap-5'>
                 {
                     isloading ? (
                         [...Array(4)].map((_, i) => (
@@ -434,7 +434,7 @@ export default function Home({ isloading }) {
                         ))
                     ) : (
                         texnika.map((item, index) => (
-                            <div key={index} className='xl:w-[285px] w-[240px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                                <div key={index} className='w-[285px] max-2xl:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] xss:w-[250px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                 <div className="overflow-hidden bg-white cursor-pointer relative">
                                     <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                     <div
@@ -487,7 +487,7 @@ export default function Home({ isloading }) {
                     </div>
                 )
             }
-            <div className='grid grid-cols-4 gap-4'>
+            <div className='grid grid-cols-4 gap-4 max-xcc:grid-cols-3 max-lx:grid-cols-2 max-lx:gap-20 max-ms:grid-cols-1 max-ms:gap-5'>
                 {
                     isloading ? (
                         [...Array(4)].map((_, i) => (
@@ -495,7 +495,7 @@ export default function Home({ isloading }) {
                         ))
                     ) : (
                         telefon.map((item, index) => (
-                            <div key={index} className='xl:w-[285px] w-[240px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                                <div key={index} className='w-[285px] max-2xl:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] xss:w-[250px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                 <div className="overflow-hidden bg-white cursor-pointer relative">
                                     <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                     <div
@@ -548,7 +548,7 @@ export default function Home({ isloading }) {
                     </div>
                 )
             }
-            <div className='grid grid-cols-4 gap-4'>
+            <div className='grid grid-cols-4 gap-4 max-xcc:grid-cols-3 max-lx:grid-cols-2 max-lx:gap-20 max-ms:grid-cols-1 max-ms:gap-5'>
                 {
                     isloading ? (
                         [...Array(8)].map((_, i) => (
@@ -556,7 +556,7 @@ export default function Home({ isloading }) {
                         ))
                     ) : (
                         quloqchin.map((item, index) => (
-                            <div key={index} className='xl:w-[285px] w-[240px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                                <div key={index} className='w-[285px] max-2xl:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] xss:w-[250px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                 <div className="overflow-hidden bg-white cursor-pointer relative">
                                     <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                     <div

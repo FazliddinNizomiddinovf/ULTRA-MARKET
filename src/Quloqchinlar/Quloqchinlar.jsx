@@ -48,7 +48,7 @@ export default function Quloqchinlar({ api, isloading }) {
                     </div>
                 )
             }
-            <div className='grid grid-cols-4 gap-4 mb-5'>
+            <div className='grid grid-cols-4 gap-4 max-xcc:grid-cols-3 max-lx:grid-cols-2 max-lx:gap-20 max-ms:grid-cols-1 max-ms:gap-5'>
                 {
                     isloading ? (
                         [...Array(4)].map((_, i) => (
@@ -56,7 +56,7 @@ export default function Quloqchinlar({ api, isloading }) {
                         ))
                     ) : (
                         soat.slice(0, yana).map((item, index) => (
-                            <div key={index} className='w-[285px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                                <div key={index} className='w-[285px] max-2xl:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] xss:w-[250px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                 <div className="overflow-hidden cursor-pointer relative">
                                     <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                     <div

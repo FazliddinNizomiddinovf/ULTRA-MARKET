@@ -22,7 +22,7 @@ export default {
 
     extend: {
       screens: {
-        xss: '340px',
+        xss: '365px',
         xs: '380px',
         xxs: "400px",
         ll: "450px",
