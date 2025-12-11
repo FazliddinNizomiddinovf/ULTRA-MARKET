@@ -145,3 +145,36 @@ body {
 .glow-circle {
   animation: spinFade 5s linear infinite;
 }
+.custom-toast {
+  background: #fff;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid #e5e5e5;
+  box-shadow: 0px 3px 15px rgba(0,0,0,0.12);
+  animation: toastIn .25s ease forwards;
+}
+
+.icon-wrapper {
+  width: 34px;
+  height: 34px;
+  background: #fde7e7;
+  color: #d63535;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@keyframes toastIn {
+  0% { opacity: 0; transform: translateY(-15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  0% { opacity: 0; transform: translateY(-15px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.animate-slideDown {
+  animation: slideDown 0.25s ease forwards;
+}

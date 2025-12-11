@@ -115,7 +115,7 @@ function App() {
         },
         {
          path: '/product/:title',
-          element: <Companiyats/>
+          element: <Companiyats isloading={isloading}/>
         }, 
         {
           path: '*',
