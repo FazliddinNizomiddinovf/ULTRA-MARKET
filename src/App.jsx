@@ -26,6 +26,7 @@ import Profil from './Navbar/Profil/Profil';
 import Savat from './Companiyats/Savat/Savat';
 import Dasgboard from './Navbar/Dasgboard/Dasgboard';
 import Rasmiylashtirish from './Navbar/Rasmiylashtirish/Rasmiylashtirish';
+import Buyurtmarasmiylashtirish from './Navbar/Buyurtmanirasmiylashtirish/Buyurtmanirasmiylashtirish';
 function App() {
   const [isloading, setloading] = useState(true)
   useEffect(() => {
@@ -105,6 +106,10 @@ function App() {
         {
           path: '/term',
           element: <Rasmiylashtirish isloading={isloading}/>
+        },
+        {
+          path: '/buyurtmani-rasmiylashtirish',
+          element: <Buyurtmarasmiylashtirish isloading={isloading}/>
         },
         {
           path: '/dashboard',

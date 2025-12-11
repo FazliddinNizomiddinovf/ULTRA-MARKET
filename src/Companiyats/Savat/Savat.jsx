@@ -1,8 +1,22 @@
 import React, { useEffect, useState } from 'react'
-import { Link, useLocation } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import { toast } from 'react-toastify';
 
 export default function Savat() {
   const [cart, setCart] = useState([])
+  const [promo, setPromo] = useState("");
+  const [discount, setDiscount] = useState(false);
+
+  const handlepromocode = () => {
+    if (promo === "ULTRA26") {
+      setDiscount(totalPrice * 0.25)
+      toast.success("Promo kod muvaffaqiyatli qo‘llandi!");
+    } else {
+      toast.error("Promo kod xato")
+      setDiscount(0)
+    }
+  }
+
   useEffect(() => {
     const savedCart = JSON.parse(localStorage.getItem("cart")) || [];
     setCart(savedCart);
@@ -21,11 +35,7 @@ export default function Savat() {
 
     return sum + (numericPrice * (item.count || 1));
   }, 0);
-
   const totalCount = cart.reduce((sum, item) => sum + (item.count || 1), 0);
-  // const location = useLocation();
-  // const plus = location.state?.plus || 1;
-  // const price = Number(location.state?.price) || 0;
   return (
     <div className='py-10 px-10  max-mmd:py-32'>
       {
@@ -70,18 +80,30 @@ export default function Savat() {
                   <p className='text-gray-400 font-medium'>Miqdori: {totalCount}</p>
                   <p>{totalPrice.toLocaleString('ru-RU')} so'm</p>
                 </span>
-
+                {discount && (
+                  <article className='flex justify-between mb-[10px] text-green-600 font-medium'>
+                    <span>Chegirmali narx:</span>
+                    <span>{discount.toLocaleString('ru-RU')} so'm</span>
+                  </article>
+                )}
                 <span className='flex gap-3 mb-3'>
                   <p className='text-[#015AC1]'>Uzbekiston buylab yetkazib beramiz</p>
                   <svg className='w-5 fill-[#015AC1]' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M32 160C32 124.7 60.7 96 96 96L384 96C419.3 96 448 124.7 448 160L448 192L498.7 192C515.7 192 532 198.7 544 210.7L589.3 256C601.3 268 608 284.3 608 301.3L608 448C608 483.3 579.3 512 544 512L540.7 512C530.3 548.9 496.3 576 456 576C415.7 576 381.8 548.9 371.3 512L268.7 512C258.3 548.9 224.3 576 184 576C143.7 576 109.8 548.9 99.3 512L96 512C60.7 512 32 483.3 32 448L32 160zM544 352L544 301.3L498.7 256L448 256L448 352L544 352zM224 488C224 465.9 206.1 448 184 448C161.9 448 144 465.9 144 488C144 510.1 161.9 528 184 528C206.1 528 224 510.1 224 488zM456 528C478.1 528 496 510.1 496 488C496 465.9 478.1 448 456 448C433.9 448 416 465.9 416 488C416 510.1 433.9 528 456 528z" /></svg>
                 </span>
                 <p className='flex gap-1 mb-3'>Utra Marketda <p className='text-green-500'>25%</p> gacha chegirma</p>
                 <div className='py-2 px-2 border rounded-lg mb-3 border-gray-300'>
-                  <input className='border w-full mb-3 rounded-md py-2 border-gray-400 outline-none px-2' type="text" placeholder='Promo codni kiriting...' />
-                  <button className='w-full py-2 text-[#015AC1] rounded-md bg-[#DBE9FE] hover:bg-[#b1cefb] transition-all duration-200'>Promo codni qullash</button>
+                  <input value={promo} onChange={(e) => setPromo(e.target.value)} className='border w-full mb-3 rounded-md py-2 border-gray-400 outline-none px-2' type="text" placeholder='Promo codni kiriting...' />
+                  <button onClick={handlepromocode} className='w-full py-2 text-[#015AC1] rounded-md bg-[#DBE9FE] hover:bg-[#b1cefb] transition-all duration-200'>
+                    Promo codni qullash
+                  </button>
                 </div>
                 <div>
-                  <button className='w-full py-2 rounded-lg bg-[#015AC1] text-white transition-all duration-200 hover:bg-[#015bc1eb]'>Buyurtmani rasmiylashtirish</button>
+                  <Link to={'/buyurtmani-rasmiylashtirish'} state={{
+                    products: cart,           
+                    totalprice: totalPrice,  
+                    discount: discount,   
+                    finalPrice: totalPrice - discount,
+                  }}><button className='w-full py-2 rounded-lg bg-[#015AC1] text-white transition-all duration-200 hover:bg-[#015bc1eb]'>Buyurtmani rasmiylashtirish</button></Link>
                 </div>
               </div>
             </div>
