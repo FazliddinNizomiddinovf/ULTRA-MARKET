@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 export default function Savat() {
   const [cart, setCart] = useState([])
@@ -15,14 +15,20 @@ export default function Savat() {
     localStorage.setItem("cart", JSON.stringify(newCart));
   };
   const totalPrice = cart.reduce((sum, item) => {
-    if (!item.price) return sum;
-    const numericPrice = (value) => Number(String(value).replace(/[^\d]/g, ""));
-    return sum + numericPrice;
-  }, 0);
-  const totalCount = cart.reduce((sum, item) => sum + (item.count || 1), 0);
+  if (!item.price) return sum;
 
+  const numericPrice = Number(String(item.price).replace(/[^\d]/g, ""));
+
+  return sum + (numericPrice * (item.count || 1));
+}, 0);
+
+  const totalCount = cart.reduce((sum, item) => sum + (item.count || 1), 0);
+  const location = useLocation();
+  const plus = location.state?.plus || 1;
+  const price = Number(location.state?.price) || 0;
+  // const totalPrice = plus * price;
   return (
-    <div className='py-10 px-10'>
+    <div className='py-10 px-10  max-mmd:py-32'>
       {
         cart.length === 0 ? (
           <div className='flex justify-center items-center '>
@@ -42,7 +48,7 @@ export default function Savat() {
                   <div className='w-full mb-2 flex items-center h-[120px] justify-between py-3 px-3 border border-gray-300 rounded-lg'>
                     <div className='flex gap-8 items-center'>
                       <div className='w-[100px] h-[100px] rounded-lg border border-gray-100 overflow-hidden flex justify-center items-center'>
-                        <img className=' object-cover' src={item.img} alt="" />
+                        <img className='w-full object-cover' src={item.img} alt="" />
                       </div>
                       <div>
                         <h1 className='text-xl mb-2 font-semibold'>{item.title}</h1>
@@ -61,7 +67,7 @@ export default function Savat() {
               <h1 className='text-lg font-semibold mb-3'>Sizning mahsulotingiz</h1>
               <span className='flex justify-between mb-3'>
                 <p className='text-gray-400 font-medium'>Miqdori: {totalCount}</p>
-                <p>{totalPrice.toLocaleString()} so'm</p>
+                <p>{totalPrice.toLocaleString('ru-RU')} so'm</p>
               </span>
 
               <span className='flex gap-3 mb-3'>

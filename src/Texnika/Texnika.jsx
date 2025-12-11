@@ -32,7 +32,7 @@ export default function Texnika({ api, isloading }) {
         }));
     };
     return (
-        <div className='py-10 px-10'>
+        <div className='py-10 px-10 max-mmd:py-20 max-mmd:px-0'>
             {
                 isloading ? (
                     <div className='py-4'>

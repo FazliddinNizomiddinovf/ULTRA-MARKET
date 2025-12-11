@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 import Dates from '../Dates/DataJson'
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation } from "swiper/modules";
@@ -62,21 +62,25 @@ export default function Companiyats() {
         }
     };
     const addtocart = (product) => {
-        const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const existingIndex = cart.findIndex(item => item.id === product.id);
+    if (existingIndex !== -1) {
+        cart[existingIndex].count += plus; 
+    } else {
         const newItem = {
             ...product,
             count: plus
         };
         cart.push(newItem);
-        localStorage.setItem("cart", JSON.stringify(cart));
-        window.dispatchEvent(new Event("cartUpdated"));
-    };
-
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    window.dispatchEvent(new Event("cartUpdated"));
+};
     return (
-        <div className='container py-10 px-10'>
+        <div className='container py-10 px-10 max-mmd:py-28 max-mmd:px-0'>
             <h5 className='text-[23px] mb-5 font-medium'>{filtrs.title}</h5>
-            <div className='flex items-center gap-4 justify-between'>
-                <div className='w-[780px]'>
+            <div className='flex gap-4 justify-between max-mml:block'>
+                <div className='w-[780px] max-xmm:w-[650px] max-xcc:hidden max-mml:block max-mml:mb-5 max-lg:w-[600px] max-mmd:w-[550px] max-md:w-[500px]'>
                     <Swiper
                         slidesPerView={2}
                         spaceBetween={20}
@@ -86,16 +90,40 @@ export default function Companiyats() {
                             nextEl: ".slider-next",
                         }}
                         onSwiper={(swiper) => { refsher.current = swiper }}
-                        modules={[Navigation]} className='mb-8 rounded-lg overflow-hidden'>
-                        <button className="slider-prev absolute left-0 top-52 z-20 w-[40px] h-[40px] rounded-full bg-gray-600/20 border border-white text-white flex items-center justify-center">
+                        modules={[Navigation]} className='rounded-lg overflow-hidden'>
+                        <button className="slider-prev absolute left-0 max-lg:top-40 max-mml:top-40 max-mmd:top-40 top-52 z-20 w-[40px] h-[40px] rounded-full bg-gray-600/20 border border-white text-white flex items-center justify-center">
                             <ChevronLeft className="w-7 h-7" />
                         </button>
-                        <button className="slider-next absolute right-0 top-52 z-20 w-[40px] h-[40px] rounded-full bg-gray-600/20 border border-white text-white flex items-center justify-center">
+                        <button className="slider-next absolute right-0 max-lg:top-40 max-mml:top-40 max-mmd:top-40 top-52 z-20 w-[40px] h-[40px] rounded-full bg-gray-600/20 border border-white text-white flex items-center justify-center">
                             <ChevronRight className="w-7 h-7" />
                         </button>
                         {filtrs?.imgs?.slice(0, 4).map((img, i) => (
                             <SwiperSlide key={i} className="rounded-lg overflow-hidden border">
-                                <img src={img} className="" />
+                                <img src={img} />
+                            </SwiperSlide>
+                        ))}
+                    </Swiper>
+                </div>
+                <div className='w-[400px] hidden max-xcc:block max-lx:w-[350px] max-lxx:w-[300px] max-mml:hidden'>
+                    <Swiper
+                        slidesPerView={1}
+                        spaceBetween={20}
+                        loop={true}
+                        navigation={{
+                            prevEl: ".slider-prev",
+                            nextEl: ".slider-next",
+                        }}
+                        onSwiper={(swiper) => { refsher.current = swiper }}
+                        modules={[Navigation]} className='rounded-lg overflow-hidden'>
+                        <button className="slider-prev absolute max-xcc:top-40 left-0 top-52 z-20 w-[40px] h-[40px] rounded-full bg-gray-600/20 border border-white text-white flex items-center justify-center">
+                            <ChevronLeft className="w-7 h-7" />
+                        </button>
+                        <button className="slider-next absolute max-xcc:top-40 right-0 top-52 z-20 w-[40px] h-[40px] rounded-full bg-gray-600/20 border border-white text-white flex items-center justify-center">
+                            <ChevronRight className="w-7 h-7" />
+                        </button>
+                        {filtrs?.imgs?.slice(0, 4).map((img, i) => (
+                            <SwiperSlide key={i} className="rounded-lg overflow-hidden border">
+                                <img src={img} />
                             </SwiperSlide>
                         ))}
                     </Swiper>
@@ -104,7 +132,7 @@ export default function Companiyats() {
                     <div className='py-2 px-2'>
                         <div className='flex gap-3 mb-3 w-full'>
                             {filtrs?.imgs?.slice(0, 4).map((imgSrc, i) => (
-                                <div key={i} onClick={() => goToSlide(i)} className='w-[80px] h-[100px] mb-3 cursor-pointer rounded-lg overflow-hidden border border-gray-300 group'>
+                                <div key={i} onClick={() => goToSlide(i)} className='w-[80px] h-[100px] max-xc:w-[50px] max-xc:h-[80px] mb-3 cursor-pointer rounded-lg overflow-hidden border border-gray-300 group'>
                                     <img src={imgSrc} className='w-full h-full object-cover group-hover:scale-110 duration-200' />
                                 </div>
                             ))}
@@ -112,40 +140,47 @@ export default function Companiyats() {
                         <h5 className='text-[20px] mb-6 font-medium'>{filtrs.title}</h5>
                         <h1 className='text-[30px] mb-3 font-semibold text-[#0059C1]'>{formatNumber(cleanPrice * plus)}</h1>
                         <div className='flex mb-3 justify-between items-center py-2 px-2 border border-gray-400 rounded-lg'>
-                            <div onClick={handleplus} className='cursor-pointer p-3 flex items-center justify-center bg-gray-300 rounded-lg'><svg className='w-5 fill-gray-600' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z" /></svg></div>
-                            <h1 className='text-2xl font-medium'>{plus}</h1>
                             <div onClick={handleminus} className='cursor-pointer p-3 flex items-center justify-center bg-gray-300 rounded-lg'><svg className='w-5 fill-gray-600' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320z" /></svg></div>
+                            <h1 className='text-2xl font-medium'>{plus}</h1>
+                            <div onClick={handleplus} className='cursor-pointer p-3 flex items-center justify-center bg-gray-300 rounded-lg'><svg className='w-5 fill-gray-600' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z" /></svg></div>
                         </div>
                         <div className='bg-[#F1F2F5] rounded-lg mb-3'>
-                            <div className='py-3 px-5'>
+                            <div className='py-3 px-5 max-xmm:py-2 max-xmm:px-3'>
                                 <div className='bg-[#E9EAF1] rounded-lg'>
                                     <div className=' items-center gap-1 px-1 flex py-2'>
-                                        <div onClick={() => mothe(24)} className={`py-1 px-5 rounded-lg text-sm cursor-pointer transition-all duration-300 hover:bg-gray-300 ${moth === 24 ? ' bg-[#025BC1] text-white hover:bg-[#025BC1]' : ''}`}>
+                                        <div onClick={() => mothe(24)} className={`py-2 w-full text-center font-medium rounded-lg text-sm cursor-pointer transition-all duration-300 hover:bg-gray-300 max-xmm:px-2 ${moth === 24 ? ' bg-[#025BC1] text-white hover:bg-[#025BC1]' : ''}`}>
                                             24 oy
                                         </div>
-                                        <div onClick={() => mothe(12)} className={`py-1 px-5 rounded-lg text-sm cursor-pointer transition-all duration-300 hover:bg-gray-300 ${moth === 12 ? ' bg-[#025BC1] text-white hover:bg-[#025BC1]' : ''}`}>
+                                        <div onClick={() => mothe(12)} className={`py-2 w-full text-center font-medium rounded-lg text-sm cursor-pointer transition-all duration-300 hover:bg-gray-300 max-xmm:px-2 ${moth === 12 ? ' bg-[#025BC1] text-white hover:bg-[#025BC1]' : ''}`}>
                                             12 oy
                                         </div>
-                                        <div onClick={() => mothe(6)} className={`py-1 px-5 rounded-lg text-sm cursor-pointer transition-all duration-300 hover:bg-gray-300 ${moth === 6 ? ' bg-[#025BC1] text-white hover:bg-[#025BC1]' : ''}`}>
+                                        <div onClick={() => mothe(6)} className={`py-2 w-full text-center font-medium rounded-lg text-sm cursor-pointer transition-all duration-300 hover:bg-gray-300 max-xmm:px-2 ${moth === 6 ? ' bg-[#025BC1] text-white hover:bg-[#025BC1]' : ''}`}>
                                             6 oy
                                         </div>
-                                        <div onClick={() => mothe(3)} className={`py-1 px-5 rounded-lg text-sm cursor-pointer transition-all duration-300 hover:bg-gray-300 ${moth === 3 ? ' bg-[#025BC1] text-white hover:bg-[#025BC1]' : ''}`}>
+                                        <div onClick={() => mothe(3)} className={`py-2 w-full text-center font-medium rounded-lg text-sm cursor-pointer transition-all duration-300 hover:bg-gray-300 max-xmm:px-2 ${moth === 3 ? ' bg-[#025BC1] text-white hover:bg-[#025BC1]' : ''}`}>
                                             3 oy
                                         </div>
                                     </div>
                                 </div>
                                 <div className='rounded-lg'>
-                                    <div className='text-[15px] cursor-pointer py-2 font-semibold flex  items-center text-blue-700'>
-                                        <div className='py-1 px-3 rounded-l-lg '>
-                                            {formatNumber(
-                                                moth === 24 ? (cleanPrice / 24).toFixed(1) :
-                                                    moth === 12 ? (cleanPrice / 12).toFixed(1) :
-                                                        moth === 6 ? (cleanPrice / 6).toFixed(1) :
-                                                            moth === 3 ? (cleanPrice / 3).toFixed(1) : ""
-                                            )} so'm
+                                    <Link to={'/term'}
+                                        state={{
+                                            plus: plus,
+                                            price: cleanPrice,
+                                            title: title
+                                        }}>
+                                        <div className='text-[15px] cursor-pointer py-2 font-semibold flex  items-center text-blue-700'>
+                                            <div className='py-1 px-3 max-xmm:px-2 rounded-l-lg'>
+                                                {formatNumber(
+                                                    moth === 24 ? (cleanPrice / 24).toFixed(1) :
+                                                        moth === 12 ? (cleanPrice / 12).toFixed(1) :
+                                                            moth === 6 ? (cleanPrice / 6).toFixed(1) :
+                                                                moth === 3 ? (cleanPrice / 3).toFixed(1) : ""
+                                                )} so'm
+                                            </div>
+                                            x {moth}
                                         </div>
-                                        x {moth}
-                                    </div>
+                                    </Link>
                                 </div>
                             </div>
                         </div>

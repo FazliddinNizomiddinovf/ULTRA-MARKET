@@ -35,7 +35,7 @@ export default function Mahsulotlar({ isloading }) {
         </div>
     );
     return (
-        <div className='constainer px-10 py-6'>
+        <div className='constainer px-10 py-6 max-mmd:py-24 max-mmd:px-3'>
             <div>
                 <div className='py-5'>
                     {
@@ -48,7 +48,7 @@ export default function Mahsulotlar({ isloading }) {
                         )
                     }
                 </div>
-                <div className='grid grid-cols-4 gap-4 max-xcc:grid-cols-3 max-lx:grid-cols-2 max-lx:gap-20 max-ms:grid-cols-1 max-ms:gap-5'>
+                <div className='grid grid-cols-4 gap-4 max-xcc:grid-cols-3 mb-5 max-lx:grid-cols-2 max-lx:gap-20 max-ms:grid-cols-1 max-ms:gap-5'>
                     {
                         isloading ? (
                             [...Array(20)].map((_, i) => (
@@ -56,7 +56,7 @@ export default function Mahsulotlar({ isloading }) {
                             ))
                         ) : (
                             soat.slice(0, yana).map((item, index) => (
-                                <div key={index} className='w-[285px] max-2xl:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] xss:w-[250px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                                <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                     <div className="overflow-hidden bg-white cursor-pointer relative">
                                         <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                         <div

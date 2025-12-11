@@ -71,7 +71,6 @@ export default function Companit({ isloading }) {
             setSubmitted(false);
         } else {
             toast.error('Siz hali malumotlarni tuldirmadingiz')
-            console.log('');
         }
     }
     useEffect(() => {

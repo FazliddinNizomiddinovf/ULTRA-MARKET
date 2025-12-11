@@ -1,10 +1,9 @@
 /** @type {import('tailwindcss').Config} */
 export default {
-  dark: 'class',   // 🔥 Dark mode shu joyga qo‘shiladi
-  
+  darkMode: "class",
   content: [
     "./index.html",
-    "./src/**/*.{js,ts,jsx,tsx}",
+    "./src/**/*.{js,jsx,ts,tsx}",
   ],
 
   theme: {
@@ -16,7 +15,6 @@ export default {
         'md': '640px',
         'lg': '768px',
         'xl': '1000px',
-        '2xl': '1280px',
       },
     },
 
@@ -28,12 +26,13 @@ export default {
         ll: "450px",
         xxl: "480px",
         ms: "500px",
-        xmm: '1280px',
         mmd: '680px',
         mml: '780px',
         lxx: '850px',
         lx: '950px',
         xcc: "1100px",
+        xc: "1198px",
+        xmm: '1280px',
         llx: '1536px',
       },
     },

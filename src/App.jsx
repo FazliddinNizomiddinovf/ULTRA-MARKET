@@ -25,6 +25,7 @@ import Companiyats from './Companiyats/Companiyats';
 import Profil from './Navbar/Profil/Profil';
 import Savat from './Companiyats/Savat/Savat';
 import Dasgboard from './Navbar/Dasgboard/Dasgboard';
+import Rasmiylashtirish from './Navbar/Rasmiylashtirish/Rasmiylashtirish';
 function App() {
   const [isloading, setloading] = useState(true)
   useEffect(() => {
@@ -102,6 +103,10 @@ function App() {
           element: <Profil isloading={isloading}/>
         },
         {
+          path: '/term',
+          element: <Rasmiylashtirish isloading={isloading}/>
+        },
+        {
           path: '/dashboard',
           element: <Dasgboard isloading={isloading}/>
         },
@@ -121,7 +126,7 @@ function App() {
   ])
   return (
     <div className='container'>
-      <RouterProvider router={reques} />
+      <RouterProvider router={reques}/>
     </div>
   )
 }

@@ -32,7 +32,7 @@ export default function Saralanganlar({ api, isloading }) {
     const likedItems = api.filter(item => favorites[item.id]);
 
     return (
-        <div className="py-10 px-10">
+        <div className="py-10 px-10 max-mmd:py-24 max-mmd:px-3">
             {
                 isloading ? (
                     <Skeleton width="260px" height="35px" className="mb-5" />
@@ -64,7 +64,7 @@ export default function Saralanganlar({ api, isloading }) {
                 </div>
             )}
             {likedItems.length > 0 && (
-                <div className='grid grid-cols-4 gap-4 max-xcc:grid-cols-3 max-lx:grid-cols-2 max-lx:gap-20 max-ms:grid-cols-1 max-ms:gap-5'>
+                <div className='grid grid-cols-4 gap-4 max-xcc:grid-cols-3 max-lx:grid-cols-2 max-lx:gap-20 max-mmd:gap-5 max-ms:grid-cols-1 max-ms:gap-5'>
                     {
                         isloading ? (
                             [...Array(4)].map((_, i) => (
@@ -72,7 +72,7 @@ export default function Saralanganlar({ api, isloading }) {
                             ))
                         ) : (
                             likedItems.map((item) => (
-                                <div className='w-[285px] max-2xl:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] xss:w-[250px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                                <div className='w-[285px] max-2xl:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                     <div className="overflow-hidden cursor-pointer relative">
                                         <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                         <div
