@@ -80,11 +80,13 @@ export default function Savat() {
                   <p className='text-gray-400 font-medium'>Miqdori: {totalCount}</p>
                   <p>{totalPrice.toLocaleString('ru-RU')} so'm</p>
                 </span>
-                {discount && (
+                {discount ? (
                   <article className='flex justify-between mb-[10px] text-green-600 font-medium'>
                     <span>Chegirmali narx:</span>
                     <span>{discount.toLocaleString('ru-RU')} so'm</span>
                   </article>
+                ) : (
+                  ""
                 )}
                 <span className='flex gap-3 mb-3'>
                   <p className='text-[#015AC1]'>Uzbekiston buylab yetkazib beramiz</p>

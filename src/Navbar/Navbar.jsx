@@ -13,6 +13,7 @@ export default function Navbar({ isloading }) {
     const [isScrolled, setScrolled] = useState(false)
     const [modals, setmodals] = useState(false)
     const [modal, setmodal] = useState(false)
+    const [main, setmain] = useState(false)
     const modalRef = useRef();
     useEffect(() => {
         function handleScrollTop() {
@@ -69,18 +70,22 @@ export default function Navbar({ isloading }) {
 
     const [darkMode, setDarkMode] = useState(() => {
         const savedMode = localStorage.getItem("darkMode");
-        return savedMode === "true";  // true yoki false
+        return savedMode === "true";
     });
 
-    // Dark mode toggle funksiyasi
     const toggleDarkMode = () => {
         setDarkMode((prev) => {
-            localStorage.setItem("darkMode", !prev);  // Saqlaymiz
+            localStorage.setItem("darkMode", !prev);
             return !prev;
         });
     };
-    const [lang, setLang] = useState(i18n.language); // boshlang'ich tilni olish
-
+    const [lang, setLang] = useState(localStorage.getItem("lang") || i18n.language);
+    useEffect(() => {
+        const saved = localStorage.getItem("lang");
+        if (saved) {
+            i18n.changeLanguage(saved);
+        }
+    }, []);
     // const changeLanguage = (lng) => {
     //     i18n.changeLanguage(lng); // i18next tilni o'zgartiradi
     //     setLang(lng); // state-ni yangilaymiz
@@ -149,7 +154,7 @@ export default function Navbar({ isloading }) {
                                         <div>
                                             {
                                                 isloading ? (
-                                                    <Skeleton width="122px" height="27px" borderRadius="3px" />
+                                                    <Skeleton width="122px" height="27px" borderRadius="8px" />
                                                 ) : (
                                                     <div className="rounded-lg cursor-pointer border border-gray-400">
                                                         <div className="flex gap-3 px-2 py-1 items-center">
@@ -217,11 +222,11 @@ export default function Navbar({ isloading }) {
                                     <div className="flex gap-4 items-center">
                                         <div className="rounded-lg cursor-pointer">
                                             <div className="flex items-center">
-                                                <span onClick={() => { i18n.changeLanguage('uz'); setLang('uz'); }} className={`flex items-center gap-1 px-3 py-1 cursor-pointer rounded-l-lg transition-colors duration-200  ${lang === 'uz' ? 'bg-[#025BC2] text-white border-none' : 'bg-white text-gray-700'}`}>
+                                                <span onClick={() => { i18n.changeLanguage('uz'); setLang('uz'); localStorage.setItem("lang", "uz");}} className={`flex items-center gap-1 px-3 py-1 cursor-pointer rounded-l-lg transition-colors duration-200  ${lang === 'uz' ? 'bg-[#025BC2] text-white border-none' : 'bg-white text-gray-700'}`}>
                                                     <img src='/uzbs.png' alt='UZ' className='w-4 h-4 rounded-full' />
                                                     <p className='text-sm'>Uz</p>
                                                 </span>
-                                                <span onClick={() => { i18n.changeLanguage('ru'); setLang('ru'); }} className={`flex items-center gap-1 px-3 py-1 cursor-pointer rounded-r-lg transition-colors duration-200 ${lang === 'ru' ? 'bg-[#025BC2] text-white border-none' : 'bg-white text-gray-700'}`}>
+                                                <span onClick={() => { i18n.changeLanguage('ru'); setLang('ru'); localStorage.setItem("lang", "ru");}} className={`flex items-center gap-1 px-3 py-1 cursor-pointer rounded-r-lg transition-colors duration-200 ${lang === 'ru' ? 'bg-[#025BC2] text-white border-none' : 'bg-white text-gray-700'}`}>
                                                     <img src='/rus.webp' alt='RU' className='w-4 h-4 rounded-full' />
                                                     <p className='text-sm'>Ru</p>
                                                 </span>
@@ -240,11 +245,43 @@ export default function Navbar({ isloading }) {
                                                 )
                                             }
                                         </button>
-
-                                        <svg stroke="currentColor" className="max-3 hidden max-llx:hidden max-md:flex" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                                        <svg onClick={() => setmain(true)} stroke="currentColor" className="max-3 hidden max-llx:hidden max-md:flex" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                                     </div>
                                 </div>
                             </div>
+                        )
+                    }
+                    {
+                        main ? (
+                            <div className="w-[100%] h-[100%] bg-[#000000c7] hidden max-md:block fixed top-0 z-auto left-0">
+                                <div className="w-[200px] h-[100%] bg-white">
+                                    <div className="p-5">
+                                        <div className="flex mb-5 justify-between items-center">
+                                            <h1 className="text-xl font-semibold">Menu</h1>
+                                            <svg onClick={() => setmain(false)} className="w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" /></svg>
+                                        </div>
+                                        <ul>
+                                            <li className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                                <Link to={'/'}>{t('bosh')}</Link>
+                                            </li>
+                                            <li className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                                <Link to={'/dukon'}>{t('dukon')}</Link>
+                                            </li>
+                                            <li className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                                <Link to={'/savol-javob'}>{t('savol')}</Link>
+                                            </li>
+                                            <li className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                                <Link to={'/biz-haqimizda'}>{t('biz')}</Link>
+                                            </li>
+                                            <li className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                                <Link to={'/biz-bilan-boglanish'}>{t('boglanish')}</Link>
+                                            </li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        ) : (
+                            ""
                         )
                     }
 
@@ -572,7 +609,7 @@ export default function Navbar({ isloading }) {
                     <Link to={'/dashboard'}>
                         <div className={` fill-white flex justify-center right-0 group items-center text-center rounded-l-lg py-2 px-2 gap-1 cursor-pointer bg-[#006eff] z-50 fixed bottom-[100px] transition-all duration-500 max-md:right-0`}>
                             <svg xmlns="http://www.w3.org/2000/svg" className=' w-7 h-7' viewBox="0 0 640 640"><path d="M128 128C128 110.3 113.7 96 96 96C78.3 96 64 110.3 64 128L64 464C64 508.2 99.8 544 144 544L544 544C561.7 544 576 529.7 576 512C576 494.3 561.7 480 544 480L144 480C135.2 480 128 472.8 128 464L128 128zM534.6 214.6C547.1 202.1 547.1 181.8 534.6 169.3C522.1 156.8 501.8 156.8 489.3 169.3L384 274.7L326.6 217.4C314.1 204.9 293.8 204.9 281.3 217.4L185.3 313.4C172.8 325.9 172.8 346.2 185.3 358.7C197.8 371.2 218.1 371.2 230.6 358.7L304 285.3L361.4 342.7C373.9 355.2 394.2 355.2 406.7 342.7L534.7 214.7z" /></svg>
-                            <p className="text-base font-semibold group-hover:max-w-[200px] group-hover:opacity-100 max-w-0  text-white opacity-0 overflow-hidden transition-all duration-500">Dashboard</p>
+                            <p className="text-base font-semibold group-hover:max-w-[200px] group-hover:opacity-100 max-w-0  text-white opacity-0 overflow-hidden transition-all duration-500">{t("dashboard")}</p>
                         </div>
                     </Link>
                 )
@@ -648,7 +685,7 @@ export default function Navbar({ isloading }) {
                                             </div>
                                             <span>
                                                 <h1 className="text-white text-lg font-semibold">{t('raqam')}</h1>
-                                                <h2 className="text-white text-sm">+998 91 226 2988</h2>
+                                                <h2 className="text-white text-sm">+998 88 306 0996</h2>
                                             </span>
                                         </div>
                                         <div className="flex items-center gap-2">

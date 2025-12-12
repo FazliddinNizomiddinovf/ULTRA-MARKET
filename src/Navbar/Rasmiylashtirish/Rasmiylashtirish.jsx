@@ -106,7 +106,7 @@ export default function Rasmiylashtirish({ isloading }) {
                     <Skeleton width="550px" height="630px" borderRadius="15px" />
                 ) : (
                     <div className='py-3 px-4 shadow-lg border border-gray-100 rounded-xl'>
-                        <h1 className='text-2xl font-semibold mb-3'>Muddatli tuvolovga xarid qilish</h1>
+                        <h1 className='text-2xl font-semibold mb-3 max-ll:text-lg'>Muddatli tuvolovga xarid qilish</h1>
                         <form onSubmit={subbit}>
                             <span>
                                 <p className='mb-2 text-sm'>Tuliq ism familiya</p>
@@ -133,7 +133,7 @@ export default function Rasmiylashtirish({ isloading }) {
                             <div className='p-3 rounded-lg bg-[#E5E6EA] w-full mb-6'>
                                 <h1 className='font-semibold text-lg mb-2'>Mahsulot malumotlari:</h1>
                                 <span>
-                                    <div className='flex gap-2 items-center'><h1 className='mb-1 font-semibold'>Mahsulot nomi:</h1><h1 className='text-sm'>{title}</h1></div>
+                                    <div className='flex gap-2 items-center max-ms:items-start'><h1 className='mb-1 font-semibold'>Nomi:</h1><h1 className='text-sm'>{title}</h1></div>
                                     <div className='flex gap-2 items-center'><h1 className='mb-1 font-semibold'>1 dona narxi:</h1><h1 className='text-sm'>{price.toLocaleString()} so'm</h1></div>
                                     <div className='flex gap-2 items-center'><h1 className='font-semibold'>Jami summa:</h1><h1 className='text-sm'>{totalPrice.toLocaleString()} so'm</h1></div>
                                     <div className='flex gap-2 items-center'><h1 className='mb-1 font-semibold'>Donasi:</h1><h1>{plus}</h1></div>
