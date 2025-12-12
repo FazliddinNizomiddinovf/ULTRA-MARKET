@@ -483,7 +483,7 @@ export default function Navbar({ isloading }) {
                 </div>
                 {
                     modals ? (
-                        <div className="px-14 container transition-all duration-700">
+                        <div className="px-14 container transition-all duration-700 max-mmd:px-4">
                             <div className="w-[100%] rounded-2xl container z-50 shadow-2xl max-ll:rounded-lg max-xxl:h-[400px] max-xxl:overflow-y-scroll">
                                 <div className="py-5 px-4">
                                     <div className="flex justify-between items-center mb-5">
@@ -496,7 +496,7 @@ export default function Navbar({ isloading }) {
                                             </div>
                                         </div>
                                     </div>
-                                    <div className=" grid w-full grid-cols-4 gap-10 max-lx:grid-cols-3 max-mml:grid-cols-2 max-xxl:grid-cols-1">
+                                    <div className="grid w-full grid-cols-4 gap-10 max-lx:grid-cols-3 max-mml:grid-cols-2 max-xxl:grid-cols-1">
                                         <div>
                                             <div className="flex gap-2 items-center mb-1 cursor-pointer">
                                                 <svg className="fill-blue-500 w-7 max-ms:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M144 128C144 92.7 172.7 64 208 64L432 64C467.3 64 496 92.7 496 128L496 512C496 547.3 467.3 576 432 576L208 576C172.7 576 144 547.3 144 512L144 128zM208 128L208 432L432 432L432 128L208 128zM320 536C337.7 536 352 521.7 352 504C352 486.3 337.7 472 320 472C302.3 472 288 486.3 288 504C288 521.7 302.3 536 320 536z" /></svg>

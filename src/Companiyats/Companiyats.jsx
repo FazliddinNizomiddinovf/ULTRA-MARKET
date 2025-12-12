@@ -92,11 +92,11 @@ export default function Companiyats({ isloading }) {
                 isloading ? (
                     <div className='flex gap-4 justify-between max-mml:block'>
                         <Skeleton width="740px" height="500px" borderRadius={10} />
-                        <Skeleton width="400px" height="500px" borderRadius={10} />
+                        <Skeleton width="400px" height="500px" borderRadius={10} className='max-md:w-[100%]' />
                     </div>
                 ) : (
                     <div className='flex gap-4 justify-between max-mml:block'>
-                        <div className='w-[780px] max-xmm:w-[650px] max-xcc:hidden max-mml:block max-mml:mb-5 max-lg:w-[600px] max-mmd:w-[550px] max-md:w-[500px]'>
+                        <div className='w-[780px] max-xmm:w-[650px] max-xcc:hidden max-mml:block max-mml:mb-5 max-lg:w-[600px] max-mmd:w-[550px] max-md:hidden'>
                             <Swiper
                                 slidesPerView={2}
                                 spaceBetween={20}
@@ -120,7 +120,7 @@ export default function Companiyats({ isloading }) {
                                 ))}
                             </Swiper>
                         </div>
-                        <div className='w-[400px] hidden max-xcc:block max-lx:w-[350px] max-lxx:w-[300px] max-mml:hidden'>
+                        <div className='w-[400px] hidden max-xcc:block max-lx:w-[350px] max-lxx:w-[300px] max-mml:hidden max-md:block max-md:mb-7 max-md:w-full'>
                             <Swiper
                                 slidesPerView={1}
                                 spaceBetween={20}
@@ -131,10 +131,10 @@ export default function Companiyats({ isloading }) {
                                 }}
                                 // onSwiper={(swiper) => { refsher.current = swiper }}
                                 modules={[Navigation]} className='rounded-lg overflow-hidden'>
-                                <button className="slider-prev absolute max-xcc:top-40 left-0 top-52 z-20 w-[40px] h-[40px] rounded-full bg-gray-600/20 border border-white text-white flex items-center justify-center">
+                                <button className="slider-prev absolute max-xcc:top-40 left-0 top-52 z-20 w-[40px] h-[40px] max-md:top-52 max-xs:top-48 rounded-full bg-gray-600/20 border border-white text-white flex items-center justify-center">
                                     <ChevronLeft className="w-7 h-7" />
                                 </button>
-                                <button className="slider-next absolute max-xcc:top-40 right-0 top-52 z-20 w-[40px] h-[40px] rounded-full bg-gray-600/20 border border-white text-white flex items-center justify-center">
+                                <button className="slider-next absolute max-xcc:top-40 right-0 top-52 z-20 w-[40px] h-[40px] max-md:top-52 max-xs:top-48 rounded-full bg-gray-600/20 border border-white text-white flex items-center justify-center">
                                     <ChevronRight className="w-7 h-7" />
                                 </button>
                                 {filtrs?.imgs?.slice(0, 4).map((img, i) => (
@@ -149,7 +149,7 @@ export default function Companiyats({ isloading }) {
                             <div className='py-2 px-2'>
                                 <div className='flex gap-3 mb-3 w-full'>
                                     {filtrs?.imgs?.slice(0, 4).map((imgSrc, i) => (
-                                        <div key={i} onClick={() => goToSlide(i)} className='w-[80px] h-[100px] max-xc:w-[50px] max-xc:h-[80px] mb-3 cursor-pointer rounded-lg overflow-hidden border border-gray-300 group'>
+                                        <div key={i} onClick={() => goToSlide(i)} className='w-[80px] h-[100px] max-xc:w-[50px] max-xc:h-[80px] mb-3 max-mml:w-[100px] max-xxs:w-full cursor-pointer rounded-lg overflow-hidden border border-gray-300 group'>
                                             <img src={imgSrc} className='w-full h-full object-cover group-hover:scale-110 duration-200' />
                                         </div>
                                     ))}
