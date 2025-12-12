@@ -124,6 +124,8 @@ body {
 
 .savol{
   background-image: url(/salov.webp);
+  background-repeat: no-repeat;
+  background-size: cover; 
 }
 @keyframes spinFade {
   0% {

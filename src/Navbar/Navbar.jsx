@@ -222,11 +222,11 @@ export default function Navbar({ isloading }) {
                                     <div className="flex gap-4 items-center">
                                         <div className="rounded-lg cursor-pointer">
                                             <div className="flex items-center">
-                                                <span onClick={() => { i18n.changeLanguage('uz'); setLang('uz'); localStorage.setItem("lang", "uz");}} className={`flex items-center gap-1 px-3 py-1 cursor-pointer rounded-l-lg transition-colors duration-200  ${lang === 'uz' ? 'bg-[#025BC2] text-white border-none' : 'bg-white text-gray-700'}`}>
+                                                <span onClick={() => { i18n.changeLanguage('uz'); setLang('uz'); localStorage.setItem("lang", "uz"); }} className={`flex items-center gap-1 px-3 py-1 cursor-pointer rounded-l-lg transition-colors duration-200  ${lang === 'uz' ? 'bg-[#025BC2] text-white border-none' : 'bg-white text-gray-700'}`}>
                                                     <img src='/uzbs.png' alt='UZ' className='w-4 h-4 rounded-full' />
                                                     <p className='text-sm'>Uz</p>
                                                 </span>
-                                                <span onClick={() => { i18n.changeLanguage('ru'); setLang('ru'); localStorage.setItem("lang", "ru");}} className={`flex items-center gap-1 px-3 py-1 cursor-pointer rounded-r-lg transition-colors duration-200 ${lang === 'ru' ? 'bg-[#025BC2] text-white border-none' : 'bg-white text-gray-700'}`}>
+                                                <span onClick={() => { i18n.changeLanguage('ru'); setLang('ru'); localStorage.setItem("lang", "ru"); }} className={`flex items-center gap-1 px-3 py-1 cursor-pointer rounded-r-lg transition-colors duration-200 ${lang === 'ru' ? 'bg-[#025BC2] text-white border-none' : 'bg-white text-gray-700'}`}>
                                                     <img src='/rus.webp' alt='RU' className='w-4 h-4 rounded-full' />
                                                     <p className='text-sm'>Ru</p>
                                                 </span>
@@ -245,7 +245,13 @@ export default function Navbar({ isloading }) {
                                                 )
                                             }
                                         </button>
-                                        <svg onClick={() => setmain(true)} stroke="currentColor" className="max-3 hidden max-llx:hidden max-md:flex" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                                        {
+                                            main ? (
+                                                <svg onClick={() => setmain(false)} className="max-3 w-4 hidden max-llx:hidden max-md:flex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" /></svg>
+                                            ) : (
+                                                <svg onClick={() => setmain(true)} stroke="currentColor" className="max-3 hidden max-llx:hidden max-md:flex" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                                            )
+                                        }
                                     </div>
                                 </div>
                             </div>
@@ -253,31 +259,25 @@ export default function Navbar({ isloading }) {
                     }
                     {
                         main ? (
-                            <div className="w-[100%] h-[100%] bg-[#000000c7] hidden max-md:block fixed top-0 z-auto left-0">
-                                <div className="w-[200px] h-[100%] bg-white">
-                                    <div className="p-5">
-                                        <div className="flex mb-5 justify-between items-center">
-                                            <h1 className="text-xl font-semibold">Menu</h1>
-                                            <svg onClick={() => setmain(false)} className="w-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" /></svg>
-                                        </div>
-                                        <ul>
-                                            <li className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
-                                                <Link to={'/'}>{t('bosh')}</Link>
-                                            </li>
-                                            <li className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
-                                                <Link to={'/dukon'}>{t('dukon')}</Link>
-                                            </li>
-                                            <li className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
-                                                <Link to={'/savol-javob'}>{t('savol')}</Link>
-                                            </li>
-                                            <li className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
-                                                <Link to={'/biz-haqimizda'}>{t('biz')}</Link>
-                                            </li>
-                                            <li className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
-                                                <Link to={'/biz-bilan-boglanish'}>{t('boglanish')}</Link>
-                                            </li>
-                                        </ul>
-                                    </div>
+                            <div className="w-[100%] hidden max-md:block fixed bg-white">
+                                <div className="p-5 max-md:px-14 max-mmd:px-5">
+                                    <ul>
+                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                            <Link to={'/'}>{t('bosh')}</Link>
+                                        </li>
+                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                            <Link to={'/dukon'}>{t('dukon')}</Link>
+                                        </li>
+                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                            <Link to={'/savol-javob'}>{t('savol')}</Link>
+                                        </li>
+                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                            <Link to={'/biz-haqimizda'}>{t('biz')}</Link>
+                                        </li>
+                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                            <Link to={'/biz-bilan-boglanish'}>{t('boglanish')}</Link>
+                                        </li>
+                                    </ul>
                                 </div>
                             </div>
                         ) : (
