@@ -64,7 +64,7 @@ export default function Dasgboard({ isloading }) {
                         <Skeleton width="100%" height="500px" borderRadius="0px" />
                     ) : (
                         <div className='w-full py-10 px-4 bg-[#F3F4F6]'>
-                            <h1 className='text-3xl mb-5 font-semibold text-[#015AC1]'>Dashboard</h1>
+                            <h1 className='text-3xl mb-5 font-semibold text-[#015AC1]'>{t("dashboard")}</h1>
                             <div className='grid grid-cols-3 gap-5 max-xl:grid-cols-2 max-md:grid-cols-1'>
                                 <div data-aos="flip-up" className='py-3 px-3 w-full rounded-xl mb-3 transition-all duration-300 bg-white shadow-md hover:shadow-lg'>
                                     <h1 className='text-base font-semibold text-gray-700 mb-1'>{t("foydalanuchilar")}</h1>
@@ -75,7 +75,7 @@ export default function Dasgboard({ isloading }) {
                                     <h1 className='text-lg font-bold text-[#025BC1]'>580</h1>
                                 </div>
                                 <div data-aos="flip-up" className='py-3 px-3 w-full rounded-xl mb-3 transition-all duration-300 bg-white shadow-md hover:shadow-lg'>
-                                    <h1 className='text-base font-semibold text-gray-700 mb-1'>{t("foydalanuchilar")}</h1>
+                                    <h1 className='text-base font-semibold text-gray-700 mb-1'>{t("yetkazibberish")}</h1>
                                     <h1 className='text-lg font-bold text-[#025BC1]'>{t("2soatdayetkazibberish")}</h1>
                                 </div>
                                 <div data-aos="flip-up" className='py-3 px-3 w-full rounded-xl mb-3 transition-all duration-300 bg-white shadow-md hover:shadow-lg'>

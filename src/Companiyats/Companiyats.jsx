@@ -129,7 +129,6 @@ export default function Companiyats({ isloading }) {
                                     prevEl: ".slider-prev",
                                     nextEl: ".slider-next",
                                 }}
-                                // onSwiper={(swiper) => { refsher.current = swiper }}
                                 modules={[Navigation]} className='rounded-lg overflow-hidden'>
                                 <button className="slider-prev absolute max-xcc:top-40 left-0 top-52 z-20 w-[40px] h-[40px] max-md:top-52 max-xs:top-48 rounded-full bg-gray-600/20 border border-white text-white flex items-center justify-center">
                                     <ChevronLeft className="w-7 h-7" />

@@ -1,5 +1,6 @@
 import { X } from 'lucide-react'
 import React, { useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import Skeleton from 'react-loading-skeleton'
 import { useLocation } from 'react-router-dom'
 import { toast } from 'react-toastify'
@@ -9,6 +10,7 @@ export default function Rasmiylashtirish({ isloading }) {
     const [carta, setcarta] = useState('')
     const [name, setname] = useState('')
     const [yosh, setyosh] = useState('')
+    const { t } = useTranslation();
     const [manzil, setmanzil] = useState('')
     const location = useLocation();
     const plus = location.state?.plus || 1;
@@ -106,40 +108,40 @@ export default function Rasmiylashtirish({ isloading }) {
                     <Skeleton width="550px" height="630px" borderRadius="15px" />
                 ) : (
                     <div className='py-3 px-4 shadow-lg border border-gray-100 rounded-xl'>
-                        <h1 className='text-2xl font-semibold mb-3 max-ll:text-lg'>Muddatli tuvolovga xarid qilish</h1>
+                        <h1 className='text-2xl font-semibold mb-3 max-ll:text-lg'>{t("muddatlitulovgaxaridqilish")}</h1>
                         <form onSubmit={subbit}>
                             <span>
-                                <p className='mb-2 text-sm'>Tuliq ism familiya</p>
-                                <input value={name} onChange={(e) => setname(e.target.value)} className={`w-full py-2 outline-none border border-gray-300 mb-6 px-2 rounded-lg text-lg`} type="text" placeholder='Ism Familiya' />
+                                <p className='mb-2 text-sm'>{t("tuliqismfamiliya")}</p>
+                                <input value={name} onChange={(e) => setname(e.target.value)} className={`w-full py-2 outline-none border border-gray-300 mb-6 px-2 rounded-lg text-lg`} type="text" placeholder={t("ismfamiliya")} />
                             </span>
-                            <div className='flex gap-10 items-center mb-6 max-xxs:gap-3'>
+                            <div className='flex items-center justify-between mb-6 max-xxs:gap-3'>
                                 <span>
-                                    <p className='mb-2 text-sm'>Yoshingiz</p>
-                                    <input value={yosh} onChange={(e) => setyosh(e.target.value)} className='w-full py-2 px-2 outline-none border border-gray-300 rounded-lg text-lg' type="number" maxlength="2" placeholder='Yosh' />
+                                    <p className='mb-2 text-sm'>{t("yoshingiz")}</p>
+                                    <input value={yosh} onChange={(e) => setyosh(e.target.value)} className='w-full py-2 px-2 outline-none border border-gray-300 rounded-lg text-lg' type="number" maxlength="2" placeholder={t("yosh")} />
                                 </span>
                                 <span>
-                                    <p className='mb-2 text-sm'>Telefon raqam</p>
+                                    <p className='mb-2 text-sm'>{t("telefonraqam")}</p>
                                     <div className={`flex items-center border gap-2 border-gray-300 rounded-lg py-2 px-2`}>+998<input value={raqam} onChange={(e) => setraqam(e.target.value)} className={`w-full outline-none  text-lg`} maxlength="9" type="text" placeholder='xx xxx xx xx' /></div>
                                 </span>
                             </div>
                             <span>
-                                <p className='mb-2 text-sm'>Tuliq manzil</p>
-                                <input value={manzil} onChange={(e) => setmanzil(e.target.value)} className={`w-full py-2 px-2 outline-none border border-gray-300 mb-6 rounded-lg text-lg`} type="text" placeholder='Manzil' />
+                                <p className='mb-2 text-sm'>{t("tuliqmanzil")}</p>
+                                <input value={manzil} onChange={(e) => setmanzil(e.target.value)} className={`w-full py-2 px-2 outline-none border border-gray-300 mb-6 rounded-lg text-lg`} type="text" placeholder={t("manzil")} />
                             </span>
                             <span>
-                                <p className='mb-2 text-sm'>Carta raqamingiz</p>
+                                <p className='mb-2 text-sm'>{t("cartaraqami")}</p>
                                 <input value={carta} onChange={(e) => setcarta(e.target.value)} className='w-full py-2 px-2 outline-none border border-gray-300 rounded-lg text-lg mb-6' type="text" maxlength="16" placeholder='xxxx xxxx xxxx xxxx' />
                             </span>
                             <div className='p-3 rounded-lg bg-[#E5E6EA] w-full mb-6'>
-                                <h1 className='font-semibold text-lg mb-2'>Mahsulot malumotlari:</h1>
+                                <h1 className='font-semibold text-lg mb-2'>{t("mahsulotmalumotlari")}:</h1>
                                 <span>
-                                    <div className='flex gap-2 items-center max-ms:items-start'><h1 className='mb-1 font-semibold'>Nomi:</h1><h1 className='text-sm'>{title}</h1></div>
-                                    <div className='flex gap-2 items-center'><h1 className='mb-1 font-semibold'>1 dona narxi:</h1><h1 className='text-sm'>{price.toLocaleString()} so'm</h1></div>
-                                    <div className='flex gap-2 items-center'><h1 className='font-semibold'>Jami summa:</h1><h1 className='text-sm'>{totalPrice.toLocaleString()} so'm</h1></div>
-                                    <div className='flex gap-2 items-center'><h1 className='mb-1 font-semibold'>Donasi:</h1><h1>{plus}</h1></div>
+                                    <div className='flex gap-2 items-center max-ms:items-start'><h1 className='mb-1 font-semibold'>{t("mahsulotnomi")}:</h1><h1 className='text-sm'>{title}</h1></div>
+                                    <div className='flex gap-2 items-center'><h1 className='mb-1 font-semibold'>1 {t("donanarxi")}:</h1><h1 className='text-sm'>{price.toLocaleString()} {t("sum")}</h1></div>
+                                    <div className='flex gap-2 items-center'><h1 className='font-semibold'>{t("jamisumma")}:</h1><h1 className='text-sm'>{totalPrice.toLocaleString()} {t("sum")}</h1></div>
+                                    <div className='flex gap-2 items-center'><h1 className='mb-1 font-semibold'>{t("donasi")}:</h1><h1>{plus}</h1></div>
                                 </span>
                             </div>
-                            <button className='w-full p-2 mb-2 cursor-pointer bg-[#2762EA] text-white rounded-lg'>Muddatli tulovga xarid qilish</button>
+                            <button className='w-full p-2 mb-2 cursor-pointer bg-[#2762EA] text-white rounded-lg'>{t("muddatlitulovgaxaridqilish")}</button>
                         </form>
                     </div>
                 )

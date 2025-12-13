@@ -4,8 +4,10 @@ import "aos/dist/aos.css";
 import Companit from '../../Companit/Companit';
 import Marquee from "react-fast-marquee";
 import Skeleton from 'react-loading-skeleton';
+import { useTranslation } from 'react-i18next';
 
 export default function Bizhaqimizda({ isloading }) {
+    const { t } = useTranslation();
     useEffect(() => {
         AOS.init({
             duration: 900,
@@ -23,9 +25,9 @@ export default function Bizhaqimizda({ isloading }) {
                         <div className='flex relative container z-10 px-14 py-8 max-mmd:px-5 justify-between items-center'>
                             <div data-aos="fade-right">
                                 <img className='w-[250px] mb-5 max-ms:w-[150px]' src="/logoma.png" alt="" />
-                                <h1 className='text-white text-[40px] mb-5 font-semibold'>Ultra Market haqida:</h1>
-                                <p className='w-[600px] mb-5 text-white font-semibold max-xc:w-full'>Ultra Market — bu zamonaviy texnologiyalar bilan jihozlangan, ishonchli va qulay onlayn xarid qilish platformasi. Biz sizga kundalik hayotda zarur bo‘lgan eng so‘nggi smartfonlar, noutbuklar, gadjetlar va boshqa turdagi texnika mahsulotlarini arzon narxlarda taqdim etamiz.</p>
-                                <p className='w-[750px] mt-3 text-white font-semibold max-xc:w-full'>Ultra Market — bu 2025-yilning boshlarida ishga tushirilgan zamonaviy elektron do‘kon bo‘lib, foydalanuvchilarga telefonlar, noutbuklar, gadjetlar va boshqa turdagi texnikalarni qulay va ishonchli tarzda xarid qilish imkonini beradi. Loyiha yosh dasturchi <span className='font-semibold cursor-pointer text-[#015AC1]'> Fazliddin Nizomiddinov </span> tomonidan ishlab chiqilgan bo‘lib, mijozlarga qulaylik, tezkor xizmat va zamonaviy interfeysni taqdim etish maqsadida yaratilgan.</p>
+                                <h1 className='text-white text-[40px] mb-5 font-semibold'>{t("ultramarkethaqida")}:</h1>
+                                <p className='w-[600px] mb-5 text-white font-semibold max-xc:w-full'>{t("buzamonaviytexnologiyalar")}</p>
+                                <p className='w-[750px] mt-3 text-white font-semibold max-xc:w-full'>{t("bu2025yillingishgatushgan")} <span className='font-semibold cursor-pointer text-[#015AC1]'>{t("fazliddin")}</span> {t("tominidanishlabchiqilgan")}</p>
                             </div>
                         </div>
                     </div>
@@ -39,8 +41,8 @@ export default function Bizhaqimizda({ isloading }) {
                         </div>
                     ) : (
                         <div data-aos="zoom-in" className='flex mb-10 justify-center gap-3 items-center text-center'>
-                            <h1 className='text-[40px] font-semibold'>Bizning</h1>
-                            <h1 className='text-[40px] text-[#025BC1] font-semibold'>Jamoa</h1>
+                            <h1 className='text-[40px] font-semibold'>{t("bizning")}</h1>
+                            <h1 className='text-[40px] text-[#025BC1] font-semibold'>{t("jamoa")}</h1>
                         </div>
                     )
                 }
@@ -64,8 +66,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full grayscale group-hover:grayscale-0 object-cover rounded-lg' src="/zafaraka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>Zafar Uralov</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>Iqtidor IT Akademiyasi direktori — o‘z oldiga texnologiyalar orqali jamiyatni rivojlantirish, yoshlarga ilhom berish va ularni global raqobatga tayyorlashni maqsad qilgan vizioner shaxsdir.</p>
+                                        <h1 className='mb-3 text-[20px] font-medium'>{t("zafaruralov")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>{t("zafarakaningishjoyi")}</p>
                                     </span>
                                 </div>
                             </div>
@@ -75,8 +77,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/abdufattoxaka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>Abdufattox Jurayev</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>Iqtidor IT Akademiyasi SMM o‘qituvchisi — raqamli marketing, ijtimoiy tarmoqlar strategiyasi va brend rivojlantirish bo‘yicha amaliy bilimlarga ega tajribali mutaxassis</p>
+                                        <h1 className='mb-3 text-[20px] font-medium'>{t("abdufattoxjurayev")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>{t("abdufattoxakakingishkoyi")}</p>
                                     </span>
                                 </div>
                             </div>
@@ -86,8 +88,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/javohiraka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>Javohir yusupov</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>Iqtidor IT Akademiyasi Front-end o‘qituvchisi — HTML, CSS, JavaScript va zamonaviy texnologiyalar asosida web-dasturlashni o‘rgatuvchi tajribali va amaliyotga yo‘naltirilgan mutaxassis.</p>
+                                        <h1 className='mb-3 text-[20px] font-medium'>{t("javohiryusopov")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>{t("javohirakaningishjoyi")}</p>
                                     </span>
                                 </div>
                             </div>
@@ -97,8 +99,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/bekmuhammadaka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>Bekmuhammad Mamadiyev</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>Iqtidor IT Akademiyasi Backend o‘qituvchisi — Node.js, Python, PHP va boshqa texnologiyalar asosida server, ma’lumotlar bazasi hamda API yaratishni chuqur o‘rgatuvchi, o‘quvchilarni zamonaviy va kuchli dasturchilarga aylantiruvchi tajribali mutaxassis.</p>
+                                        <h1 className='mb-3 text-[20px] font-medium'>{t("bekmuhammadmamadiyev")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>{t("bekmuhammaishjoyi")}.</p>
                                     </span>
                                 </div>
                             </div>
@@ -108,8 +110,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full h-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/asliddinaka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>Asliddin Usmonov</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>Iqtidor IT Akademiyasi mobilograf o‘qituvchisi — smartfon orqali professional video va foto kontent yaratish bo‘yicha tajribali mutaxassis, kreativ yondashuv va amaliy darslar orqali o‘quvchilarni media olamiga tayyorlaydi.</p>
+                                        <h1 className='mb-3 text-[20px] font-medium'>{t("asliddinuzmonov")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>{t("asliddinishjoyi")}</p>
                                     </span>
                                 </div>
                             </div>
@@ -119,8 +121,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/hilolaopa.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>Hilola Shoimova</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium max-xc:w-full'>Iqtidor IT Akademiyasi offise menejeri — tashkiliy jarayonlarni samarali boshqaruvchi, o‘quvchilar va ustozlar o‘rtasida muvofiqlikni ta’minlovchi, tartib, intizom va xizmat sifatiga mas’ul bo‘lgan iqtidorli va mas’uliyatli xodima.</p>
+                                        <h1 className='mb-3 text-[20px] font-medium'>{t("hilolashoimova")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium max-xc:w-full'>{t("hilalaishjoyi")}</p>
                                     </span>
                                 </div>
                             </div>
@@ -130,8 +132,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full h-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/shamsiddinaka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>Shamsiddin Ro'ziboyev</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>Shamsiddin Ro'ziboyev — Iqtidor IT Akademiyasining Front-end yo‘nalishini muvaffaqiyatli tamomlagan, HTML, CSS, JavaScript, React, Tailwind CSS va Next.js texnologiyalari asosida zamonaviy va responsiv veb-interfeyslar yaratish bo‘yicha mustahkam bilim va real loyihaviy tajribaga ega yosh dasturchi.</p>
+                                        <h1 className='mb-3 text-[20px] font-medium'>{t("shamsiddinruziboyev")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>{t("shamsiddinishjoyi")}</p>
                                     </span>
                                 </div>
                             </div>
@@ -141,8 +143,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full h-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/shamsiddinaka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>Fazliddin Nizomiddinov</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>Fazliddin Nizomiddinov — Iqtidor IT Akademiyasining Front-end yo‘nalishi bitiruvchi o‘quvchisi bo‘lib, HTML, CSS, JavaScript, React, Tailwind CSS va Next.js texnologiyalari bo‘yicha mustahkam bilimga ega va zamonaviy</p>
+                                        <h1 className='mb-3 text-[20px] font-medium'>{t("fazliddin")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>{t("fazliddinishjoyi")}</p>
                                     </span>
                                 </div>
                             </div>
@@ -157,7 +159,7 @@ export default function Bizhaqimizda({ isloading }) {
                     </div>
                 ) : (
                     <div data-aos="fade-right" className='mb-10'>
-                        <h1 className='text-[35px] font-semibold text-center'>Hamkorlarimiz</h1>
+                        <h1 className='text-[35px] font-semibold text-center'>{t("hamkorlarimiz")}</h1>
                     </div>
                 )
             }

@@ -3,10 +3,12 @@ import Companit from '../Companit/Companit.jsx';
 import AOS from "aos";
 import "aos/dist/aos.css";
 import Skeleton from 'react-loading-skeleton';
+import { useTranslation } from 'react-i18next';
 
 export default function Savol({ isloading }) {
     // har bir savol uchun ochiq holat
     const [openIndex, setOpenIndex] = useState(null);
+    const { t } = useTranslation();
 
     const toggleOpen = (index) => {
         // agar shu savol ochiq bo'lsa yopadi, aks holda ochadi
@@ -21,16 +23,16 @@ export default function Savol({ isloading }) {
     }, []);
 
     const savollar = [
-        { title: "Bu sayt haqiqiy mahsulotlarni sotadimi?", text: "Yo‘q, bu sayt faqat test maqsadida yaratilgan va haqiqiy mahsulotlar sotilmaydi." },
-        { title: "Saytdagi mahsulotlar qayerdan olinadi?", text: "Ma’lumotlar internetdagi manbalardan olingan yoki test ma’lumotlar asosida kiritilgan. Hech qanday mahsulot aslida mavjud emas." },
-        { title: "Nega ushbu sayt ochilgan?", text: "Bu frontend o‘quv loyihasi sifatida ishlab chiqilgan bo‘lib, unda UI, mahsulot kartalari, savat funksiyasi, responsive dizayn va routing sinovdan o‘tkazilgan." },
-        { title: "Buyurtma bersam, menga mahsulot keladimi?", text: "Yo‘q, buyurtmalar haqiqatda bajarilmaydi. Bu faqat funksional ko‘rinish uchun." },
-        { title: "Saytning backend qismi ishlayaptimi?", text: "Hozirgi versiyada sayt faqat frontend bilan ishlaydi. Backend ulansa, buyurtma va foydalanuvchi funksiyalari ishlashi mumkin." },
-        { title: 'Nega bu saytga "Ultra Market" deb nom qo‘yilgan?', text: "“Ultra Market” nomi tasodifiy tanlangan va zamonaviy onlayn do‘kon kontseptsiyasini ifodalaydi." },
-        { title: "Mahsulotlarni “yoqtirish”, “savatga qo‘shish”, “filtrlash” funksiyalari nima qiladi?", text: "“Yoqtirish” — mahsulot yurakcha bilan belgilanishini ta’minlaydi.\n“Savatga qo‘shish” — vaqtincha mahsulotni sahifada saqlaydi.\n“Filter” — sahifadagi mahsulotlarni ko‘rish qulayligini oshiradi." },
-        { title: "Bu saytni kim yaratgan?", text: "Ushbu sayt Nizomiddinov Fazliddin tomonidan ishlab chiqilgan test va o‘quv loyihasidir." },
-        { title: "Sayt qaysi Kompaniya orqali yaratilgan?", text: "Ushbu loyiha portfoliodagi o‘quv va test ishlari uchun ishlab chiqilgan." },
-        { title: "Bu sayt kelajakda haqiqiy onlayn do‘konga aylantiriladimi?", text: "Ehtimol. Hozircha loyiha test maqsadida ishlaydi. Agar backend va real to‘lov tizimi qo‘shilsa, real do‘kon sifatida ishlashi mumkin." },
+        { title: `${t("busaythaqiqiymi")}`, text: `${t("yuqbusaytfaqattest")}` },
+        { title: `${t("saytdagimahsulotlarqayerdanolinadi")}`, text: `${t("bufrontendinternet")}` },
+        { title: `${t("negaushbusaytochilgan")}`, text: `${t("bufrontendloyihasi")}` },
+        { title: `${t("buyurtmabersamengamahsulotkeladimi")}`, text: `${t("yuqbuyurtmalarhaqiqat")}` },
+        { title: `${t("saytningbackendqismiishlayoptimi")}`, text: `${t("hozirgiversiyada")}` },
+        { title: `${t("negabusaytnomi")}`, text: `${t("marketnomitasodifiy")}` },
+        { title: `${t("mahsulotlarniyoqtirish")}`, text: `${t("yoqtirishmahsulotlat")}` },
+        { title: `${t("busaytnikimyaratgan")}`, text: `${t("ushbusaytfazliddin")}` },
+        { title: `${t("saytqaysikompaniyaorqliyaratilgan")}`, text: `${t("ushbuyolihaporfolidagi")}` },
+        { title: `${t("busaytkelajakdahaqiqiyonlayn")}`, text: `${t("ehtimolhozirchloyiatest")}` },
     ];
 
     return (
@@ -41,8 +43,8 @@ export default function Savol({ isloading }) {
                 <div className='mb-5 savol rounded-xl z-10 overflow-hidden'>
                     <div className='py-5 px-5'>
                         <img data-aos="fade-right" className='w-[300px] mb-7 max-mmd:w-[200px]' src="/logoma.png" alt="" />
-                        <h1 data-aos="fade-right" className='text-white text-4xl mb-7 w-[500px] font-semibold max-mmd:text-2xl max-mmd:w-full'>Ultra Market — Savollar ko‘pmi? Javoblar shu sahifada!</h1>
-                        <p data-aos="fade-right" className='text-white w-[700px] max-xl:w-full'>Ultra Market do‘konida xarid qilayotganingizda sizga kerak bo‘lishi mumkin bo‘lgan eng muhim ma'lumotlarni bir joyga to‘pladik. Mahsulotlarimiz, yetkazib berish tartibi, qaytarish siyosati va boshqa savollar bo‘yicha tez-tez so‘raladigan javoblarni bu yerda topishingiz mumkin.</p>
+                        <h1 data-aos="fade-right" className='text-white text-4xl mb-7 w-[500px] font-semibold max-mmd:text-2xl max-mmd:w-full'>{t("savollarkupmi")}</h1>
+                        <p data-aos="fade-right" className='text-white w-[700px] max-xl:w-full'>{t("dukonnidaxaridqilayotganda")}</p>
                     </div>
                 </div>
             )}
@@ -54,7 +56,7 @@ export default function Savol({ isloading }) {
                 </div>
             ) : (
                 <div className='text-center mb-10' data-aos="fade-right">
-                    <h1 className='text-2xl font-semibold'>Hamma market bo‘yicha beriladigan savollar</h1>
+                    <h1 className='text-2xl font-semibold'>{t("hammamarketbuyichaberiladigansavollar")}</h1>
                 </div>
             )}
 

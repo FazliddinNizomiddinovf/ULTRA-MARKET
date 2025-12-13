@@ -1,5 +1,6 @@
 import { X } from 'lucide-react'
 import React, { useEffect, useState } from 'react'
+import { useTranslation } from 'react-i18next'
 import Skeleton from 'react-loading-skeleton'
 import { useLocation } from 'react-router-dom'
 import { toast } from 'react-toastify'
@@ -8,6 +9,7 @@ export default function Buyurtmarasmiylashtirish({ isloading }) {
     const [raqam, setraqam] = useState('')
     const [carta, setcarta] = useState('')
     const [name, setname] = useState('')
+    const { t } = useTranslation();
     const [username, setusername] = useState('')
     const [yosh, setyosh] = useState('')
     const [manzil, setmanzil] = useState('')
@@ -100,35 +102,35 @@ export default function Buyurtmarasmiylashtirish({ isloading }) {
                     <Skeleton width="550px" height="630px" borderRadius="15px" />
                 ) : (
                     <div className='py-3 px-4 shadow-lg border border-gray-100 rounded-xl'>
-                        <h1 className='text-2xl font-semibold mb-3'>Buyurtmani rasmiylashtiring</h1>
+                        <h1 className='text-2xl font-semibold mb-3'>{t("buyurtmanirasmiylashtiring")}</h1>
                         <form onSubmit={subbit}>
                             <span>
-                                <p className='mb-2 text-sm'>Ismingiz:</p>
-                                <input value={name} onChange={(e) => setname(e.target.value)} className={`w-full py-2 outline-none border border-gray-300 mb-6 px-2 rounded-lg text-lg`} type="text" placeholder='Ism' />
+                                <p className='mb-2 text-sm'>{t("ismingiz")}:</p>
+                                <input value={name} onChange={(e) => setname(e.target.value)} className={`w-full py-2 outline-none border border-gray-300 mb-6 px-2 rounded-lg text-lg`} type="text" placeholder={t("ism")} />
                             </span>
                             <span>
-                                <p className='mb-2 text-sm'>Familiyangiz:</p>
-                                <input value={username} onChange={(e) => setusername(e.target.value)} className={`w-full py-2 outline-none border border-gray-300 mb-6 px-2 rounded-lg text-lg`} type="text" placeholder='Familiya' />
+                                <p className='mb-2 text-sm'>{t("familiyangiz")}:</p>
+                                <input value={username} onChange={(e) => setusername(e.target.value)} className={`w-full py-2 outline-none border border-gray-300 mb-6 px-2 rounded-lg text-lg`} type="text" placeholder={t("familiya")} />
                             </span>
                             <div className='flex gap-10 items-center mb-6 max-xxs:gap-3'>
                                 <span>
-                                    <p className='mb-2 text-sm'>Yoshingiz:</p>
-                                    <input value={yosh} onChange={(e) => setyosh(e.target.value)} className='w-full py-2 px-2 outline-none border border-gray-300 rounded-lg text-lg' type="number" maxlength="2" placeholder='Yosh' />
+                                    <p className='mb-2 text-sm'>{t("yoshingiz")}:</p>
+                                    <input value={yosh} onChange={(e) => setyosh(e.target.value)} className='w-full py-2 px-2 outline-none border border-gray-300 rounded-lg text-lg' type="number" maxlength="2" placeholder={t("yosh")} />
                                 </span>
                                 <span>
-                                    <p className='mb-2 text-sm'>Telefon raqam:</p>
+                                    <p className='mb-2 text-sm'>{t("telefonraqam")}:</p>
                                     <div className={`flex items-center border gap-2 border-gray-300 rounded-lg py-2 px-2`}>+998<input value={raqam} onChange={(e) => setraqam(e.target.value)} className={`w-full outline-none  text-lg`} maxlength="9" type="text" placeholder='xx xxx xx xx' /></div>
                                 </span>
                             </div>
                             <span>
-                                <p className='mb-2 text-sm'>Tuliq manzil:</p>
-                                <input value={manzil} onChange={(e) => setmanzil(e.target.value)} className={`w-full py-2 px-2 outline-none border border-gray-300 mb-6 rounded-lg text-lg`} type="text" placeholder='Manzil' />
+                                <p className='mb-2 text-sm'>{t("tuliqmanzil")}:</p>
+                                <input value={manzil} onChange={(e) => setmanzil(e.target.value)} className={`w-full py-2 px-2 outline-none border border-gray-300 mb-6 rounded-lg text-lg`} type="text" placeholder={t("manzil")} />
                             </span>
                             <span>
-                                <p className='mb-2 text-sm'>Carta raqamingiz:</p>
+                                <p className='mb-2 text-sm'>{t("cartaraqami")}:</p>
                                 <input value={carta} onChange={(e) => setcarta(e.target.value)} className='w-full py-2 px-2 outline-none border border-gray-300 rounded-lg text-lg mb-6' type="text" maxlength="16" placeholder='xxxx xxxx xxxx xxxx' />
                             </span>
-                            <button className='w-full p-2 mb-2 cursor-pointer bg-[#2762EA] text-white rounded-lg'>Buyurtma berish</button>
+                            <button className='w-full p-2 mb-2 cursor-pointer bg-[#2762EA] text-white rounded-lg'>{t("buyurtmaberish")}</button>
                         </form>
                     </div>
                 )
