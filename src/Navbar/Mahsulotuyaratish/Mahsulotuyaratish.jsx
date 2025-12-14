@@ -82,7 +82,7 @@ export default function Mahsulotuyaratish({ isloading }) {
         </div>
     );
     return (
-        <div className='py-10 px-10 max-lx:py-24 max-mmd:py-32 max-mmd:px-3'>
+        <div className='py-10 px-10 max-lx:py-24 max-mmd:py-32 max-mmd:px-0'>
             <div className='flax justify-center mb-10 items-center'>
                 {
                     isloading ? (
@@ -93,11 +93,11 @@ export default function Mahsulotuyaratish({ isloading }) {
                         <div className='max-w-md mx-auto p-5 border rounded-lg'>
                             <h1 className="text-2xl font-bold mb-4 text-center">{t("mahsulotyaratish")}</h1>
                             <div className="flex flex-col gap-3">
-                                <input name="title" onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("mahsulotno")} />
-                                <input name="price" onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("narxisum")} />
-                                <input name="oyprice" onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("oyliknarxi")} />
-                                <input name="img" onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("rasmurl")} />
-                                <input name="category" onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("kategoryia")} />
+                                <input name="title" value={yarat.title}  onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("mahsulotno")} />
+                                <input name="price" value={yarat.price}  onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("narxisum")} />
+                                <input name="oyprice" value={yarat.oyprice}  onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("oyliknarxi")} />
+                                <input name="img" value={yarat.img}  onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("rasmurl")} />
+                                <input name="category" value={yarat.category}  onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("kategoryia")} />
                                 <button onClick={handlesubbit} className="bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">{t("mahsulotyaratish")}</button>
                             </div>
                         </div>
