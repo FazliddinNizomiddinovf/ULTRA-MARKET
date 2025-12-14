@@ -52,7 +52,7 @@ export default function Profil({ isloading }) {
     const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
     return (
-        <div className='py-10 px-10 w-full flex justify-center items-center max-mmd:py-28 max-mmd:px-3'>
+        <div className='py-10 px-10 w-full flex justify-center items-center max-lx:py-20 max-mmd:py-28 max-mmd:px-0'>
             {
                 isloading ? (
                     <Skeleton width="650px" height="400px" borderRadius="12px" />

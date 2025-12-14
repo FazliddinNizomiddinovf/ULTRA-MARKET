@@ -3,8 +3,10 @@ import Api from '../Dates/DataJson'
 import "react-loading-skeleton/dist/skeleton.css";
 import Skeleton from "react-loading-skeleton";
 import { Link } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 
 export default function Mahsulotlar({ isloading }) {
+    const { t } = useTranslation()
     const [favorites, setFavorites] = useState(() => {
         const saved = localStorage.getItem("favorites");
         return saved ? JSON.parse(saved) : {};
@@ -20,7 +22,8 @@ export default function Mahsulotlar({ isloading }) {
         }));
     };
     const [yana, setyana] = useState(16)
-    const soat = Api
+    const localProducts = JSON.parse(localStorage.getItem("products")) || [];
+    const soat = [...localProducts, ...Api];
     const kursatish = () => {
         setyana(items => items + 20)
     }
@@ -35,7 +38,7 @@ export default function Mahsulotlar({ isloading }) {
         </div>
     );
     return (
-        <div className='constainer px-10 py-6 max-mmd:py-24 max-mmd:px-3'>
+        <div className='constainer px-10 py-6 max-lx:py-14 max-mmd:py-24 max-mmd:px-3'>
             <div>
                 <div className='py-5'>
                     {
@@ -43,7 +46,7 @@ export default function Mahsulotlar({ isloading }) {
                             <Skeleton width="380px" height="33px" borderRadius="3px" />
                         ) : (
                             <div className='cursor-pointer'>
-                                <h1 className='text-2xl font-semibold max-xs:text-base'>Ultra Marketda barcha mahsulotlar</h1>
+                                <h1 className='text-2xl font-semibold max-xs:text-base'>{t("marketdagivarchamahsulotlar")}</h1>
                             </div>
                         )
                     }
@@ -55,8 +58,8 @@ export default function Mahsulotlar({ isloading }) {
                                 <SkeletonCard key={i} />
                             ))
                         ) : (
-                            soat.slice(0, yana).map((item, index) => (
-                                <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                            soat.slice(0, yana).map((item) => (
+                                <div key={item.id} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                     <div className="overflow-hidden bg-white cursor-pointer relative">
                                         <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                         <div

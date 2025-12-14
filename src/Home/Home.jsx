@@ -11,7 +11,6 @@ import "react-loading-skeleton/dist/skeleton.css";
 import { useTranslation } from 'react-i18next';
 
 export default function Home({ isloading }) {
-    console.log(Data);
     const { t } = useTranslation();
     const notbooks = Data.slice(52, 56)
     const ktiob = Data.slice(96, 100)
@@ -55,6 +54,21 @@ export default function Home({ isloading }) {
                             <h1 className='text-3xl font-semibold mb-3 text-[#004aad] max-xs:text-lg max-xs:text-center max-lxx:text-lg'>{t("ultra")}</h1>
                             <p className='font-normal mb-3 text-[#004aad max-xs:text-center text-sm'>{t("uyinchoqlar")}</p>
                             <NavLink to='/mahsulotlar'><button className='px-4 py-3 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("kurish")}</button></NavLink>
+                        </div>
+                    </div>
+                </div>
+            )
+        },
+        {
+            type: 'content',
+            content: (
+                <div className='w-full  max-lxx:h-[300px] h-[400px] bg-gray-100 max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
+                    <div className='px-5 flex justify-center gap-10 h-[100%] items-center'>
+                        <img className='h-[350px] translate-y-14 max-xs:hidden object-cover cursor-pointer max-lxx:h-[80px] max-md:hidden' src="/mahsulotyarat.png" alt="Ultra Market" />
+                        <div className='max-md:text-center'>
+                            <h1 className='text-3xl font-semibold mb-3 text-[#004aad] max-xs:text-lg max-xs:text-center max-lxx:text-lg'>{t("mahsulotyaratingsoting")}</h1>
+                            <p className='font-normal mb-3 text-[#004aad max-xs:text-center text-sm'>{t("mahsulotlarsoting")}</p>
+                            <NavLink to='/products-add'><button className='px-4 py-3 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("mahsulotyaratish")}</button></NavLink>
                         </div>
                     </div>
                 </div>
@@ -130,7 +144,7 @@ export default function Home({ isloading }) {
     // ];
 
     return (
-        <div className="container px-10 py-10 max-mmd:py-28 max-mmd:px-0">
+        <div className="container px-10 py-10 max-lx:py-24 max-mmd:py-28 max-mmd:px-0">
             <div>
                 {
                     isloading ? (
@@ -250,7 +264,6 @@ export default function Home({ isloading }) {
                                 </div>
                             </div>
                         ))
-
                     )
                 }
             </div>
