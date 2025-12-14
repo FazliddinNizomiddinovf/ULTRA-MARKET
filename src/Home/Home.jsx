@@ -50,6 +50,8 @@ export default function Home({ isloading }) {
                 <div className='w-full  max-lxx:h-[300px] h-[400px] bg-gray-100 max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className='px-5 flex gap-3 justify-center h-[100%] items-center'>
                         <img className='h-[198px] max-xs:hidden object-cover cursor-pointer max-lxx:h-[80px] max-md:hidden' src="/marketing.png" alt="Ultra Market" />
+                        <img className='h-[198px] max-xs:hidden object-cover cursor-pointer max-lxx:h-[80px] max-md:hidden' src="/marketing.png" alt="Ultra Market" />
+                        <img className='h-[198px] max-xs:hidden object-cover cursor-pointer max-lxx:h-[80px] max-md:hidden' src="/marketing.png" alt="Ultra Market" />
                         <div className='max-md:text-center'>
                             <h1 className='text-3xl font-semibold mb-3 text-[#004aad] max-xs:text-lg max-xs:text-center max-lxx:text-lg'>{t("ultra")}</h1>
                             <p className='font-normal mb-3 text-[#004aad max-xs:text-center text-sm'>{t("uyinchoqlar")}</p>
