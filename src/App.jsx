@@ -34,7 +34,6 @@ import Filternoutbooks from './Filterpgs/Filternoutbooks/Filternoutbooks';
 import Filterplanshet from './Filterpgs/Filterplanshet/Filterplanshet';
 import Filtertelevezor from './Filterpgs/Filtertelevezor/Filtertelevezor';
 import Filtersmartwatch from './Filterpgs/Filtersmartwatch/Filtersmartwatch';
-import Bollaruchun from "./Filterpgs/Filtersmartwatch/Smartpg/Bollaruchun";
 import Tasmali from './Filterpgs/Filtersmartwatch/Smartpg/Tasmali';
 import Poco from './Filterpgs/Filtersmartphone/Smartphones/Poco';
 import Texnospark from './Filterpgs/Filtersmartphone/Smartphones/Texnospark';
@@ -49,6 +48,7 @@ import Asus from './Filterpgs/Filterkompyuter/Kompyuterpg/Asus';
 import Hp from './Filterpgs/Filterkompyuter/Kompyuterpg/Hp';
 import Macbook from './Filterpgs/Filterkompyuter/Kompyuterpg/Macbook';
 import Mahsulotuyaratish from './Navbar/Mahsulotuyaratish/Mahsulotuyaratish';
+import Bollaruchun from './Filterpgs/Filtersmartwatch/smartpg/Bollaruchun';
 function App() {
   const [isloading, setloading] = useState(true)
   useEffect(() => {
