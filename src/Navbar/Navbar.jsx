@@ -322,26 +322,26 @@ export default function Navbar({ isloading }) {
                                             <span className="flex gap-3 px-3 py-1.5 border rounded-lg border-gray-400">
                                                 <input value={query} onChange={(e) => setquery(e.target.value)} className="outline-none max-xl:w-full max-xcc:text-sm bg-transparent border-spacing-0 w-[330px] dark:text-white" type="text" placeholder={t("search")} />
                                                 <p className="">
-                                                    <svg className="w-7 cursor-pointer fill-gray-400 max-xcc:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" /></svg>
+                                                    <svg className="w-7 cursor-pointer dark:fill-gray-300 fill-gray-400 max-xcc:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" /></svg>
                                                 </p>
                                             </span>
                                             {query && (
-                                                <div className="w-[395px] max-xcc:w-[295px] mt-2 h-[300px] max-lx:w-full max-lx:relative max-lx:z-auto border border-gray-400 bg-white rounded-lg absolute z-50 overflow-y-auto">
+                                                <div className="w-[395px] max-xcc:w-[295px] mt-2 h-[300px] max-lx:w-full max-lx:relative max-lx:z-auto border dark:bg-[#09081B] border-gray-400 bg-white rounded-lg absolute z-50 overflow-y-auto">
                                                     {
                                                         filter.length > 0 ? (
                                                             <div className="p-3">
-                                                                <div className="flex items-center gap-2 mb-3 p-2 bg-blue-50 rounded-lg">
-                                                                    <svg className="w-5 fill-blue-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                                <div className="flex items-center dark:bg-[#0F172A] gap-2 mb-3 p-2 bg-blue-50 rounded-lg">
+                                                                    <svg className="w-5 fill-blue-600 dark:fill-blue-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                                                                         <path d="M310.6 194.3L243.4 222.5L243.4 107.2L188.7 297.5L243.4 273.3L243.4 403.6L310.6 194.3zM227.4 97.6L226.1 102.3L210.9 155.2C170.6 170.7 142 209.8 142 255.5C142 307.8 176.3 351.4 225.4 361L225.4 414.6C147.5 404.1 90 336.4 90 255.6C90 175.1 149.8 108.4 227.4 97.6zM538.8 544.8C527.6 556 515.7 557.1 510.2 555.3C504.8 553.5 483.1 535.4 449.8 510.9C416.5 486.3 416.2 475.2 406.8 454.2C397.4 433.3 376.4 411.6 349.3 401.8L339.6 387.1C314.9 404 286.6 414 258.3 415.8L260.4 409.2L276.3 359.7C322.8 347.8 357.2 305.7 357.2 255.5C357.2 201 318.8 153.4 261.2 148.4L261.2 96.3C344.4 101.4 410 170.8 410 255.6C410 289.2 398.8 320.3 381 346L395.6 355.6C405.4 382.7 427.1 403.6 448 413C468.9 422.4 480.2 422.7 504.8 456C529.4 489.2 547.5 510.9 549.3 516.3C551.1 521.7 550 533.6 538.8 544.8zM528.9 526.9C528.9 522.5 525.3 518.9 520.9 518.9C516.5 518.9 512.9 522.5 512.9 526.9C512.9 531.3 516.5 534.9 520.9 534.9C525.3 534.9 528.9 531.3 528.9 526.9z" />
                                                                     </svg>
-                                                                    <span className="text-blue-600 font-medium">
+                                                                    <span className="text-blue-600 dark:text-blue-400 font-medium">
                                                                         {filter.length} {t("topildi")}
                                                                     </span>
                                                                 </div>
                                                                 <div className=" space-y-2">
                                                                     {filter.map((item) => (
                                                                         <Link to={`/product/${item.title}`}>
-                                                                            <div key={item.id} className="!flex group items-center gap-3 p-2 hover:bg-gray-100 rounded-lg cursor-pointer transition-all duration-500"
+                                                                            <div key={item.id} className="!flex group items-center gap-3 p-2 hover:bg-gray-100 dark:hover:bg-[#1E293B] rounded-lg cursor-pointer transition-all duration-500"
                                                                                 onClick={() => { setquery("") }}>
                                                                                 {item.img && (
                                                                                     <img src={item.img}
@@ -350,26 +350,28 @@ export default function Navbar({ isloading }) {
                                                                                     />
                                                                                 )}
                                                                                 <div className="flex-1">
-                                                                                    <h4 className="font-medium line-clamp-2 text-gray-800 text-sm">{item.title}</h4>
+                                                                                    <h4 className="font-medium line-clamp-2 text-gray-800 text-sm dark:text-white">{item.title}</h4>
                                                                                     {item.price && (
-                                                                                        <p className="text-[#015AC1] text-xs font-semibold">{item.price}</p>
+                                                                                        <p className="text-[#2663EB] dark:text-blue-500 text-xs font-semibold">{item.price}</p>
                                                                                     )}
                                                                                 </div>
-                                                                                <svg className="w-6 h-6 hidden group-hover:flex transition-all duration-500 rotate-[270deg] text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M160 128C142.3 128 128 113.7 128 96C128 78.3 142.3 64 160 64L256 64C309 64 352 107 352 160L352 466.7L425.4 393.3C437.9 380.8 458.2 380.8 470.7 393.3C483.2 405.8 483.2 426.1 470.7 438.6L342.7 566.6C330.2 579.1 309.9 579.1 297.4 566.6L169.4 438.6C156.9 426.1 156.9 405.8 169.4 393.3C181.9 380.8 202.2 380.8 214.7 393.3L288 466.7L288 160C288 142.3 273.7 128 256 128L160 128z" /></svg>
+                                                                                <svg className="w-6 h-6 hidden group-hover:flex dark:fill-white transition-all duration-500 rotate-[270deg] text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M160 128C142.3 128 128 113.7 128 96C128 78.3 142.3 64 160 64L256 64C309 64 352 107 352 160L352 466.7L425.4 393.3C437.9 380.8 458.2 380.8 470.7 393.3C483.2 405.8 483.2 426.1 470.7 438.6L342.7 566.6C330.2 579.1 309.9 579.1 297.4 566.6L169.4 438.6C156.9 426.1 156.9 405.8 169.4 393.3C181.9 380.8 202.2 380.8 214.7 393.3L288 466.7L288 160C288 142.3 273.7 128 256 128L160 128z" /></svg>
                                                                             </div>
                                                                         </Link>
                                                                     ))}
                                                                 </div>
                                                             </div>
                                                         ) : (
-                                                            <div className="p-4 text-center">
-                                                                <svg className="w-12 h-12 mx-auto text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                                </svg>
-                                                                <p className="text-gray-500 font-medium">{t("topilmadi")}</p>
-                                                                <p className="text-gray-400 text-sm mt-1">
-                                                                    "<span className="font-medium">{query}</span>" {t("surov")}
-                                                                </p>
+                                                            <div className="flex justify-center items-center w-full h-full">
+                                                                <div className="p-4 text-center">
+                                                                    <svg className="w-12 h-12 mx-auto dark:text-white text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                                    </svg>
+                                                                    <p className="text-gray-500 dark:text-white font-medium">{t("topilmadi")}</p>
+                                                                    <p className="text-gray-400 dark:text-gray-300 text-sm mt-1">
+                                                                        "<span className="font-medium">{query}</span>" {t("surov")}
+                                                                    </p>
+                                                                </div>
                                                             </div>
                                                         )
                                                     }
@@ -403,9 +405,19 @@ export default function Navbar({ isloading }) {
                                     ) : (
                                         <Link to={'/card'}>
                                             <div className="flex gap-2 mb-3 cursor-pointer transition-all duration-500">
-                                                <svg className="transition-all fill-black duration-500 dark:fill-white" data-v-212921f5="" width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="ui-icon  slightly transparent icon-cart">
-                                                    <path fill-rule="evenodd" clip-rule="evenodd" d="M9 6.5C9 4.88779 10.2402 3.5 12 3.5C13.7598 3.5 15 4.88779 15 6.5V7.5H9V6.5ZM7.5 9V11.5H9V9H15V11.5H16.5V9H18.5V19.75C18.5 20.1642 18.1642 20.5 17.75 20.5H6.25C5.83579 20.5 5.5 20.1642 5.5 19.75V9H7.5ZM7.5 7.5V6.5C7.5 4.11221 9.35984 2 12 2C14.6402 2 16.5 4.11221 16.5 6.5V7.5H19.25H20V8.25V19.75C20 20.9926 18.9926 22 17.75 22H6.25C5.00736 22 4 20.9926 4 19.75V8.25V7.5H4.75H7.5Z"></path>
+                                                <svg
+                                                    className="transition-all duration-500 fill-black dark:fill-white ui-icon slightly transparent icon-cart"
+                                                    width="22"
+                                                    height="22"
+                                                    viewBox="0 0 24 24"
+                                                    xmlns="http://www.w3.org/2000/svg" >
+                                                    <path
+                                                        fillRule="evenodd"
+                                                        clipRule="evenodd"
+                                                        d="M9 6.5C9 4.88779 10.2402 3.5 12 3.5C13.7598 3.5 15 4.88779 15 6.5V7.5H9V6.5ZM7.5 9V11.5H9V9H15V11.5H16.5V9H18.5V19.75C18.5 20.1642 18.1642 20.5 17.75 20.5H6.25C5.83579 20.5 5.5 20.1642 5.5 19.75V9H7.5ZM7.5 7.5V6.5C7.5 4.11221 9.35984 2 12 2C14.6402 2 16.5 4.11221 16.5 6.5V7.5H19.25H20V8.25V19.75C20 20.9926 18.9926 22 17.75 22H6.25C5.00736 22 4 20.9926 4 19.75V8.25V7.5H4.75H7.5Z"
+                                                    />
                                                 </svg>
+
                                                 <h3 className="max-xxl:hidden dark:text-white">{t("savat")}</h3>
                                             </div>
                                         </Link>
@@ -438,22 +450,22 @@ export default function Navbar({ isloading }) {
                                                 </span>
                                             </div>
                                             {query && (
-                                                <div className=" container h-auto max-h-[300px] !mt-2 border border-gray-400 max-mmd:w-full bg-white rounded-lg relative w-full z-50 overflow-y-scroll">
+                                                <div className=" container h-auto max-h-[300px] dark:bg-[#09081B] !mt-2 border border-gray-400 max-mmd:w-full bg-white rounded-lg relative w-full z-50 overflow-y-scroll">
                                                     {
                                                         filter.length > 0 ? (
                                                             <div className="p-3 max-xxs:px-1 max-xxs:py-2">
-                                                                <div className="flex items-center gap-2 mb-3 p-2 bg-blue-50 rounded-lg">
-                                                                    <svg className="w-5 fill-blue-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                                <div className="flex items-center dark:bg-[#0F172A] gap-2 mb-3 p-2 bg-blue-50 rounded-lg">
+                                                                    <svg className="w-5 fill-blue-600 dark:fill-blue-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                                                                         <path d="M310.6 194.3L243.4 222.5L243.4 107.2L188.7 297.5L243.4 273.3L243.4 403.6L310.6 194.3zM227.4 97.6L226.1 102.3L210.9 155.2C170.6 170.7 142 209.8 142 255.5C142 307.8 176.3 351.4 225.4 361L225.4 414.6C147.5 404.1 90 336.4 90 255.6C90 175.1 149.8 108.4 227.4 97.6zM538.8 544.8C527.6 556 515.7 557.1 510.2 555.3C504.8 553.5 483.1 535.4 449.8 510.9C416.5 486.3 416.2 475.2 406.8 454.2C397.4 433.3 376.4 411.6 349.3 401.8L339.6 387.1C314.9 404 286.6 414 258.3 415.8L260.4 409.2L276.3 359.7C322.8 347.8 357.2 305.7 357.2 255.5C357.2 201 318.8 153.4 261.2 148.4L261.2 96.3C344.4 101.4 410 170.8 410 255.6C410 289.2 398.8 320.3 381 346L395.6 355.6C405.4 382.7 427.1 403.6 448 413C468.9 422.4 480.2 422.7 504.8 456C529.4 489.2 547.5 510.9 549.3 516.3C551.1 521.7 550 533.6 538.8 544.8zM528.9 526.9C528.9 522.5 525.3 518.9 520.9 518.9C516.5 518.9 512.9 522.5 512.9 526.9C512.9 531.3 516.5 534.9 520.9 534.9C525.3 534.9 528.9 531.3 528.9 526.9z" />
                                                                     </svg>
-                                                                    <span className="text-blue-600 font-medium max-xs:text-[12px]">
+                                                                    <span className="text-blue-600 dark:text-blue-400 font-medium max-xs:text-[12px]">
                                                                         {filter.length} {t("topildi")}
                                                                     </span>
                                                                 </div>
                                                                 <div className=" space-y-2">
                                                                     {filter.map((item) => (
                                                                         <Link to={`/product/${item.title}`}>
-                                                                            <div key={item.id} className="!flex group items-center gap-3 p-2 hover:bg-gray-100 rounded-lg cursor-pointer transition-all duration-500"
+                                                                            <div key={item.id} className="!flex group dark:hover:bg-[#1E293B] items-center gap-3 p-2 hover:bg-gray-100 rounded-lg cursor-pointer transition-all duration-500"
                                                                                 onClick={() => { setquery("") }}>
                                                                                 {item.img && (
                                                                                     <img src={item.img}
@@ -462,26 +474,28 @@ export default function Navbar({ isloading }) {
                                                                                     />
                                                                                 )}
                                                                                 <div className="flex-1">
-                                                                                    <h4 className="font-medium line-clamp-2 text-gray-800 text-sm max-xs:text-[12px]">{item.title}</h4>
+                                                                                    <h4 className="font-medium dark:text-white line-clamp-2 text-gray-800 text-sm max-xs:text-[12px]">{item.title}</h4>
                                                                                     {item.price && (
-                                                                                        <p className="text-[#015AC1] text-xs font-semibold">{item.price}</p>
+                                                                                        <p className="text-[#015AC1] dark:text-blue-500 text-xs font-semibold">{item.price}</p>
                                                                                     )}
                                                                                 </div>
-                                                                                <svg className="w-6 h-6 hidden group-hover:flex transition-all duration-500 rotate-[270deg] text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M160 128C142.3 128 128 113.7 128 96C128 78.3 142.3 64 160 64L256 64C309 64 352 107 352 160L352 466.7L425.4 393.3C437.9 380.8 458.2 380.8 470.7 393.3C483.2 405.8 483.2 426.1 470.7 438.6L342.7 566.6C330.2 579.1 309.9 579.1 297.4 566.6L169.4 438.6C156.9 426.1 156.9 405.8 169.4 393.3C181.9 380.8 202.2 380.8 214.7 393.3L288 466.7L288 160C288 142.3 273.7 128 256 128L160 128z" /></svg>
+                                                                                <svg className="w-6 h-6 dark:fill-white hidden group-hover:flex transition-all duration-500 rotate-[270deg] text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M160 128C142.3 128 128 113.7 128 96C128 78.3 142.3 64 160 64L256 64C309 64 352 107 352 160L352 466.7L425.4 393.3C437.9 380.8 458.2 380.8 470.7 393.3C483.2 405.8 483.2 426.1 470.7 438.6L342.7 566.6C330.2 579.1 309.9 579.1 297.4 566.6L169.4 438.6C156.9 426.1 156.9 405.8 169.4 393.3C181.9 380.8 202.2 380.8 214.7 393.3L288 466.7L288 160C288 142.3 273.7 128 256 128L160 128z" /></svg>
                                                                             </div>
                                                                         </Link>
                                                                     ))}
                                                                 </div>
                                                             </div>
                                                         ) : (
-                                                            <div className="p-4 text-center">
-                                                                <svg className="w-12 h-12 mx-auto text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                                </svg>
-                                                                <p className="text-gray-500 font-medium">{t("topilmadi")}</p>
-                                                                <p className="text-gray-400 text-sm mt-1">
-                                                                    "<span className="font-medium">{query}</span>" {t("surov")}
-                                                                </p>
+                                                            <div className="flex justify-center items-center w-full h-full">
+                                                                <div className="p-4 text-center">
+                                                                    <svg className="w-12 h-12 mx-auto dark:text-white text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                                    </svg>
+                                                                    <p className="text-gray-500 dark:text-white font-medium">{t("topilmadi")}</p>
+                                                                    <p className="text-gray-400 dark:text-gray-300 text-sm mt-1">
+                                                                        "<span className="font-medium">{query}</span>" {t("surov")}
+                                                                    </p>
+                                                                </div>
                                                             </div>
                                                         )
                                                     }
@@ -570,6 +584,7 @@ export default function Navbar({ isloading }) {
                                                     <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/acer'}>{t("acer")}</Link></li>
                                                     <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/lenovo'}>{t("lenovo")}</Link></li>
                                                     <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/asus'}>{t("asus")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/hp'}>{t("hp")}</Link></li>
                                                     <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/macbook'}>{t("macbook")}</Link></li>
                                                 </ul>
                                             </div>
@@ -652,7 +667,7 @@ export default function Navbar({ isloading }) {
                 )
             }
             <main className={`${isloading ? "mt-0" : "mt-[80px]"}`}>
-                <Outlet/>
+                <Outlet />
             </main>
             {
                 isloading ? (

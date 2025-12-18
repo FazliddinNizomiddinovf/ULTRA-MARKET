@@ -85,7 +85,7 @@ export default function Companiyats({ isloading }) {
                 isloading ? (
                     <Skeleton width="800px" height="40px" className='mb-5' borderRadius={8} />
                 ) : (
-                    <h5 className='text-[23px] mb-5 font-medium'>{filtrs.title}</h5>
+                    <h5 className='text-[23px] mb-5 font-medium dark:text-white'>{filtrs.title}</h5>
                 )
             }
             {
@@ -153,11 +153,11 @@ export default function Companiyats({ isloading }) {
                                         </div>
                                     ))}
                                 </div>
-                                <h5 className='text-[20px] mb-6 font-medium'>{filtrs.title}</h5>
-                                <h1 className='text-[30px] mb-3 font-semibold text-[#0059C1]'>{formatNumber(cleanPrice * plus)}</h1>
+                                <h5 className='text-[20px] mb-6 font-medium dark:text-white'>{filtrs.title}</h5>
+                                <h1 className='text-[30px] mb-3 font-semibold text-[#0059C1] dark:text-[#2762EA]'>{formatNumber(cleanPrice * plus)}</h1>
                                 <div className='flex mb-3 justify-between items-center py-2 px-2 border border-gray-400 rounded-lg'>
                                     <div onClick={handleminus} className='cursor-pointer p-3 flex items-center justify-center bg-gray-300 rounded-lg'><svg className='w-5 fill-gray-600' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M96 320C96 302.3 110.3 288 128 288L512 288C529.7 288 544 302.3 544 320C544 337.7 529.7 352 512 352L128 352C110.3 352 96 337.7 96 320z" /></svg></div>
-                                    <h1 className='text-2xl font-medium'>{plus}</h1>
+                                    <h1 className='text-2xl font-medium dark:text-white'>{plus}</h1>
                                     <div onClick={handleplus} className='cursor-pointer p-3 flex items-center justify-center bg-gray-300 rounded-lg'><svg className='w-5 fill-gray-600' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M352 128C352 110.3 337.7 96 320 96C302.3 96 288 110.3 288 128L288 288L128 288C110.3 288 96 302.3 96 320C96 337.7 110.3 352 128 352L288 352L288 512C288 529.7 302.3 544 320 544C337.7 544 352 529.7 352 512L352 352L512 352C529.7 352 544 337.7 544 320C544 302.3 529.7 288 512 288L352 288L352 128z" /></svg></div>
                                 </div>
                                 <div className='bg-[#F1F2F5] rounded-lg mb-3'>
@@ -201,15 +201,15 @@ export default function Companiyats({ isloading }) {
                                     </div>
                                 </div>
                                 <div className='flex gap-4'>
-                                    <button onClick={() => addtocart(filtrs)} className='py-2 px-3 w-full border border-gray-200 rounded-lg'>Sotib olish</button>
+                                    <button onClick={() => addtocart(filtrs)} className='py-2 px-3 w-full border dark:text-white dark:bg-[#2762EA] dark:border-none border-gray-200 rounded-lg'>Sotib olish</button>
                                     <div
-                                        className="w-12 h-10 bg-white border border-gray-400 flex justify-center items-center rounded-lg opacity-70 hover:opacity-100 transition-opacity duration-300 cursor-pointer"
+                                        className="w-12 h-10 bg-white border border-gray-400 dark:bg-[#2762EA] dark:opacity-none dark:border-none flex justify-center items-center rounded-lg opacity-70 hover:opacity-100 transition-opacity duration-300 cursor-pointer"
                                         onClick={(e) => {
                                             e.stopPropagation();
                                             toggleFavorite(filtrs.id);
                                         }}>
                                         <svg
-                                            className={`w-6 h-6 transition-colors duration-200 ${favorites[filtrs.id] ? 'text-[#004aad] fill-[#004aad]' : 'text-gray-600 fill-none'}`}
+                                            className={`w-6 h-6 transition-colors duration-200 dark:text-white ${favorites[filtrs.id] ? 'text-[#004aad] fill-[#004aad] dark:text-white dark:fill-white' : 'text-gray-600 fill-none'}`}
                                             stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
                                         </svg>

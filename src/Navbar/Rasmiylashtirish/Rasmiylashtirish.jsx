@@ -121,7 +121,7 @@ export default function Rasmiylashtirish({ isloading }) {
                                 </span>
                                 <span>
                                     <p className='mb-2 text-sm'>{t("telefonraqam")}</p>
-                                    <div className={`flex items-center border gap-2 border-gray-300 rounded-lg py-2 px-2`}>+998<input value={raqam} onChange={(e) => setraqam(e.target.value)} className={`w-full outline-none  text-lg`} maxlength="9" type="text" placeholder='xx xxx xx xx' /></div>
+                                    <div className={`flex items-center border gap-2 border-gray-300 bg-white rounded-lg py-2 px-2`}>+998<input value={raqam} onChange={(e) => setraqam(e.target.value)} className={`w-full outline-none  text-lg`} maxlength="9" type="text" placeholder='xx xxx xx xx' /></div>
                                 </span>
                             </div>
                             <span>

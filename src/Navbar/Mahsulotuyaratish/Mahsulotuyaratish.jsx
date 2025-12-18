@@ -90,14 +90,14 @@ export default function Mahsulotuyaratish({ isloading }) {
                             <Skeleton width="450px" height="400px" borderRadius={8} />
                         </div>
                     ) : (
-                        <div className='max-w-md mx-auto p-5 border rounded-lg'>
-                            <h1 className="text-2xl font-bold mb-4 text-center">{t("mahsulotyaratish")}</h1>
+                        <div className='max-w-md mx-auto p-5 border rounded-lg bg-white dark:bg-[#1E293B] dark:border-[#31303D]'>
+                            <h1 className="text-2xl font-bold mb-4 text-center dark:text-white">{t("mahsulotyaratish")}</h1>
                             <div className="flex flex-col gap-3">
-                                <input name="title" value={yarat.title}  onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("mahsulotno")} />
-                                <input name="price" value={yarat.price}  onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("narxisum")} />
-                                <input name="oyprice" value={yarat.oyprice}  onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("oyliknarxi")} />
-                                <input name="img" value={yarat.img}  onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("rasmurl")} />
-                                <input name="category" value={yarat.category}  onChange={handleChange} className="border p-2 rounded" type="text" placeholder={t("kategoryia")} />
+                                <input name="title" value={yarat.title}  onChange={handleChange} className="border p-2 dark:outline-none rounded" type="text" placeholder={t("mahsulotno")} />
+                                <input name="price" value={yarat.price}  onChange={handleChange} className="border p-2 dark:outline-none rounded" type="text" placeholder={t("narxisum")} />
+                                <input name="oyprice" value={yarat.oyprice}  onChange={handleChange} className="border p-2 dark:outline-none rounded" type="text" placeholder={t("oyliknarxi")} />
+                                <input name="img" value={yarat.img}  onChange={handleChange} className="border p-2 dark:outline-none rounded" type="text" placeholder={t("rasmurl")} />
+                                <input name="category" value={yarat.category}  onChange={handleChange} className="border dark:outline-none p-2 rounded" type="text" placeholder={t("kategoryia")} />
                                 <button onClick={handlesubbit} className="bg-blue-600 text-white py-2 rounded hover:bg-blue-700 transition">{t("mahsulotyaratish")}</button>
                             </div>
                         </div>
@@ -113,15 +113,14 @@ export default function Mahsulotuyaratish({ isloading }) {
                         </div>
                     ) : (
                         <div>
-                            <h1 className='text-2xl mb-3 font-bold'>{t("sizyaratganmahsulotlar")}</h1>
-                            {drafts.length === 0 && (
-                                <p className='text-gray-500'>{t("sizdaxozirchamahsulotlaryuq")}</p>
+                            {drafts.length === 0 ? (
+                                ""
+                            ) : (
+                                <h1 className='text-2xl mb-3 font-bold dark:text-white'>{t("sizyaratganmahsulotlar")}</h1>
                             )}
                         </div>
                     )
                 }
-
-
                 <div className='grid grid-cols-4 gap-4 max-xcc:grid-cols-3 max-lx:grid-cols-2 max-lx:gap-20 max-ms:grid-cols-1 max-ms:gap-10 max-xs:block max-xs:justify-center'>
                     {
                         isloading ? (
@@ -130,7 +129,7 @@ export default function Mahsulotuyaratish({ isloading }) {
                             ))
                         ) : (
                             drafts.map((item) => (
-                                <div key={item.id} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                                <div key={item.id} className='w-[270px] max-xmm:w-[240px] dark:border-[#31303D] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                     <div className="overflow-hidden cursor-pointer relative">
                                         <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                         <div
@@ -144,7 +143,7 @@ export default function Mahsulotuyaratish({ isloading }) {
                                     </div>
 
                                     <div className='p-2'>
-                                        <h1 className='font-medium cursor-pointer text-[13px] mb-1 line-clamp-2'>{item.title}</h1>
+                                        <h1 className='font-medium dark:text-white cursor-pointer text-[13px] mb-1 line-clamp-2'>{item.title}</h1>
                                         <p className='mb-2 text-[15px] text-[#2663EB]'>{item.price} so'm</p>
                                         <div className='bg-[#ffff00] w-max rounded-lg mb-4'>
                                             <p className='px-1 text-[12px]'>{item.oyprice} so'm/oyiga</p>

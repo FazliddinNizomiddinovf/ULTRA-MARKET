@@ -45,13 +45,13 @@ export default function Texnika({ api, isloading }) {
                     <div className='py-5'>
                         <div className='cursor-pointer'>
                             <span className='flex items-center'>
-                                <h1 className='text-2xl font-semibold'>Barcha maishiy texnikalar</h1>
+                                <h1 className='text-2xl font-semibold dark:text-white'>Barcha maishiy texnikalar</h1>
                             </span>
                         </div>
                     </div>
                 )
             }
-            <div className='grid grid-cols-4 gap-4 max-xcc:grid-cols-3 max-lx:grid-cols-2 max-lx:gap-20 max-ms:grid-cols-1 max-ms:gap-5'>
+            <div className='grid grid-cols-4 gap-4 max-xcc:grid-cols-3 mb-5 max-lx:grid-cols-2 max-lx:gap-20 max-ms:grid-cols-1 max-ms:gap-5'>
                 {
                     isloading ? (
                         [...Array(4)].map((_, i) => (
@@ -59,7 +59,7 @@ export default function Texnika({ api, isloading }) {
                         ))
                     ) : (
                         soat.slice(0, yana).map((item, index) => (
-                            <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                            <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] dark:border-[#31303D] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                 <div className="overflow-hidden cursor-pointer relative">
                                     <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                     <div
@@ -73,7 +73,7 @@ export default function Texnika({ api, isloading }) {
                                 </div>
 
                                 <div className='p-2'>
-                                    <h1 className='font-medium cursor-pointer text-[13px] mb-1 line-clamp-2'>{item.title}</h1>
+                                    <h1 className='font-medium dark:text-white cursor-pointer text-[13px] mb-1 line-clamp-2'>{item.title}</h1>
                                     <p className='mb-2 text-[15px] text-[#2663EB]'>{item.price}</p>
                                     <div className='bg-[#ffff00] w-max rounded-lg mb-4'>
                                         <p className='px-1 text-[12px]'>{item.oyprice}</p>
