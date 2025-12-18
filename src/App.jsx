@@ -67,6 +67,9 @@ import Api from './Dates/DataJson'
 import 'swiper/css'
 import 'swiper/css/pagination'
 import 'swiper/css/navigation'
+import Ipad from './Filterpgs/Filterplanshet/Planshets/Ipad'
+import Elektronk from './Filterpgs/Filterplanshet/Planshets/Elektronk'
+import Children from './Filterpgs/Filterplanshet/Planshets/Children'
 
 function App() {
   const [isloading, setloading] = useState(true)
@@ -131,18 +134,19 @@ function App() {
         { path: '/asus', element: <Asus isloading={isloading} /> },
         { path: '/hp', element: <Hp isloading={isloading} /> },
         { path: '/macbook', element: <Macbook isloading={isloading} /> },
+        { path: '/elektron-kitob', element: <Elektronk isloading={isloading} /> },
+        { path: '/ipad', element: <Ipad isloading={isloading} /> },
+        { path: '/bollar-uchun-planshetlar', element: <Children isloading={isloading} /> },
 
         { path: '/products-add', element: <Mahsulotuyaratish isloading={isloading} /> },
         { path: '*', element: <Notfound isloading={isloading} /> }
       ]
     }
   ])
-
   return (
     <div className="container">
       <RouterProvider router={router} />
     </div>
   )
 }
-
 export default App

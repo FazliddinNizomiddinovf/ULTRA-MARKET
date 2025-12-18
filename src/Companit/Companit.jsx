@@ -89,7 +89,7 @@ export default function Companit({ isloading }) {
                         <Skeleton width={'100%'} height={500} borderRadius={8} />
                     ) : (
                         <>
-                            <div className='bg-slate-300 rounded-lg'>
+                            <div className='bg-slate-300 rounded-lg dark:bg-slate-400'>
                                 <span data-aos="fade-right" className='text-center py-4 flex gap-1 justify-center items-center'>
                                     <h1 className='text-3xl font-normal max-md:text-lg'>{t("harqanday")}</h1>
                                     <h1 className='text-3xl font-normal text-blue-700 max-md:text-lg'>{t("izohyokisavolingiz")}</h1>

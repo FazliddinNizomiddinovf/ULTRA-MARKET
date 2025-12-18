@@ -87,11 +87,6 @@ body {
   background: var(--scrollbar-thumb);
   opacity: 0.8;
 }
-/* .swiper-pagination-bullet-active{
-  width: 30px !important;
-  border-radius: 20px !important;
-} */
-
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -125,7 +120,7 @@ body {
 .savol{
   background-image: url(/salov.webp);
   background-repeat: no-repeat;
-  background-size: cover; 
+  
 }
 @keyframes spinFade {
   0% {

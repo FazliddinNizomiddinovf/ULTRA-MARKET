@@ -39,8 +39,8 @@ export default function Dukon({ isloading }) {
                         </div>
                     ) : (
                         <div>
-                            <h1 data-aos="zoom-in" className='text-2xl font-semibold text-center mb-3'>{t("dukonhaqida")}</h1>
-                            <p data-aos="zoom-in" >{t("platdormamizsinovjarayonida")}</p>
+                            <h1 data-aos="zoom-in" className='text-2xl font-semibold text-center mb-3 dark:text-white'>{t("dukonhaqida")}</h1>
+                            <p data-aos="zoom-in" className='dark:text-white' >{t("platdormamizsinovjarayonida")}</p>
                         </div>
                     )
                 }
@@ -56,20 +56,20 @@ export default function Dukon({ isloading }) {
                     <div data-aos="fade-right" className='grid grid-cols-3 gap-10 mb-10 max-lx:grid-cols-2 max-md:grid-cols-1'>
                         <div className='border border-gray-200 shadow-md rounded-lg'>
                             <div className='py-5 px-5'>
-                                <h1 className='mb-2 text-lg font-semibold'>{t("uzbekistonbuylabyetkazibberamiz")}</h1>
-                                <p className='text-sm text-gray-500'>{t("buyurtmanigizniengqisqayetkazibberish")}</p>
+                                <h1 className='mb-2 text-lg font-semibold dark:text-white'>{t("uzbekistonbuylabyetkazibberamiz")}</h1>
+                                <p className='text-sm text-gray-500 dark:text-gray-300'>{t("buyurtmanigizniengqisqayetkazibberish")}</p>
                             </div>
                         </div>
                         <div data-aos="zoom-in" className='border border-gray-200 shadow-md rounded-lg'>
                             <div className='py-5 px-5'>
-                                <h1 className='mb-2 text-lg font-semibold'>{t("ishonchlidukon")}</h1>
-                                <p className='text-sm text-gray-500'>{t("dukonimizdatovarlarimizarzon")}</p>
+                                <h1 className='mb-2 text-lg font-semibold dark:text-white'>{t("ishonchlidukon")}</h1>
+                                <p className='text-sm text-gray-500 dark:text-gray-300'>{t("dukonimizdatovarlarimizarzon")}</p>
                             </div>
                         </div>
                         <div data-aos="fade-left" className='border border-gray-200 shadow-md rounded-lg'>
                             <div className='py-5 px-5'>
-                                <h1 className='mb-2 text-lg font-semibold'>{t("mijozlarqullabquvatlovi")}</h1>
-                                <p className='text-sm text-gray-500'>{t("sizuchunhardoimonlain")}</p>
+                                <h1 className='mb-2 text-lg font-semibold dark:text-white'>{t("mijozlarqullabquvatlovi")}</h1>
+                                <p className='text-sm text-gray-500 dark:text-gray-300'>{t("sizuchunhardoimonlain")}</p>
                             </div>
                         </div>
                     </div>
@@ -85,7 +85,7 @@ export default function Dukon({ isloading }) {
                         </div>
                     ) : (
                         <div>
-                            <h1 data-aos="fade-right" className='mb-5 text-2xl font-semibold text-center'>{t("bizningmanzil")}</h1>
+                            <h1 data-aos="fade-right" className='mb-5 text-2xl font-semibold text-center dark:text-white'>{t("bizningmanzil")}</h1>
                             <iframe className='w-full h-[600px] max-md:h-[400px] rounded-xl' src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3095.511705081073!2d66.89108047566408!3d39.117585771677966!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3f4cbb686357ed39%3A0xfd13d5677a926088!2sIqtidor%20IT%20Academy!5e0!3m2!1suz!2s!4v1764176496078!5m2!1suz!2s" width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
                         </div>
                     )
@@ -122,7 +122,7 @@ export default function Dukon({ isloading }) {
                                         <SwiperSlide >
                                             <div className='border border-gray-200 rounded-lg'>
                                                 <div className='py-5 px-5'>
-                                                    <h1 className='mb-2 text-base text-gray-600 font-semibold'>{item.name}</h1>
+                                                    <h1 className='mb-2 text-base text-gray-600 font-semibold dark:text-white'>{item.name}</h1>
                                                     <div className='flex gap-1'>
                                                         <svg className='w-5 fill-[#015AC1] cursor-pointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M341.5 45.1C337.4 37.1 329.1 32 320.1 32C311.1 32 302.8 37.1 298.7 45.1L225.1 189.3L65.2 214.7C56.3 216.1 48.9 222.4 46.1 231C43.3 239.6 45.6 249 51.9 255.4L166.3 369.9L141.1 529.8C139.7 538.7 143.4 547.7 150.7 553C158 558.3 167.6 559.1 175.7 555L320.1 481.6L464.4 555C472.4 559.1 482.1 558.3 489.4 553C496.7 547.7 500.4 538.8 499 529.8L473.7 369.9L588.1 255.4C594.5 249 596.7 239.6 593.9 231C591.1 222.4 583.8 216.1 574.8 214.7L415 189.3L341.5 45.1z" /></svg>
                                                         <svg className='w-5 fill-[#015AC1] cursor-pointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M341.5 45.1C337.4 37.1 329.1 32 320.1 32C311.1 32 302.8 37.1 298.7 45.1L225.1 189.3L65.2 214.7C56.3 216.1 48.9 222.4 46.1 231C43.3 239.6 45.6 249 51.9 255.4L166.3 369.9L141.1 529.8C139.7 538.7 143.4 547.7 150.7 553C158 558.3 167.6 559.1 175.7 555L320.1 481.6L464.4 555C472.4 559.1 482.1 558.3 489.4 553C496.7 547.7 500.4 538.8 499 529.8L473.7 369.9L588.1 255.4C594.5 249 596.7 239.6 593.9 231C591.1 222.4 583.8 216.1 574.8 214.7L415 189.3L341.5 45.1z" /></svg>
@@ -158,7 +158,7 @@ export default function Dukon({ isloading }) {
                                         <SwiperSlide >
                                             <div className='border border-gray-200 rounded-lg'>
                                                 <div className='py-5 px-5'>
-                                                    <h1 className='mb-2 text-base text-gray-600 font-semibold'>{item.name}</h1>
+                                                    <h1 className='mb-2 text-base text-gray-600 font-semibold dark:text-white'>{item.name}</h1>
                                                     <div className='flex gap-1'>
                                                         <svg className='w-5 fill-[#015AC1] cursor-pointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M341.5 45.1C337.4 37.1 329.1 32 320.1 32C311.1 32 302.8 37.1 298.7 45.1L225.1 189.3L65.2 214.7C56.3 216.1 48.9 222.4 46.1 231C43.3 239.6 45.6 249 51.9 255.4L166.3 369.9L141.1 529.8C139.7 538.7 143.4 547.7 150.7 553C158 558.3 167.6 559.1 175.7 555L320.1 481.6L464.4 555C472.4 559.1 482.1 558.3 489.4 553C496.7 547.7 500.4 538.8 499 529.8L473.7 369.9L588.1 255.4C594.5 249 596.7 239.6 593.9 231C591.1 222.4 583.8 216.1 574.8 214.7L415 189.3L341.5 45.1z" /></svg>
                                                         <svg className='w-5 fill-[#015AC1] cursor-pointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M341.5 45.1C337.4 37.1 329.1 32 320.1 32C311.1 32 302.8 37.1 298.7 45.1L225.1 189.3L65.2 214.7C56.3 216.1 48.9 222.4 46.1 231C43.3 239.6 45.6 249 51.9 255.4L166.3 369.9L141.1 529.8C139.7 538.7 143.4 547.7 150.7 553C158 558.3 167.6 559.1 175.7 555L320.1 481.6L464.4 555C472.4 559.1 482.1 558.3 489.4 553C496.7 547.7 500.4 538.8 499 529.8L473.7 369.9L588.1 255.4C594.5 249 596.7 239.6 593.9 231C591.1 222.4 583.8 216.1 574.8 214.7L415 189.3L341.5 45.1z" /></svg>
@@ -194,7 +194,7 @@ export default function Dukon({ isloading }) {
                                         <SwiperSlide >
                                             <div className='border border-gray-200 rounded-lg'>
                                                 <div className='py-5 px-5'>
-                                                    <h1 className='mb-2 text-base text-gray-600 font-semibold'>{item.name}</h1>
+                                                    <h1 className='mb-2 text-base text-gray-600 font-semibold dark:text-white'>{item.name}</h1>
                                                     <div className='flex gap-1'>
                                                         <svg className='w-5 fill-[#015AC1] cursor-pointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M341.5 45.1C337.4 37.1 329.1 32 320.1 32C311.1 32 302.8 37.1 298.7 45.1L225.1 189.3L65.2 214.7C56.3 216.1 48.9 222.4 46.1 231C43.3 239.6 45.6 249 51.9 255.4L166.3 369.9L141.1 529.8C139.7 538.7 143.4 547.7 150.7 553C158 558.3 167.6 559.1 175.7 555L320.1 481.6L464.4 555C472.4 559.1 482.1 558.3 489.4 553C496.7 547.7 500.4 538.8 499 529.8L473.7 369.9L588.1 255.4C594.5 249 596.7 239.6 593.9 231C591.1 222.4 583.8 216.1 574.8 214.7L415 189.3L341.5 45.1z" /></svg>
                                                         <svg className='w-5 fill-[#015AC1] cursor-pointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M341.5 45.1C337.4 37.1 329.1 32 320.1 32C311.1 32 302.8 37.1 298.7 45.1L225.1 189.3L65.2 214.7C56.3 216.1 48.9 222.4 46.1 231C43.3 239.6 45.6 249 51.9 255.4L166.3 369.9L141.1 529.8C139.7 538.7 143.4 547.7 150.7 553C158 558.3 167.6 559.1 175.7 555L320.1 481.6L464.4 555C472.4 559.1 482.1 558.3 489.4 553C496.7 547.7 500.4 538.8 499 529.8L473.7 369.9L588.1 255.4C594.5 249 596.7 239.6 593.9 231C591.1 222.4 583.8 216.1 574.8 214.7L415 189.3L341.5 45.1z" /></svg>

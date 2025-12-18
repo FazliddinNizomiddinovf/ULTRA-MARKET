@@ -171,6 +171,7 @@
   "malumotlarinternetdagimanbalar": "Ma’lumotlar internetdagi manbalardan olingan yoki test ma’lumotlar asosida kiritilgan. Hech qanday mahsulot aslida mavjud emas.",
   "bufrontendloyihasi": "Bu frontend o‘quv loyihasi sifatida ishlab chiqilgan bo‘lib, unda UI, mahsulot kartalari, savat funksiyasi, responsive dizayn va routing sinovdan o‘tkazilgan.",
   "yuqbuyurtmalarhaqiqat": "Yo‘q, buyurtmalar haqiqatda bajarilmaydi. Bu faqat funksional ko‘rinish uchun.",
+  "bufrontendinternet": "Mahsulotlar haqidagi ma’lumotlar internetdagi ochiq manbalar yoki tasodifiy test ma’lumotlar asosida kiritilgan. Hech bir mahsulot aslida mavjud emas, ular dizayn va ishlash sinovlari uchun ishlatilmoqda.",
   "hozirgiversiyada": "Hozirgi versiyada sayt faqat frontend bilan ishlaydi. Backend ulansa, buyurtma va foydalanuvchi funksiyalari ishlashi mumkin.",
   "marketnomitasodifiy": "“Ultra Market” nomi tasodifiy tanlangan va zamonaviy onlayn do‘kon kontseptsiyasini ifodalaydi.",
   "yoqtirishmahsulotlat": "“Yoqtirish” — mahsulot yurakcha bilan belgilanishini ta’minlaydi.\n“Savatga qo‘shish” — vaqtincha mahsulotni sahifada saqlaydi.\n“Filter” — sahifadagi mahsulotlarni ko‘rish qulayligini oshiradi.",
@@ -237,5 +238,7 @@
   "sizyaratganmahsulotlar": "Siz yaratgan mahsulotlar",
   "sizdaxozirchamahsulotlaryuq": "Hozircha sizda mahsulotlar yuq",
   "sotuvgaquyish": "Sotuvga quyish",
-  "ochirish": "O'chirish"
+  "ochirish": "O'chirish",
+  "ipadbulimi": "Ipad bulimi",
+  "elektrinkitobbulimi": "Elektron kitob bulimi"
 }

@@ -107,14 +107,14 @@ export default function Rasmiylashtirish({ isloading }) {
                 isloading ? (
                     <Skeleton width="550px" height="630px" borderRadius="15px" />
                 ) : (
-                    <div className='py-3 px-4 shadow-lg border border-gray-100 rounded-xl'>
+                    <div className='py-3 px-4 shadow-lg border border-gray-100 bg-white dark:bg-gray-300 rounded-xl'>
                         <h1 className='text-2xl font-semibold mb-3 max-ll:text-lg'>{t("muddatlitulovgaxaridqilish")}</h1>
                         <form onSubmit={subbit}>
                             <span>
                                 <p className='mb-2 text-sm'>{t("tuliqismfamiliya")}</p>
                                 <input value={name} onChange={(e) => setname(e.target.value)} className={`w-full py-2 outline-none border border-gray-300 mb-6 px-2 rounded-lg text-lg`} type="text" placeholder={t("ismfamiliya")} />
                             </span>
-                            <div className='flex items-center justify-between mb-6 max-xxs:gap-3'>
+                            <div className='flex items-center gap-10 justify-between mb-6 max-xxs:gap-3'>
                                 <span>
                                     <p className='mb-2 text-sm'>{t("yoshingiz")}</p>
                                     <input value={yosh} onChange={(e) => setyosh(e.target.value)} className='w-full py-2 px-2 outline-none border border-gray-300 rounded-lg text-lg' type="number" maxlength="2" placeholder={t("yosh")} />

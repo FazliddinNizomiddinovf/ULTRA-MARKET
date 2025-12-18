@@ -101,7 +101,7 @@ export default function Buyurtmarasmiylashtirish({ isloading }) {
                 isloading ? (
                     <Skeleton width="550px" height="630px" borderRadius="15px" />
                 ) : (
-                    <div className='py-3 px-4 shadow-lg border border-gray-100 rounded-xl'>
+                    <div className='py-3 px-4 shadow-lg border border-gray-100 bg-white dark:bg-gray-300 rounded-xl'>
                         <h1 className='text-2xl font-semibold mb-3'>{t("buyurtmanirasmiylashtiring")}</h1>
                         <form onSubmit={subbit}>
                             <span>
@@ -119,7 +119,7 @@ export default function Buyurtmarasmiylashtirish({ isloading }) {
                                 </span>
                                 <span>
                                     <p className='mb-2 text-sm'>{t("telefonraqam")}:</p>
-                                    <div className={`flex items-center border gap-2 border-gray-300 rounded-lg py-2 px-2`}>+998<input value={raqam} onChange={(e) => setraqam(e.target.value)} className={`w-full outline-none  text-lg`} maxlength="9" type="text" placeholder='xx xxx xx xx' /></div>
+                                    <div className={`flex items-center border gap-2 border-gray-300 bg-white rounded-lg py-2 px-2`}>+998<input value={raqam} onChange={(e) => setraqam(e.target.value)} className={`w-full outline-none  text-lg`} maxlength="9" type="text" placeholder='xx xxx xx xx' /></div>
                                 </span>
                             </div>
                             <span>

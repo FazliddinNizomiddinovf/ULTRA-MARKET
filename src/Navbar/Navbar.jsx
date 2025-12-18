@@ -6,7 +6,6 @@ import Skeleton from "react-loading-skeleton";
 import Data from '../Dates/DataJson'
 import { Flag } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { changeLanguage } from "i18next";
 
 export default function Navbar({ isloading }) {
     const { t, i18n } = useTranslation()
@@ -76,17 +75,27 @@ export default function Navbar({ isloading }) {
             i18n.changeLanguage(saved);
         }
     }, []);
+    const [dark, setDark] = useState(() => {
+        const saved = localStorage.getItem("darkMode");
+        return saved === "true";
+    });
+    useEffect(() => {
+        if (dark) document.documentElement.classList.add("dark");
+        else document.documentElement.classList.remove("dark");
+        localStorage.setItem("darkMode", dark);
+    }, [dark]);
+
     return (
         <>
             <ScrolTop />
-            <div className={`fixed top-0 left-0 bg-white w-full z-50`}>
+            <div className={`fixed top-0 left-0 w-full z-50 ${dark ? 'bg-[#09081B]' : 'bg-white'}`}>
                 <div>
                     {/* <div className="">
                     <div className=""> */}
                     {
                         isloading ? (
                             <div className="w-full">
-                                <div className="container px-14 py-1 flex justify-between items-center">
+                                <div className="container px-14 py-1 flex justify-between items-center max-mmd:px-4">
                                     {
                                         isloading ? (
                                             <Skeleton width="40px" height="25px" borderRadius="6px" />
@@ -97,7 +106,7 @@ export default function Navbar({ isloading }) {
                                         )
                                     }
                                     <div>
-                                        <ul className="flex gap-7">
+                                        <ul className="flex gap-7 max-mml:hidden">
                                             {
                                                 isloading ? (
                                                     <Skeleton width="85px" height="17px" borderRadius="3px" />
@@ -169,6 +178,15 @@ export default function Navbar({ isloading }) {
                                                 </svg>
                                             )
                                         }
+                                        <div className="hidden max-llx:hidden max-md:flex">
+                                            {
+                                                isloading ? (
+                                                    <Skeleton width="27px" height="27px" borderRadius="5px" />
+                                                ) : (
+                                                    <svg onClick={() => setmain(true)} stroke="currentColor" className="max-3 hidden max-llx:hidden max-md:flex" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                                                )
+                                            }
+                                        </div>
                                         {/* <svg className="w-8 h-8 cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                                 </svg> */}
@@ -176,30 +194,30 @@ export default function Navbar({ isloading }) {
                                 </div>
                             </div>
                         ) : (
-                            <div className="w-full bg-slate-300">
+                            <div className="w-full bg-slate-300 dark:bg-[#393844]">
                                 <div className="container px-14 max-mmd:px-4 py-1 flex justify-between items-center ">
                                     <Link to={'/market-joylashgan-urni'}>
-                                        <div className="w-10 h-7 rounded-lg max-lxx:w-8 max-lxx:h-5 flex justify-center items-center cursor-pointer border border-gray-500">
-                                            <svg className="py-1 px-2 xl:px-1 xl:py-0 w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                        <div className="w-10 h-7 rounded-lg dark:border-[#9DA2AE] max-lxx:w-8 max-lxx:h-5 flex justify-center items-center cursor-pointer border border-gray-500">
+                                            <svg className="py-1 px-2 xl:px-1 xl:py-0 w-full h-full dark:fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                                                 <path d="M576 112C576 100.9 570.3 90.6 560.8 84.8C551.3 79 539.6 78.4 529.7 83.4L413.5 141.5L234.1 81.6C226 78.9 217.3 79.5 209.7 83.3L81.7 147.3C70.8 152.8 64 163.9 64 176L64 528C64 539.1 69.7 549.4 79.2 555.2C88.7 561 100.4 561.6 110.3 556.6L226.4 498.5L399.7 556.3C395.4 549.9 391.2 543.2 387.1 536.4C376.1 518.1 365.2 497.1 357.1 474.6L255.9 440.9L255.9 156.4L383.9 199.1L383.9 298.4C414.9 262.6 460.9 240 511.9 240C534.5 240 556.1 244.4 575.9 252.5L576 112zM392 405.9C392 474.8 456.1 556.3 490.6 595.2C502.2 608.2 521.9 608.2 533.5 595.2C568 556.3 632.1 474.8 632.1 405.9C632.1 340.8 578.4 288 512.1 288C445.8 288 392 340.8 392 405.9z" />
                                             </svg>
                                         </div>
                                     </Link>
                                     <div>
                                         <ul className="flex gap-7 xl:gap-4 max-lg:gap-3 max-md:hidden">
-                                            <li className="cursor-pointer max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                            <li className="cursor-pointer dark:text-[#9DA2AE] max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
                                                 <Link to={'/'}>{t('bosh')}</Link>
                                             </li>
-                                            <li className="cursor-pointer max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                            <li className="cursor-pointer dark:text-[#9DA2AE] max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
                                                 <Link to={'/dukon'}>{t('dukon')}</Link>
                                             </li>
-                                            <li className="cursor-pointer max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                            <li className="cursor-pointer dark:text-[#9DA2AE] max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
                                                 <Link to={'/savol-javob'}>{t('savol')}</Link>
                                             </li>
-                                            <li className="cursor-pointer max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                            <li className="cursor-pointer dark:text-[#9DA2AE] max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
                                                 <Link to={'/biz-haqimizda'}>{t('biz')}</Link>
                                             </li>
-                                            <li className="cursor-pointer max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                            <li className="cursor-pointer dark:text-[#9DA2AE] max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
                                                 <Link to={'/biz-bilan-boglanish'}>{t('boglanish')}</Link>
                                             </li>
                                         </ul>
@@ -217,10 +235,10 @@ export default function Navbar({ isloading }) {
                                                 </span>
                                             </div>
                                         </div>
-                                        <button onClick={toggleDarkMode}>
+                                        <button onClick={() => setDark(!dark)}>
                                             {
-                                                darkMode ? (
-                                                    <svg className="w-6 h-6 cursor-pointer" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                dark ? (
+                                                    <svg className="w-6 h-6 cursor-pointer" fill="white" stroke="white" viewBox="0 0 24 24">
                                                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                                                     </svg>
                                                 ) : (
@@ -232,9 +250,9 @@ export default function Navbar({ isloading }) {
                                         </button>
                                         {
                                             main ? (
-                                                <svg onClick={() => setmain(false)} className="max-3 w-4 hidden max-llx:hidden max-md:flex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" /></svg>
+                                                <svg onClick={() => setmain(false)} className="max-3 w-4 hidden dark:fill-white max-llx:hidden max-md:flex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" /></svg>
                                             ) : (
-                                                <svg onClick={() => setmain(true)} stroke="currentColor" className="max-3 hidden max-llx:hidden max-md:flex" fill="none" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                                                <svg onClick={() => setmain(true)} stroke="currentColor" className="max-3 dark:fill-white hidden max-llx:hidden max-md:flex" fill="white" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                                             )
                                         }
                                     </div>
@@ -286,120 +304,131 @@ export default function Navbar({ isloading }) {
                                     isloading ? (
                                         <Skeleton width="110px" height="39px" borderRadius="8px" />
                                     ) : (
-                                        <div onClick={handleModal} className="cursor-pointer max-lxx:rounded-md rounded-lg max-mmd:w-20 bg-[#DBE9FE] transition-all duration-500 hover:bg-[#b8d1f6]">
+                                        <div onClick={handleModal} className="cursor-pointer max-lxx:rounded-md rounded-lg max-mmd:w-20 bg-[#DBE9FE] dark:bg-[#2663EB] transition-all duration-500 hover:bg-[#b8d1f6]">
                                             <span className="flex items-center max-lxx:py-1 max-lxx:px-2 py-2 px-3 gap-2">
-                                                <p className=" text-[#2762EA] max-lxx:text-[12px]">{t("katalog")}</p>
-                                                <svg className="fill-[#2762EA] w-5 max-lxx:w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M64 160C64 142.3 78.3 128 96 128L480 128C497.7 128 512 142.3 512 160C512 177.7 497.7 192 480 192L96 192C78.3 192 64 177.7 64 160zM128 320C128 302.3 142.3 288 160 288L544 288C561.7 288 576 302.3 576 320C576 337.7 561.7 352 544 352L160 352C142.3 352 128 337.7 128 320zM512 480C512 497.7 497.7 512 480 512L96 512C78.3 512 64 497.7 64 480C64 462.3 78.3 448 96 448L480 448C497.7 448 512 462.3 512 480z" /></svg>
+                                                <p className=" text-[#2762EA] dark:text-white max-lxx:text-[12px]">{t("katalog")}</p>
+                                                <svg className="fill-[#2762EA] w-5 dark:fill-white max-lxx:w-3" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M64 160C64 142.3 78.3 128 96 128L480 128C497.7 128 512 142.3 512 160C512 177.7 497.7 192 480 192L96 192C78.3 192 64 177.7 64 160zM128 320C128 302.3 142.3 288 160 288L544 288C561.7 288 576 302.3 576 320C576 337.7 561.7 352 544 352L160 352C142.3 352 128 337.7 128 320zM512 480C512 497.7 497.7 512 480 512L96 512C78.3 512 64 497.7 64 480C64 462.3 78.3 448 96 448L480 448C497.7 448 512 462.3 512 480z" /></svg>
                                             </span>
                                         </div>
                                     )
                                 }
                             </div>
-                            {
-                                isloading ? (
-                                    <Skeleton width="400px" height="39px" borderRadius="8px" />
-                                ) : (
-                                    <div className="max-sm:hidden max-lx:w-full">
-                                        <span className="flex gap-3 px-3 py-1.5 border rounded-lg border-gray-400">
-                                            <input value={query} onChange={(e) => setquery(e.target.value)} className="outline-none max-xl:w-full max-xcc:text-sm bg-transparent border-spacing-0 w-[330px]" type="text" placeholder={t("search")} />
-                                            <p className="">
-                                                <svg className="w-7 cursor-pointer fill-gray-400 max-xcc:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" /></svg>
-                                            </p>
-                                        </span>
-                                        {query && (
-                                            <div className="w-[395px] max-xcc:w-[295px] mt-2 h-[300px] max-lx:w-full max-lx:relative max-lx:z-auto border border-gray-400 bg-white rounded-lg absolute z-50 overflow-y-auto">
-                                                {
-                                                    filter.length > 0 ? (
-                                                        <div className="p-3">
-                                                            <div className="flex items-center gap-2 mb-3 p-2 bg-blue-50 rounded-lg">
-                                                                <svg className="w-5 fill-blue-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
-                                                                    <path d="M310.6 194.3L243.4 222.5L243.4 107.2L188.7 297.5L243.4 273.3L243.4 403.6L310.6 194.3zM227.4 97.6L226.1 102.3L210.9 155.2C170.6 170.7 142 209.8 142 255.5C142 307.8 176.3 351.4 225.4 361L225.4 414.6C147.5 404.1 90 336.4 90 255.6C90 175.1 149.8 108.4 227.4 97.6zM538.8 544.8C527.6 556 515.7 557.1 510.2 555.3C504.8 553.5 483.1 535.4 449.8 510.9C416.5 486.3 416.2 475.2 406.8 454.2C397.4 433.3 376.4 411.6 349.3 401.8L339.6 387.1C314.9 404 286.6 414 258.3 415.8L260.4 409.2L276.3 359.7C322.8 347.8 357.2 305.7 357.2 255.5C357.2 201 318.8 153.4 261.2 148.4L261.2 96.3C344.4 101.4 410 170.8 410 255.6C410 289.2 398.8 320.3 381 346L395.6 355.6C405.4 382.7 427.1 403.6 448 413C468.9 422.4 480.2 422.7 504.8 456C529.4 489.2 547.5 510.9 549.3 516.3C551.1 521.7 550 533.6 538.8 544.8zM528.9 526.9C528.9 522.5 525.3 518.9 520.9 518.9C516.5 518.9 512.9 522.5 512.9 526.9C512.9 531.3 516.5 534.9 520.9 534.9C525.3 534.9 528.9 531.3 528.9 526.9z" />
-                                                                </svg>
-                                                                <span className="text-blue-600 font-medium">
-                                                                    {filter.length} {t("topildi")}
-                                                                </span>
-                                                            </div>
-                                                            <div className=" space-y-2">
-                                                                {filter.map((item) => (
-                                                                    <Link to={`/product/${item.title}`}>
-                                                                        <div key={item.id} className="!flex group items-center gap-3 p-2 hover:bg-gray-100 rounded-lg cursor-pointer transition-all duration-500"
-                                                                            onClick={() => { setquery("") }}>
-                                                                            {item.img && (
-                                                                                <img src={item.img}
-                                                                                    alt={item.img}
-                                                                                    className="w-14 h-14 object-cover rounded-lg"
-                                                                                />
-                                                                            )}
-                                                                            <div className="flex-1">
-                                                                                <h4 className="font-medium line-clamp-2 text-gray-800 text-sm">{item.title}</h4>
-                                                                                {item.price && (
-                                                                                    <p className="text-[#015AC1] text-xs font-semibold">{item.price}</p>
+                            <div className="max-sm:hidden">
+                                {
+                                    isloading ? (
+                                        <Skeleton width="400px" height="39px" borderRadius="8px" />
+                                    ) : (
+                                        <div className="max-lx:w-full">
+                                            <span className="flex gap-3 px-3 py-1.5 border rounded-lg border-gray-400">
+                                                <input value={query} onChange={(e) => setquery(e.target.value)} className="outline-none max-xl:w-full max-xcc:text-sm bg-transparent border-spacing-0 w-[330px] dark:text-white" type="text" placeholder={t("search")} />
+                                                <p className="">
+                                                    <svg className="w-7 cursor-pointer fill-gray-400 max-xcc:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" /></svg>
+                                                </p>
+                                            </span>
+                                            {query && (
+                                                <div className="w-[395px] max-xcc:w-[295px] mt-2 h-[300px] max-lx:w-full max-lx:relative max-lx:z-auto border border-gray-400 bg-white rounded-lg absolute z-50 overflow-y-auto">
+                                                    {
+                                                        filter.length > 0 ? (
+                                                            <div className="p-3">
+                                                                <div className="flex items-center gap-2 mb-3 p-2 bg-blue-50 rounded-lg">
+                                                                    <svg className="w-5 fill-blue-600" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                                                        <path d="M310.6 194.3L243.4 222.5L243.4 107.2L188.7 297.5L243.4 273.3L243.4 403.6L310.6 194.3zM227.4 97.6L226.1 102.3L210.9 155.2C170.6 170.7 142 209.8 142 255.5C142 307.8 176.3 351.4 225.4 361L225.4 414.6C147.5 404.1 90 336.4 90 255.6C90 175.1 149.8 108.4 227.4 97.6zM538.8 544.8C527.6 556 515.7 557.1 510.2 555.3C504.8 553.5 483.1 535.4 449.8 510.9C416.5 486.3 416.2 475.2 406.8 454.2C397.4 433.3 376.4 411.6 349.3 401.8L339.6 387.1C314.9 404 286.6 414 258.3 415.8L260.4 409.2L276.3 359.7C322.8 347.8 357.2 305.7 357.2 255.5C357.2 201 318.8 153.4 261.2 148.4L261.2 96.3C344.4 101.4 410 170.8 410 255.6C410 289.2 398.8 320.3 381 346L395.6 355.6C405.4 382.7 427.1 403.6 448 413C468.9 422.4 480.2 422.7 504.8 456C529.4 489.2 547.5 510.9 549.3 516.3C551.1 521.7 550 533.6 538.8 544.8zM528.9 526.9C528.9 522.5 525.3 518.9 520.9 518.9C516.5 518.9 512.9 522.5 512.9 526.9C512.9 531.3 516.5 534.9 520.9 534.9C525.3 534.9 528.9 531.3 528.9 526.9z" />
+                                                                    </svg>
+                                                                    <span className="text-blue-600 font-medium">
+                                                                        {filter.length} {t("topildi")}
+                                                                    </span>
+                                                                </div>
+                                                                <div className=" space-y-2">
+                                                                    {filter.map((item) => (
+                                                                        <Link to={`/product/${item.title}`}>
+                                                                            <div key={item.id} className="!flex group items-center gap-3 p-2 hover:bg-gray-100 rounded-lg cursor-pointer transition-all duration-500"
+                                                                                onClick={() => { setquery("") }}>
+                                                                                {item.img && (
+                                                                                    <img src={item.img}
+                                                                                        alt={item.img}
+                                                                                        className="w-14 h-14 object-cover rounded-lg"
+                                                                                    />
                                                                                 )}
+                                                                                <div className="flex-1">
+                                                                                    <h4 className="font-medium line-clamp-2 text-gray-800 text-sm">{item.title}</h4>
+                                                                                    {item.price && (
+                                                                                        <p className="text-[#015AC1] text-xs font-semibold">{item.price}</p>
+                                                                                    )}
+                                                                                </div>
+                                                                                <svg className="w-6 h-6 hidden group-hover:flex transition-all duration-500 rotate-[270deg] text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M160 128C142.3 128 128 113.7 128 96C128 78.3 142.3 64 160 64L256 64C309 64 352 107 352 160L352 466.7L425.4 393.3C437.9 380.8 458.2 380.8 470.7 393.3C483.2 405.8 483.2 426.1 470.7 438.6L342.7 566.6C330.2 579.1 309.9 579.1 297.4 566.6L169.4 438.6C156.9 426.1 156.9 405.8 169.4 393.3C181.9 380.8 202.2 380.8 214.7 393.3L288 466.7L288 160C288 142.3 273.7 128 256 128L160 128z" /></svg>
                                                                             </div>
-                                                                            <svg className="w-6 h-6 hidden group-hover:flex transition-all duration-500 rotate-[270deg] text-gray-400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M160 128C142.3 128 128 113.7 128 96C128 78.3 142.3 64 160 64L256 64C309 64 352 107 352 160L352 466.7L425.4 393.3C437.9 380.8 458.2 380.8 470.7 393.3C483.2 405.8 483.2 426.1 470.7 438.6L342.7 566.6C330.2 579.1 309.9 579.1 297.4 566.6L169.4 438.6C156.9 426.1 156.9 405.8 169.4 393.3C181.9 380.8 202.2 380.8 214.7 393.3L288 466.7L288 160C288 142.3 273.7 128 256 128L160 128z" /></svg>
-                                                                        </div>
-                                                                    </Link>
-                                                                ))}
+                                                                        </Link>
+                                                                    ))}
+                                                                </div>
                                                             </div>
-                                                        </div>
-                                                    ) : (
-                                                        <div className="p-4 text-center">
-                                                            <svg className="w-12 h-12 mx-auto text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                            </svg>
-                                                            <p className="text-gray-500 font-medium">{t("topilmadi")}</p>
-                                                            <p className="text-gray-400 text-sm mt-1">
-                                                                "<span className="font-medium">{query}</span>" {t("surov")}
-                                                            </p>
-                                                        </div>
-                                                    )
-                                                }
-                                            </div>
-                                        )
-                                        }
-                                    </div>
-                                )
-                            }
+                                                        ) : (
+                                                            <div className="p-4 text-center">
+                                                                <svg className="w-12 h-12 mx-auto text-gray-400 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                                </svg>
+                                                                <p className="text-gray-500 font-medium">{t("topilmadi")}</p>
+                                                                <p className="text-gray-400 text-sm mt-1">
+                                                                    "<span className="font-medium">{query}</span>" {t("surov")}
+                                                                </p>
+                                                            </div>
+                                                        )
+                                                    }
+                                                </div>
+                                            )
+                                            }
+                                        </div>
+                                    )
+                                }
+                            </div>
                             <div className="flex gap-10 px-1 items-center max-sm:grid max-sm:grid-cols-3 max-sm:gap-0">
                                 {
                                     isloading ? (
-                                        <Skeleton width="110px" height="25px" borderRadius="3px" />
+                                        <div className="w-[110px] max-md:w-[25px]">
+                                            <Skeleton height="25px" borderRadius="3px" className='max-xxl:w-25' />
+                                        </div>
                                     ) : (
                                         <Link to={'/saralangan'}>
                                             <div className="flex mb-3 gap-2 cursor-pointer">
-                                                <svg width="22" height="22" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M442.9 144C415.6 144 389.9 157.1 373.9 179.2L339.5 226.8C335 233 327.8 236.7 320.1 236.7C312.4 236.7 305.2 233 300.7 226.8L266.3 179.2C250.3 157.1 224.6 144 197.3 144C150.3 144 112.2 182.1 112.2 229.1C112.2 279 144.2 327.5 180.3 371.4C221.4 421.4 271.7 465.4 306.2 491.7C309.4 494.1 314.1 495.9 320.2 495.9C326.3 495.9 331 494.1 334.2 491.7C368.7 465.4 419 421.3 460.1 371.4C496.3 327.5 528.2 279 528.2 229.1C528.2 182.1 490.1 144 443.1 144zM335 151.1C360 116.5 400.2 96 442.9 96C516.4 96 576 155.6 576 229.1C576 297.7 533.1 358 496.9 401.9C452.8 455.5 399.6 502 363.1 529.8C350.8 539.2 335.6 543.9 320 543.9C304.4 543.9 289.2 539.2 276.9 529.8C240.4 502 187.2 455.5 143.1 402C106.9 358.1 64 297.7 64 229.1C64 155.6 123.6 96 197.1 96C239.8 96 280 116.5 305 151.1L320 171.8L335 151.1z" /></svg>
-                                                <h3 className="max-xxl:hidden">{t("saralangan")}</h3>
+                                                <svg className=" dark:fill-white" width="22" height="22" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M442.9 144C415.6 144 389.9 157.1 373.9 179.2L339.5 226.8C335 233 327.8 236.7 320.1 236.7C312.4 236.7 305.2 233 300.7 226.8L266.3 179.2C250.3 157.1 224.6 144 197.3 144C150.3 144 112.2 182.1 112.2 229.1C112.2 279 144.2 327.5 180.3 371.4C221.4 421.4 271.7 465.4 306.2 491.7C309.4 494.1 314.1 495.9 320.2 495.9C326.3 495.9 331 494.1 334.2 491.7C368.7 465.4 419 421.3 460.1 371.4C496.3 327.5 528.2 279 528.2 229.1C528.2 182.1 490.1 144 443.1 144zM335 151.1C360 116.5 400.2 96 442.9 96C516.4 96 576 155.6 576 229.1C576 297.7 533.1 358 496.9 401.9C452.8 455.5 399.6 502 363.1 529.8C350.8 539.2 335.6 543.9 320 543.9C304.4 543.9 289.2 539.2 276.9 529.8C240.4 502 187.2 455.5 143.1 402C106.9 358.1 64 297.7 64 229.1C64 155.6 123.6 96 197.1 96C239.8 96 280 116.5 305 151.1L320 171.8L335 151.1z" /></svg>
+                                                <h3 className="max-xxl:hidden dark:text-white">{t("saralangan")}</h3>
                                             </div>
                                         </Link>
                                     )
                                 }
                                 {
                                     isloading ? (
-                                        <Skeleton width="75px" height="25px" borderRadius="3px" />
+                                        <div className="w-[75px] max-md:w-[25px]">
+                                            <Skeleton height={25} borderRadius={3} />
+                                        </div>
                                     ) : (
                                         <Link to={'/card'}>
                                             <div className="flex gap-2 mb-3 cursor-pointer transition-all duration-500">
-                                                <svg className="transition-all duration-500" data-v-212921f5="" width="22" height="22" viewBox="0 0 24 24" fill="black" xmlns="http://www.w3.org/2000/svg" class="ui-icon  slightly transparent icon-cart">
+                                                <svg className="transition-all fill-black duration-500 dark:fill-white" data-v-212921f5="" width="22" height="22" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" class="ui-icon  slightly transparent icon-cart">
                                                     <path fill-rule="evenodd" clip-rule="evenodd" d="M9 6.5C9 4.88779 10.2402 3.5 12 3.5C13.7598 3.5 15 4.88779 15 6.5V7.5H9V6.5ZM7.5 9V11.5H9V9H15V11.5H16.5V9H18.5V19.75C18.5 20.1642 18.1642 20.5 17.75 20.5H6.25C5.83579 20.5 5.5 20.1642 5.5 19.75V9H7.5ZM7.5 7.5V6.5C7.5 4.11221 9.35984 2 12 2C14.6402 2 16.5 4.11221 16.5 6.5V7.5H19.25H20V8.25V19.75C20 20.9926 18.9926 22 17.75 22H6.25C5.00736 22 4 20.9926 4 19.75V8.25V7.5H4.75H7.5Z"></path>
                                                 </svg>
-                                                <h3 className="max-xxl:hidden">{t("savat")}</h3>
+                                                <h3 className="max-xxl:hidden dark:text-white">{t("savat")}</h3>
                                             </div>
                                         </Link>
                                     )
                                 }
                                 {
                                     isloading ? (
-                                        <Skeleton width="70px" height="25px" borderRadius="3px" />
+                                        <div className="w-[70px] max-md:w-[25px]">
+                                            <Skeleton height="25px" borderRadius="3px" />
+                                        </div>
                                     ) : (
                                         <Link to={'/profil'}><div className="flex gap-2 mb-3 cursor-pointer transition-all duration-500">
-                                            <svg className="transition-all duration-500" width="22" height="22" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M240 192C240 147.8 275.8 112 320 112C364.2 112 400 147.8 400 192C400 236.2 364.2 272 320 272C275.8 272 240 236.2 240 192zM448 192C448 121.3 390.7 64 320 64C249.3 64 192 121.3 192 192C192 262.7 249.3 320 320 320C390.7 320 448 262.7 448 192zM144 544C144 473.3 201.3 416 272 416L368 416C438.7 416 496 473.3 496 544L496 552C496 565.3 506.7 576 520 576C533.3 576 544 565.3 544 552L544 544C544 446.8 465.2 368 368 368L272 368C174.8 368 96 446.8 96 544L96 552C96 565.3 106.7 576 120 576C133.3 576 144 565.3 144 552L144 544z" /></svg>
-                                            <h3 className="max-xxl:hidden">{t("profil")}</h3>
-                                        </div></Link>
+                                            <svg className="transition-all duration-500 dark:fill-white" width="22" height="22" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M240 192C240 147.8 275.8 112 320 112C364.2 112 400 147.8 400 192C400 236.2 364.2 272 320 272C275.8 272 240 236.2 240 192zM448 192C448 121.3 390.7 64 320 64C249.3 64 192 121.3 192 192C192 262.7 249.3 320 320 320C390.7 320 448 262.7 448 192zM144 544C144 473.3 201.3 416 272 416L368 416C438.7 416 496 473.3 496 544L496 552C496 565.3 506.7 576 520 576C533.3 576 544 565.3 544 552L544 544C544 446.8 465.2 368 368 368L272 368C174.8 368 96 446.8 96 544L96 552C96 565.3 106.7 576 120 576C133.3 576 144 565.3 144 552L144 544z" /></svg>
+                                            <h3 className="max-xxl:hidden dark:text-white">{t("profil")}</h3>
+                                        </div>
+                                        </Link>
                                     )
                                 }
                                 <div className="hidden max-sm:block">
                                     {isloading ? (
-                                        <Skeleton width="480" height="50" borderRadius="8px" className="" />
+                                        <div className="w-[100%]">
+                                            <Skeleton height={50} borderRadius={8} />
+                                        </div>
                                     ) : (
                                         <div className="w-[300%]">
                                             <div className="border border-gray-400 w-[100%] rounded-lg mb-3">
@@ -468,15 +497,15 @@ export default function Navbar({ isloading }) {
                 </div>
                 {
                     modals ? (
-                        <div onClick={handleModals} className="px-14 container transition-all duration-700 max-mmd:px-4">
-                            <div className="w-[100%] rounded-2xl container z-50 shadow-2xl max-ll:rounded-lg max-xxl:h-[400px] max-xxl:overflow-y-scroll">
+                        <div onClick={handleModals} className="px-14 max-mmd:px-4">
+                            <div className="w-[100%] rounded-2xl container z-50 dark:bg-[#1E293B] shadow-2xl max-ll:rounded-lg max-xxl:h-[400px] max-xxl:overflow-y-scroll">
                                 <div className="py-5 px-4">
                                     <div className="flex justify-between items-center mb-5">
                                         <div>
-                                            <h1 className="text-2xl text-[#004baddf] max-xxl:text-lg max-ll:text-base max-ll:font-bold">{t("ruyhat")}</h1>
+                                            <h1 className="text-2xl text-[#004baddf] dark:text-white max-xxl:text-lg max-ll:text-base max-ll:font-bold">{t("ruyhat")}</h1>
                                         </div>
                                         <div>
-                                            <div className="bg-[#004baddf] cursor-pointer h-7 w-7 flex justify-center items-center text-center rounded-lg transition-all duration-300 hover:bg-[#004badce] max-xxl:h-5 max-xxl:w-5 max-xxl:rounded-md">
+                                            <div className="bg-[#004baddf] dark:bg-[#374151] cursor-pointer h-7 w-7 flex justify-center items-center text-center rounded-lg transition-all duration-300 hover:bg-[#004badce] max-xxl:h-5 max-xxl:w-5 max-xxl:rounded-md">
                                                 <svg onClick={handleModals} className="w-6 fill-white max-xxl:w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" /></svg>
                                             </div>
                                         </div>
@@ -485,109 +514,109 @@ export default function Navbar({ isloading }) {
                                         <div>
                                             <Link to={'/smartfons'}>
                                                 <div className="flex gap-2 items-center mb-1 cursor-pointer">
-                                                    <svg className="fill-blue-500 w-7 max-ms:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M144 128C144 92.7 172.7 64 208 64L432 64C467.3 64 496 92.7 496 128L496 512C496 547.3 467.3 576 432 576L208 576C172.7 576 144 547.3 144 512L144 128zM208 128L208 432L432 432L432 128L208 128zM320 536C337.7 536 352 521.7 352 504C352 486.3 337.7 472 320 472C302.3 472 288 486.3 288 504C288 521.7 302.3 536 320 536z" /></svg>
-                                                    <h1 className="text-2xl max-ms:text-lg text-blue-500">{t("telefon")}</h1>
+                                                    <svg className="fill-blue-500 w-7 max-ms:w-5 dark:fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M144 128C144 92.7 172.7 64 208 64L432 64C467.3 64 496 92.7 496 128L496 512C496 547.3 467.3 576 432 576L208 576C172.7 576 144 547.3 144 512L144 128zM208 128L208 432L432 432L432 128L208 128zM320 536C337.7 536 352 521.7 352 504C352 486.3 337.7 472 320 472C302.3 472 288 486.3 288 504C288 521.7 302.3 536 320 536z" /></svg>
+                                                    <h1 className="text-2xl max-ms:text-lg text-blue-500 dark:text-white">{t("telefon")}</h1>
                                                 </div>
                                             </Link>
                                             <ul>
-                                                <li className="cursor-pointer mb-[1px]"><Link to={'/poco'}>{t("poco")}</Link></li>
-                                                <li className="cursor-pointer mb-[1px]"><Link to={'/tecno-spark'}>{t("tecno")}</Link></li>
-                                                <li className="cursor-pointer mb-[1px]"><Link to={'/samsung'}>{t("samsung")}</Link></li>
-                                                <li className="cursor-pointer mb-[1px]"><Link to={'/redmi'}>{t("redmi")}</Link></li>
-                                                <li className="cursor-pointer mb-[1px]"><Link to={'/infinx'}>{t("infinx")}</Link></li>
-                                                <li className="cursor-pointer mb-[1px]"><Link to={'/realmi'}>{t("realmi")}</Link></li>
-                                                <li className="cursor-pointer mb-[1px]"><Link to={'/iphone'}>{t("iphone")}</Link></li>
+                                                <li className="cursor-pointer mb-[1px] dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/poco'}>{t("poco")}</Link></li>
+                                                <li className="cursor-pointer mb-[1px] dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/tecno-spark'}>{t("tecno")}</Link></li>
+                                                <li className="cursor-pointer mb-[1px] dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/samsung'}>{t("samsung")}</Link></li>
+                                                <li className="cursor-pointer mb-[1px] dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/redmi'}>{t("redmi")}</Link></li>
+                                                <li className="cursor-pointer mb-[1px] dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/infinx'}>{t("infinx")}</Link></li>
+                                                <li className="cursor-pointer mb-[1px] dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/realmi'}>{t("realmi")}</Link></li>
+                                                <li className="cursor-pointer mb-[1px] dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/iphone'}>{t("iphone")}</Link></li>
                                             </ul>
                                         </div>
                                         <div className="">
                                             <Link to={'/smart-watchs'}>
                                                 <div className="flex gap-2 items-center mb-1 cursor-pointer">
-                                                    <svg className="fill-blue-500 w-7 max-ms:w-5" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M9 5a.5.5 0 0 0-1 0v3H6a.5.5 0 0 0 0 1h2.5a.5.5 0 0 0 .5-.5z"></path><path d="M4 1.667v.383A2.5 2.5 0 0 0 2 4.5v7a2.5 2.5 0 0 0 2 2.45v.383C4 15.253 4.746 16 5.667 16h4.666c.92 0 1.667-.746 1.667-1.667v-.383a2.5 2.5 0 0 0 2-2.45V8h.5a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 0-.5-.5H14v-.5a2.5 2.5 0 0 0-2-2.45v-.383C12 .747 11.254 0 10.333 0H5.667C4.747 0 4 .746 4 1.667M4.5 3h7A1.5 1.5 0 0 1 13 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 11.5v-7A1.5 1.5 0 0 1 4.5 3"></path></svg>
-                                                    <h1 className="text-2xl max-ms:text-lg text-blue-500">{t("soatlar")}</h1>
+                                                    <svg className="fill-blue-500 w-7 max-ms:w-5 dark:fill-white" stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg"><path d="M9 5a.5.5 0 0 0-1 0v3H6a.5.5 0 0 0 0 1h2.5a.5.5 0 0 0 .5-.5z"></path><path d="M4 1.667v.383A2.5 2.5 0 0 0 2 4.5v7a2.5 2.5 0 0 0 2 2.45v.383C4 15.253 4.746 16 5.667 16h4.666c.92 0 1.667-.746 1.667-1.667v-.383a2.5 2.5 0 0 0 2-2.45V8h.5a.5.5 0 0 0 .5-.5v-2a.5.5 0 0 0-.5-.5H14v-.5a2.5 2.5 0 0 0-2-2.45v-.383C12 .747 11.254 0 10.333 0H5.667C4.747 0 4 .746 4 1.667M4.5 3h7A1.5 1.5 0 0 1 13 4.5v7a1.5 1.5 0 0 1-1.5 1.5h-7A1.5 1.5 0 0 1 3 11.5v-7A1.5 1.5 0 0 1 4.5 3"></path></svg>
+                                                    <h1 className="text-2xl max-ms:text-lg text-blue-500 dark:text-white">{t("soatlar")}</h1>
                                                 </div>
                                             </Link>
                                             <div className="flex  items-center mb-1 cursor-pointer">
                                                 <ul>
-                                                    <li className="cursor-pointer mb-[1px]"><Link to={'/children-watch'}>{t("bollar")}</Link></li>
-                                                    <li className="cursor-pointer mb-[1px]"><Link to={'/tasmli-watchs'}>{t("tasmali")}</Link></li>
+                                                    <li className="cursor-pointer mb-[1px] dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/children-watch'}>{t("bollar")}</Link></li>
+                                                    <li className="cursor-pointer mb-[1px] dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/tasmli-watchs'}>{t("tasmali")}</Link></li>
                                                 </ul>
                                             </div>
                                         </div>
                                         <div className="">
                                             <Link to={'/kompyuters'}>
                                                 <div className="flex gap-2 items-center mb-1 cursor-pointer">
-                                                    <svg className="fill-blue-500 w-7 max-ms:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M380.8 96C372.7 110.1 368 126.5 368 144L368 160L96 160L96 384L368 384L368 448L96 448C60.7 448 32 419.3 32 384L32 160C32 124.7 60.7 96 96 96L380.8 96zM368 496C368 513.5 372.7 529.9 380.8 544L152 544C138.7 544 128 533.3 128 520C128 506.7 138.7 496 152 496L368 496zM464 96L560 96C586.5 96 608 117.5 608 144L608 496C608 522.5 586.5 544 560 544L464 544C437.5 544 416 522.5 416 496L416 144C416 117.5 437.5 96 464 96zM488 160C474.7 160 464 170.7 464 184C464 197.3 474.7 208 488 208L536 208C549.3 208 560 197.3 560 184C560 170.7 549.3 160 536 160L488 160zM488 256C474.7 256 464 266.7 464 280C464 293.3 474.7 304 488 304L536 304C549.3 304 560 293.3 560 280C560 266.7 549.3 256 536 256L488 256zM544 400C544 382.3 529.7 368 512 368C494.3 368 480 382.3 480 400C480 417.7 494.3 432 512 432C529.7 432 544 417.7 544 400z" /></svg>
-                                                    <h1 className="text-2xl max-ms:text-lg text-blue-500">{t("kompyuterlar")}</h1>
+                                                    <svg className="fill-blue-500 w-7 max-ms:w-5 dark:fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M380.8 96C372.7 110.1 368 126.5 368 144L368 160L96 160L96 384L368 384L368 448L96 448C60.7 448 32 419.3 32 384L32 160C32 124.7 60.7 96 96 96L380.8 96zM368 496C368 513.5 372.7 529.9 380.8 544L152 544C138.7 544 128 533.3 128 520C128 506.7 138.7 496 152 496L368 496zM464 96L560 96C586.5 96 608 117.5 608 144L608 496C608 522.5 586.5 544 560 544L464 544C437.5 544 416 522.5 416 496L416 144C416 117.5 437.5 96 464 96zM488 160C474.7 160 464 170.7 464 184C464 197.3 474.7 208 488 208L536 208C549.3 208 560 197.3 560 184C560 170.7 549.3 160 536 160L488 160zM488 256C474.7 256 464 266.7 464 280C464 293.3 474.7 304 488 304L536 304C549.3 304 560 293.3 560 280C560 266.7 549.3 256 536 256L488 256zM544 400C544 382.3 529.7 368 512 368C494.3 368 480 382.3 480 400C480 417.7 494.3 432 512 432C529.7 432 544 417.7 544 400z" /></svg>
+                                                    <h1 className="text-2xl max-ms:text-lg text-blue-500 dark:text-white">{t("kompyuterlar")}</h1>
                                                 </div>
                                             </Link>
                                             <div>
                                                 <ul>
-                                                    <li className="cursor-pointer mb-1"><Link to={'/acer'}>{t("acer")}</Link></li>
-                                                    <li className="cursor-pointer mb-1"><Link to={'/lenovo'}>{t("lenovo")}</Link></li>
-                                                    <li className="cursor-pointer mb-1"><Link to={'/asus'}>{t("asus")}</Link></li>
-                                                    <li className="cursor-pointer mb-1"><Link to={'/hp'}>{t("hp")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/acer'}>{t("acer")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/lenovo'}>{t("lenovo")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/asus'}>{t("asus")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/hp'}>{t("hp")}</Link></li>
                                                 </ul>
                                             </div>
                                         </div>
                                         <div className="">
                                             <Link to={'/noutbooks'}>
                                                 <div className="flex gap-2 items-center mb-1 cursor-pointer">
-                                                    <svg className="fill-blue-500 w-7 max-ms:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M128 96C92.7 96 64 124.7 64 160L64 400L128 400L128 160L512 160L512 400L576 400L576 160C576 124.7 547.3 96 512 96L128 96zM19.2 448C8.6 448 0 456.6 0 467.2C0 509.6 34.4 544 76.8 544L563.2 544C605.6 544 640 509.6 640 467.2C640 456.6 631.4 448 620.8 448L19.2 448z" /></svg>
-                                                    <h1 className="text-2xl max-ms:text-lg text-blue-500">{t("noutbook")}</h1>
+                                                    <svg className="fill-blue-500 w-7 max-ms:w-5 dark:fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M128 96C92.7 96 64 124.7 64 160L64 400L128 400L128 160L512 160L512 400L576 400L576 160C576 124.7 547.3 96 512 96L128 96zM19.2 448C8.6 448 0 456.6 0 467.2C0 509.6 34.4 544 76.8 544L563.2 544C605.6 544 640 509.6 640 467.2C640 456.6 631.4 448 620.8 448L19.2 448z" /></svg>
+                                                    <h1 className="text-2xl max-ms:text-lg text-blue-500 dark:text-white">{t("noutbook")}</h1>
                                                 </div>
                                             </Link>
                                             <div>
                                                 <ul>
-                                                    <li className="cursor-pointer mb-1"><Link to={'/acer'}>{t("acer")}</Link></li>
-                                                    <li className="cursor-pointer mb-1"><Link to={'/lenovo'}>{t("lenovo")}</Link></li>
-                                                    <li className="cursor-pointer mb-1"><Link to={'/asus'}>{t("asus")}</Link></li>
-                                                    <li className="cursor-pointer mb-1"><Link to={'/macbook'}>{t("macbook")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/acer'}>{t("acer")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/lenovo'}>{t("lenovo")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/asus'}>{t("asus")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/macbook'}>{t("macbook")}</Link></li>
                                                 </ul>
                                             </div>
                                         </div>
                                         <div className="">
                                             <Link to={'/televezors'}>
                                                 <div className="flex gap-2 items-center mb-1 cursor-pointer">
-                                                    <svg className="fill-blue-500 w-7 max-ms:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M96 160L96 400L544 400L544 160L96 160zM32 160C32 124.7 60.7 96 96 96L544 96C579.3 96 608 124.7 608 160L608 400C608 435.3 579.3 464 544 464L96 464C60.7 464 32 435.3 32 400L32 160zM192 512L448 512C465.7 512 480 526.3 480 544C480 561.7 465.7 576 448 576L192 576C174.3 576 160 561.7 160 544C160 526.3 174.3 512 192 512z" /></svg>
-                                                    <h1 className="text-2xl max-ms:text-lg text-blue-500">{t("televizorlar")}</h1>
+                                                    <svg className="fill-blue-500 w-7 max-ms:w-5 dark:fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M96 160L96 400L544 400L544 160L96 160zM32 160C32 124.7 60.7 96 96 96L544 96C579.3 96 608 124.7 608 160L608 400C608 435.3 579.3 464 544 464L96 464C60.7 464 32 435.3 32 400L32 160zM192 512L448 512C465.7 512 480 526.3 480 544C480 561.7 465.7 576 448 576L192 576C174.3 576 160 561.7 160 544C160 526.3 174.3 512 192 512z" /></svg>
+                                                    <h1 className="text-2xl max-ms:text-lg text-blue-500 dark:text-white">{t("televizorlar")}</h1>
                                                 </div>
                                             </Link>
                                             <div>
                                                 <ul>
-                                                    <li className="cursor-pointer mb-1">{t("tv")}</li>
-                                                    <li className="cursor-pointer mb-1">{t("pulut")}</li>
-                                                    <li className="cursor-pointer mb-1">{t("antine")}</li>
-                                                    <li className="cursor-pointer mb-1">{t("tunir")}</li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300">{t("tv")}</li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300">{t("pulut")}</li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300">{t("antine")}</li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300">{t("tunir")}</li>
                                                 </ul>
                                             </div>
                                         </div>
                                         <div className="">
                                             <Link to={'/plashets'}>
                                                 <div className="flex gap-2 items-center mb-1 cursor-pointer">
-                                                    <svg className="fill-blue-500 w-7 max-ms:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M144 128C144 92.7 172.7 64 208 64L432 64C467.3 64 496 92.7 496 128L496 512C496 547.3 467.3 576 432 576L208 576C172.7 576 144 547.3 144 512L144 128zM256 504C256 517.3 266.7 528 280 528L360 528C373.3 528 384 517.3 384 504C384 490.7 373.3 480 360 480L280 480C266.7 480 256 490.7 256 504zM432 128L208 128L208 432L432 432L432 128z" /></svg>
-                                                    <h1 className="text-2xl max-ms:text-lg text-blue-500">{t("planshetlar")}</h1>
+                                                    <svg className="fill-blue-500 w-7 max-ms:w-5 dark:fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M144 128C144 92.7 172.7 64 208 64L432 64C467.3 64 496 92.7 496 128L496 512C496 547.3 467.3 576 432 576L208 576C172.7 576 144 547.3 144 512L144 128zM256 504C256 517.3 266.7 528 280 528L360 528C373.3 528 384 517.3 384 504C384 490.7 373.3 480 360 480L280 480C266.7 480 256 490.7 256 504zM432 128L208 128L208 432L432 432L432 128z" /></svg>
+                                                    <h1 className="text-2xl max-ms:text-lg text-blue-500 dark:text-white">{t("planshetlar")}</h1>
                                                 </div>
                                             </Link>
                                             <div>
-                                                <ul>
-                                                    <li className="cursor-pointer mb-1">{t("ipad")}</li>
-                                                    <li className="cursor-pointer mb-1">{t("ekitob")}</li>
-                                                    <li className="cursor-pointer mb-1">{t("telebollar")}</li>
+                                                <ul><Link to={''}></Link>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/ipad'}>{t("ipad")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/elektron-kitob'}>{t("ekitob")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/bollar-uchun-planshetlar'}>{t("telebollar")}</Link></li>
                                                 </ul>
                                             </div>
                                         </div>
                                         <div className="">
                                             <Link to={'/maishiy-texnika'}>
                                                 <div className="flex gap-2 items-center mb-1 cursor-pointer">
-                                                    <svg className="fill-blue-500 w-7 max-ms:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M336 70.1C326.9 61.9 313.1 61.9 304 70.1L72 278.1C62.1 286.9 61.3 302.1 70.2 312C79.1 321.9 94.2 322.7 104.1 313.8L112.1 306.6L112.1 511.9C112.1 547.2 140.8 575.9 176.1 575.9L464.1 575.9C499.4 575.9 528.1 547.2 528.1 511.9L528.1 306.6L536.1 313.8C546 322.6 561.1 321.8 570 312C578.9 302.2 578 287 568.2 278.1L528.2 242.2L528.2 152C528.2 138.7 517.5 128 504.2 128C490.9 128 480.2 138.7 480.2 152L480.2 199.2L336.2 70.1zM480 263.7L480 512C480 520.8 472.8 528 464 528L357.9 528L320 467.8L399.7 404.5C407.9 398 407.7 385.4 399.3 379.2L284.2 293C269.3 281.9 250.6 300.8 261.9 315.5L320 391.6L235.2 458.9C228.8 464 227.3 473.1 231.6 480L261.9 528.1L176 528.1C167.2 528.1 160 520.9 160 512.1L160 263.7L320 120.2L480 263.7z" /></svg>
-                                                    <h1 className="text-2xl max-ms:text-base text-blue-500">{t("texnikamaishiy")}</h1>
+                                                    <svg className="fill-blue-500 w-7 max-ms:w-5 dark:fill-white" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M336 70.1C326.9 61.9 313.1 61.9 304 70.1L72 278.1C62.1 286.9 61.3 302.1 70.2 312C79.1 321.9 94.2 322.7 104.1 313.8L112.1 306.6L112.1 511.9C112.1 547.2 140.8 575.9 176.1 575.9L464.1 575.9C499.4 575.9 528.1 547.2 528.1 511.9L528.1 306.6L536.1 313.8C546 322.6 561.1 321.8 570 312C578.9 302.2 578 287 568.2 278.1L528.2 242.2L528.2 152C528.2 138.7 517.5 128 504.2 128C490.9 128 480.2 138.7 480.2 152L480.2 199.2L336.2 70.1zM480 263.7L480 512C480 520.8 472.8 528 464 528L357.9 528L320 467.8L399.7 404.5C407.9 398 407.7 385.4 399.3 379.2L284.2 293C269.3 281.9 250.6 300.8 261.9 315.5L320 391.6L235.2 458.9C228.8 464 227.3 473.1 231.6 480L261.9 528.1L176 528.1C167.2 528.1 160 520.9 160 512.1L160 263.7L320 120.2L480 263.7z" /></svg>
+                                                    <h1 className="text-2xl max-ms:text-base text-blue-500 dark:text-white">{t("texnikamaishiy")}</h1>
                                                 </div>
                                             </Link>
                                             <div>
                                                 <ul>
-                                                    <li className="cursor-pointer mb-1">{t("muzlatkich")}</li>
-                                                    <li className="cursor-pointer mb-1">{t("pechlar")}</li>
-                                                    <li className="cursor-pointer mb-1">{t("koniddonir")}</li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300">{t("muzlatkich")}</li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300">{t("pechlar")}</li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300">{t("koniddonir")}</li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -622,14 +651,14 @@ export default function Navbar({ isloading }) {
                     </div>
                 )
             }
-            <main className={isloading ? "mt-0" : "mt-[80px]"}>
-                <Outlet />
+            <main className={`${isloading ? "mt-0" : "mt-[80px]"}`}>
+                <Outlet/>
             </main>
             {
                 isloading ? (
                     <Skeleton width="100%" height="200px" className="!absolute left-0" />
                 ) : (
-                    <div className="w-[100%] absolute left-0 bg-[#254c87]">
+                    <div className="w-[100%] absolute left-0 bg-[#254c87] dark:bg-[#172554]">
                         <div className="container py-10 px-10 grid grid-cols-1 sm:grid-cols-2 xm:grid-cols-1 lg:grid-cols-4 gap-4">
                             <div>
                                 <img className="h-20 mb-4 cursor-pointer" src="/logoma.png" alt="" />

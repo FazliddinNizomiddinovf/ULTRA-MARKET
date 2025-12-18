@@ -41,8 +41,8 @@ export default function Bizhaqimizda({ isloading }) {
                         </div>
                     ) : (
                         <div data-aos="zoom-in" className='flex mb-10 justify-center gap-3 items-center text-center'>
-                            <h1 className='text-[40px] font-semibold'>{t("bizning")}</h1>
-                            <h1 className='text-[40px] text-[#025BC1] font-semibold'>{t("jamoa")}</h1>
+                            <h1 className='text-[40px] font-semibold dark:text-white'>{t("bizning")}</h1>
+                            <h1 className='text-[40px] text-[#025BC1] font-semibold dark:text-[#025bc1e3]'>{t("jamoa")}</h1>
                         </div>
                     )
                 }
@@ -66,8 +66,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full grayscale group-hover:grayscale-0 object-cover rounded-lg' src="/zafaraka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>{t("zafaruralov")}</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>{t("zafarakaningishjoyi")}</p>
+                                        <h1 className='mb-3 text-[20px] font-medium dark:text-white'>{t("zafaruralov")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full dark:text-gray-300'>{t("zafarakaningishjoyi")}</p>
                                     </span>
                                 </div>
                             </div>
@@ -77,8 +77,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/abdufattoxaka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>{t("abdufattoxjurayev")}</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>{t("abdufattoxakakingishkoyi")}</p>
+                                        <h1 className='mb-3 text-[20px] font-medium dark:text-white'>{t("abdufattoxjurayev")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full dark:text-gray-300'>{t("abdufattoxakakingishkoyi")}</p>
                                     </span>
                                 </div>
                             </div>
@@ -88,8 +88,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/javohiraka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>{t("javohiryusopov")}</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>{t("javohirakaningishjoyi")}</p>
+                                        <h1 className='mb-3 text-[20px] font-medium dark:text-white'>{t("javohiryusopov")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full dark:text-gray-300'>{t("javohirakaningishjoyi")}</p>
                                     </span>
                                 </div>
                             </div>
@@ -99,8 +99,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/bekmuhammadaka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>{t("bekmuhammadmamadiyev")}</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>{t("bekmuhammaishjoyi")}.</p>
+                                        <h1 className='mb-3 text-[20px] font-medium dark:text-white'>{t("bekmuhammadmamadiyev")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full dark:text-gray-300'>{t("bekmuhammaishjoyi")}.</p>
                                     </span>
                                 </div>
                             </div>
@@ -110,8 +110,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full h-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/asliddinaka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>{t("asliddinuzmonov")}</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>{t("asliddinishjoyi")}</p>
+                                        <h1 className='mb-3 text-[20px] font-medium dark:text-white'>{t("asliddinuzmonov")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full dark:text-gray-300'>{t("asliddinishjoyi")}</p>
                                     </span>
                                 </div>
                             </div>
@@ -121,8 +121,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/hilolaopa.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>{t("hilolashoimova")}</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium max-xc:w-full'>{t("hilalaishjoyi")}</p>
+                                        <h1 className='mb-3 text-[20px] font-medium dark:text-white'>{t("hilolashoimova")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium max-xc:w-full dark:text-gray-300'>{t("hilalaishjoyi")}</p>
                                     </span>
                                 </div>
                             </div>
@@ -132,8 +132,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full h-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/shamsiddinaka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>{t("shamsiddinruziboyev")}</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>{t("shamsiddinishjoyi")}</p>
+                                        <h1 className='mb-3 text-[20px] font-medium dark:text-white'>{t("shamsiddinruziboyev")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full dark:text-gray-300'>{t("shamsiddinishjoyi")}</p>
                                     </span>
                                 </div>
                             </div>
@@ -143,8 +143,8 @@ export default function Bizhaqimizda({ isloading }) {
                                         <img className='w-full h-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/shamsiddinaka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
-                                        <h1 className='mb-3 text-[20px] font-medium'>{t("fazliddin")}</h1>
-                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full'>{t("fazliddinishjoyi")}</p>
+                                        <h1 className='mb-3 text-[20px] font-medium dark:text-white'>{t("fazliddin")}</h1>
+                                        <p className='line-clamp-5 w-[360px] text-[15px] font-medium  max-xc:w-full dark:text-gray-300'>{t("fazliddinishjoyi")}</p>
                                     </span>
                                 </div>
                             </div>
@@ -159,7 +159,7 @@ export default function Bizhaqimizda({ isloading }) {
                     </div>
                 ) : (
                     <div data-aos="fade-right" className='mb-10'>
-                        <h1 className='text-[35px] font-semibold text-center'>{t("hamkorlarimiz")}</h1>
+                        <h1 className='text-[35px] font-semibold text-center dark:text-white'>{t("hamkorlarimiz")}</h1>
                     </div>
                 )
             }
@@ -168,29 +168,29 @@ export default function Bizhaqimizda({ isloading }) {
                     isloading ? (
                         <Skeleton className='mb-5' borderRadius={8} width={'100%'} height={120} />
                     ) : (
-                        <Marquee pauseOnHover={true} gradient={true} speed={50} gradientColor='white' gradientWidth={'120px'} className="flex mb-5 !gap-10 overflow-hidden">
+                        <Marquee pauseOnHover={true} gradient={true} speed={50} gradientColor='white' gradientWidth={'120px'} className="flex mb-5 !gap-10 overflow-hidden dark:shadow-[#09081B]">
                             <div className='flex gap-10'>
-                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 dark:bg-[#94A3B8] flex justify-center items-center text-center rounded-lg'>
                                     <a href="https://iqtidoracademy.uz/">
                                         <img className='py-5 px-12 object-cover' src="/iqtidor.svg" alt="" />
                                     </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 dark:bg-[#94A3B8] flex justify-center items-center text-center rounded-lg'>
                                     <a href="https://uic.group/">
                                         <img className='py-5 px-12 object-cover' src="/uic.svg" alt="" />
                                     </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 dark:bg-[#94A3B8] flex justify-center items-center text-center rounded-lg'>
                                     <a href="https://asakabank.uz/ru">
                                         <img className='py-5 px-12 object-cover' src="/asaka.svg" alt="" />
                                     </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 dark:bg-[#94A3B8] flex justify-center items-center text-center rounded-lg'>
                                     <a href="https://it-park.uz/">
                                         <img className='py-5 px-12 object-cover' src="/itpark.svg" alt="" />
                                     </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-28 border-gray-500   justify-center items-center text-center rounded-lg'>
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 dark:bg-[#94A3B8]  justify-center items-center text-center rounded-lg'>
                                     <a href="https://imkon.uz/">
                                         <img className='py-8 px-12 object-cover' src="/imkon.svg" alt="" />
                                     </a>
@@ -205,27 +205,27 @@ export default function Bizhaqimizda({ isloading }) {
                     ) : (
                         <Marquee direction="right" pauseOnHover={true} gradient={true} speed={50} gradientColor='white' gradientWidth={'120px'} className="flex !gap-10 overflow-hidden">
                             <div className='flex gap-10'>
-                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex dark:bg-[#94A3B8] justify-center items-center text-center rounded-lg'>
                                     <a href="https://iqtidoracademy.uz/">
                                         <img className='py-5 px-12 object-cover' src="/iqtidor.svg" alt="" />
                                     </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex dark:bg-[#94A3B8] justify-center items-center text-center rounded-lg'>
                                     <a href="https://uic.group/">
                                         <img className='py-5 px-12 object-cover' src="/uic.svg" alt="" />
                                     </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex dark:bg-[#94A3B8] justify-center items-center text-center rounded-lg'>
                                     <a href="https://asakabank.uz/ru">
                                         <img className='py-5 px-12 object-cover' src="/asaka.svg" alt="" />
                                     </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex justify-center items-center text-center rounded-lg'>
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 flex dark:bg-[#94A3B8] justify-center items-center text-center rounded-lg'>
                                     <a href="https://it-park.uz/">
                                         <img className='py-5 px-12 object-cover' src="/itpark.svg" alt="" />
                                     </a>
                                 </div>
-                                <div className='border cursor-pointer w-full h-28 border-gray-500   justify-center items-center text-center rounded-lg'>
+                                <div className='border cursor-pointer w-full h-28 border-gray-500 dark:bg-[#94A3B8] justify-center items-center text-center rounded-lg'>
                                     <a href="https://imkon.uz/">
                                         <img className='py-8 px-12 object-cover' src="/imkon.svg" alt="" />
                                     </a>

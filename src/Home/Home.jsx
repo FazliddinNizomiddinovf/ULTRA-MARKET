@@ -47,13 +47,13 @@ export default function Home({ isloading }) {
         {
             type: 'content',
             content: (
-                <div className='w-full  max-lxx:h-[300px] h-[400px] bg-gray-100 max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
+                <div className='w-full  max-lxx:h-[300px] h-[400px] bg-gray-100 dark:bg-[#0e1a47] max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className='px-5 flex gap-3 justify-center h-[100%] items-center'>
                         <img className='h-[198px] max-xs:hidden object-cover cursor-pointer max-lxx:h-[80px] max-md:hidden' src="/marketing.png" alt="Ultra Market" />
                         <div className='max-md:text-center'>
-                            <h1 className='text-3xl font-semibold mb-3 text-[#004aad] max-xs:text-lg max-xs:text-center max-lxx:text-lg'>{t("ultra")}</h1>
-                            <p className='font-normal mb-3 text-[#004aad max-xs:text-center text-sm'>{t("uyinchoqlar")}</p>
-                            <NavLink to='/mahsulotlar'><button className='px-4 py-3 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("kurish")}</button></NavLink>
+                            <h1 className='text-3xl font-semibold mb-3 text-[#004aad] dark:text-[#2663EB]  max-xs:text-lg max-xs:text-center max-lxx:text-lg'>{t("ultra")}</h1>
+                            <p className='font-normal mb-3 dark:text-white max-xs:text-center text-sm'>{t("uyinchoqlar")}</p>
+                            <NavLink to='/mahsulotlar'><button className='px-4 py-3 dark:bg-[#2663EB]  max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("kurish")}</button></NavLink>
                         </div>
                     </div>
                 </div>
@@ -62,13 +62,13 @@ export default function Home({ isloading }) {
         {
             type: 'content',
             content: (
-                <div className='w-full  max-lxx:h-[300px] h-[400px] bg-gray-100 max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
+                <div className='w-full  max-lxx:h-[300px] h-[400px] bg-gray-100 dark:bg-[#11215b] max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className='px-5 flex justify-center gap-10 h-[100%] items-center'>
                         <img className='h-[350px] translate-y-14 max-xs:hidden object-cover cursor-pointer max-lxx:h-[80px] max-md:hidden' src="/mahsulotyarat.png" alt="Ultra Market" />
                         <div className='max-md:text-center'>
-                            <h1 className='text-3xl font-semibold mb-3 text-[#004aad] max-xs:text-lg max-xs:text-center max-lxx:text-lg'>{t("mahsulotyaratingsoting")}</h1>
-                            <p className='font-normal mb-3 text-[#004aad max-xs:text-center text-sm'>{t("mahsulotlarsoting")}</p>
-                            <NavLink to='/products-add'><button className='px-4 py-3 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("mahsulotyaratish")}</button></NavLink>
+                            <h1 className='text-3xl font-semibold mb-3 text-[#004aad] dark:text-[#006efffa] max-xs:text-lg max-xs:text-center max-lxx:text-lg'>{t("mahsulotyaratingsoting")}</h1>
+                            <p className='font-normal mb-3 dark:text-white text-[#004aad max-xs:text-center text-sm'>{t("mahsulotlarsoting")}</p>
+                            <NavLink to='/products-add'><button className='px-4 dark:bg-[#2663EB] py-3 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("mahsulotyaratish")}</button></NavLink>
                         </div>
                     </div>
                 </div>
@@ -77,11 +77,11 @@ export default function Home({ isloading }) {
         {
             type: 'content',
             content: (
-                <div className='w-full max-lxx:h-[300px] h-[400px] bg-gray-200 overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
+                <div className='w-full max-lxx:h-[300px] h-[400px] bg-gray-200 dark:bg-[#0e1a47] overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className='py-10 px-5 flex  gap-3 justify-between items-center max-lxx:py-20'>
                         <div className='-translate-y-16 max-lxx:translate-y-0 max-md:text-center'>
-                            <h1 className='text-4xl text-[#004aad] font-semibold mb-5 max-lxx:text-lg'>{t("salqin")}</h1>
-                            <NavLink to='/mahsulotlar'><button className='px-4 py-3 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("kurish")}</button></NavLink>
+                            <h1 className='text-4xl text-[#004aad] dark:text-white font-semibold mb-5 max-lxx:text-lg'>{t("salqin")}</h1>
+                            <NavLink to='/mahsulotlar'><button className='px-4 py-3 dark:bg-[#2663EB] max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("kurish")}</button></NavLink>
                         </div>
                         <img className='w-[450px] max-xs:hidden max-lxx:w-[200px] max-md:hidden' src="/konditsioner.png" alt="Konditsioner" />
                     </div>
@@ -91,13 +91,13 @@ export default function Home({ isloading }) {
         {
             type: 'content',
             content: (
-                <div className='w-full max-lxx:h-[300px] h-[400px] bg-[#EFEFEF] overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
+                <div className='w-full max-lxx:h-[300px] h-[400px] bg-[#EFEFEF] dark:bg-[#11215b] overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className='py-10 px-5 flex gap-3 justify-between items-center'>
                         <div className='-translate-y-16 max-lxx:translate-y-0 max-md:text-center'>
-                            <h1 className='text-4xl text-[#004aad] font-semibold mb-5 max-lxx:text-lg'>{t("smartsoatlar")}</h1>
-                            <NavLink to='/mahsulotlar'><button className='px-4 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("kurish")}</button></NavLink>
+                            <h1 className='text-4xl dark:text-white text-[#004aad] font-semibold mb-5 max-lxx:text-lg'>{t("smartsoatlar")}</h1>
+                            <NavLink to='/mahsulotlar'><button className='px-4 max-lxx:px-2 dark:bg-[#2663EB] max-lxx:py-2 max-lxx:text-base py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("kurish")}</button></NavLink>
                         </div>
-                        <img className='w-[350px] max-xs:hidden max-lxx:w-[200px] max-md:hidden -translate-y-11 max-lxx:translate-y-0' src="/nine.jpg" alt="" />
+                        <img className='w-[350px] max-xs:hidden dark:bg-[#11215b] max-lxx:w-[200px] max-md:hidden -translate-y-11 max-lxx:translate-y-0' src="/nines.png" alt="" />
                     </div>
                 </div>
             )
@@ -105,13 +105,13 @@ export default function Home({ isloading }) {
         {
             type: 'content',
             content: (
-                <div className='w-full max-lxx:h-[300px] h-[400px] bg-[#FCFCFC] overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
+                <div className='w-full max-lxx:h-[300px] h-[400px] bg-[#FCFCFC] dark:bg-[#11215b] overflow-hidden max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                     <div className=' px-5 flex gap-3 justify-between items-center'>
                         <div className='-translate-y-28 max-lxx:translate-y-0 max-md:text-center'>
-                            <h1 className='text-4xl text-[#004aad] font-semibold mb-5 max-lxx:text-lg'>{t("arzonquloqchinlar")}</h1>
-                            <NavLink to='/mahsulotlar'><button className='px-4 max-lxx:px-2 max-lxx:py-2 max-lxx:text-baseu py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("kurish")}</button></NavLink>
+                            <h1 className='text-4xl dark:text-white text-[#004aad] font-semibold mb-5 max-lxx:text-lg'>{t("arzonquloqchinlar")}</h1>
+                            <NavLink to='/mahsulotlar'><button className='px-4 dark:bg-[#2663EB] max-lxx:px-2 max-lxx:py-2 max-lxx:text-baseu py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("kurish")}</button></NavLink>
                         </div>
-                        <img className='w-[450px] max-xs:hidden max-lxx:w-[200px] max-lxx:translate-y-0 max-md:hidden' src="/quloqchinp.jpg" alt="Konditsioner" />
+                        <img className='w-[450px] max-xs:hidde max-lxx:w-[200px] max-lxx:translate-y-0 max-md:hidden' src="/quloqchinwe.png" alt="Konditsioner" />
                     </div>
                 </div>
             )
@@ -123,7 +123,7 @@ export default function Home({ isloading }) {
                     <div className='py-10 px-5 flex gap-3 justify-between items-center max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                         <div className='max-md:text-center'>
                             <h1 className='text-4xl text-white font-semibold mb-5 max-lxx:text-lg'>{t("kitoblar")}</h1>
-                            <NavLink to='/mahsulotlar'><button className='px-4 py-3 rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("kurish")}</button></NavLink>
+                            <NavLink to='/mahsulotlar'><button className='px-4 py-3 dark:bg-[#2663EB] rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("kurish")}</button></NavLink>
                         </div>
                         <img className='w-[250px] max-xs:hidden max-lxx:w-[100px] max-md:hidden' src="/kafan.jpg" alt="Konditsioner" />
                     </div>
@@ -216,8 +216,8 @@ export default function Home({ isloading }) {
                         <div className='cursor-pointer'>
                             <Link to={'/smart-watchlar'}>
                                 <span className='flex items-center'>
-                                    <h1 className='text-2xl font-semibold'>{t("soatlarsmart")}</h1>
-                                    <svg className='w-6' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                    <h1 className='text-2xl font-semibold dark:text-white'>{t("soatlarsmart")}</h1>
+                                    <svg className='w-6 dark:fill-white' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                                         <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
                                     </svg>
                                 </span>
@@ -234,7 +234,7 @@ export default function Home({ isloading }) {
                         ))
                     ) : (
                         apis.map((item, index) => (
-                            <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                            <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] dark:border-[#31303D] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                 <div className="overflow-hidden cursor-pointer relative">
                                     <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                     <div
@@ -248,7 +248,7 @@ export default function Home({ isloading }) {
                                 </div>
 
                                 <div className='p-2'>
-                                    <h1 className='font-medium cursor-pointer text-[13px] mb-1 line-clamp-2'>{item.title}</h1>
+                                    <h1 className='font-medium cursor-pointer text-[13px] dark:text-white mb-1 line-clamp-2'>{item.title}</h1>
                                     <p className='mb-2 text-[15px] text-[#2663EB]'>{item.price}</p>
                                     <div className='bg-[#ffff00] w-max rounded-lg mb-4'>
                                         <p className='px-1 text-[12px]'>{item.oyprice}</p>
@@ -277,8 +277,8 @@ export default function Home({ isloading }) {
                         <div className='cursor-pointer'>
                             <Link to={'/ofis-ishlari-uchun'}>
                                 <span className='flex items-center'>
-                                    <h1 className='text-2xl font-semibold'>{t("ishlaruchun")}</h1>
-                                    <svg className='w-6' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                    <h1 className='text-2xl font-semibold dark:text-white'>{t("ishlaruchun")}</h1>
+                                    <svg className='w-6 dark:fill-white' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                                         <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
                                     </svg>
                                 </span>
@@ -295,7 +295,7 @@ export default function Home({ isloading }) {
                         ))
                     ) : (
                         notbooks.map((item, index) => (
-                            <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                            <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] dark:border-[#31303D] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                 <div className="overflow-hidden bg-white cursor-pointer relative">
                                     <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                     <div
@@ -309,7 +309,7 @@ export default function Home({ isloading }) {
                                 </div>
 
                                 <div className='p-2'>
-                                    <h1 className='font-medium cursor-pointer text-[13px] mb-1 line-clamp-2'>{item.title}</h1>
+                                    <h1 className='font-medium cursor-pointer text-[13px] dark:text-white mb-1 line-clamp-2'>{item.title}</h1>
                                     <p className='mb-2 text-[15px] text-[#2663EB]'>{item.price}</p>
                                     <div className='bg-[#ffff00] w-max rounded-lg mb-4'>
                                         <p className='px-1 text-[12px]'>{item.oyprice}</p>
@@ -338,8 +338,8 @@ export default function Home({ isloading }) {
                         <div className='cursor-pointer'>
                             <Link to={'/kitoblar'}>
                                 <span className='flex items-center'>
-                                    <h1 className='text-2xl font-semibold'>{t("kitobs")}</h1>
-                                    <svg className='w-6' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                    <h1 className='text-2xl font-semibold dark:text-white'>{t("kitobs")}</h1>
+                                    <svg className='w-6 dark:fill-white' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                                         <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
                                     </svg>
                                 </span>
@@ -356,7 +356,7 @@ export default function Home({ isloading }) {
                         ))
                     ) : (
                         ktiob.map((item, index) => (
-                            <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                            <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] dark:border-[#31303D] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                 <div className="overflow-hidden bg-white cursor-pointer relative">
                                     <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                     <div
@@ -370,7 +370,7 @@ export default function Home({ isloading }) {
                                 </div>
 
                                 <div className='p-2'>
-                                    <h1 className='font-medium cursor-pointer text-[13px] mb-1 line-clamp-2'>{item.title}</h1>
+                                    <h1 className='font-medium cursor-pointer text-[13px] dark:text-white mb-1 line-clamp-2'>{item.title}</h1>
                                     <p className='mb-2 text-[15px] text-[#2663EB]'>{item.price}</p>
                                     <div className='bg-[#ffff00] w-max rounded-lg mb-4'>
                                         <p className='px-1 text-[12px]'>{item.oyprice}</p>
@@ -417,8 +417,8 @@ export default function Home({ isloading }) {
                         <div className='cursor-pointer'>
                             <Link to={'/maishiy-texnikalar'}>
                                 <span className='flex items-center'>
-                                    <h1 className='text-2xl font-semibold'>{t("maishiytexnika")}</h1>
-                                    <svg className='w-6' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                    <h1 className='text-2xl font-semibold dark:text-white'>{t("maishiytexnika")}</h1>
+                                    <svg className='w-6 dark:fill-white' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                                         <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
                                     </svg>
                                 </span>
@@ -435,7 +435,7 @@ export default function Home({ isloading }) {
                         ))
                     ) : (
                         texnika.map((item, index) => (
-                            <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                            <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] dark:border-[#31303D] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                 <div className="overflow-hidden bg-white cursor-pointer relative">
                                     <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                     <div
@@ -449,7 +449,7 @@ export default function Home({ isloading }) {
                                 </div>
 
                                 <div className='p-2'>
-                                    <h1 className='font-medium cursor-pointer text-[13px] mb-1 line-clamp-2'>{item.title}</h1>
+                                    <h1 className='font-medium cursor-pointer text-[13px] mb-1 dark:text-white line-clamp-2'>{item.title}</h1>
                                     <p className='mb-2 text-[15px] text-[#2663EB]'>{item.price}</p>
                                     <div className='bg-[#ffff00] w-max rounded-lg mb-4'>
                                         <p className='px-1 text-[12px]'>{item.oyprice}</p>
@@ -478,8 +478,8 @@ export default function Home({ isloading }) {
                         <div className='cursor-pointer'>
                             <Link to={'/smartfonlar'}>
                                 <span className='flex items-center'>
-                                    <h1 className='text-2xl font-semibold'>{t("telefonlar")}</h1>
-                                    <svg className='w-6' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                    <h1 className='text-2xl font-semibold dark:text-white'>{t("telefonlar")}</h1>
+                                    <svg className='w-6 dark:fill-white' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                                         <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
                                     </svg>
                                 </span>
@@ -496,7 +496,7 @@ export default function Home({ isloading }) {
                         ))
                     ) : (
                         telefon.map((item, index) => (
-                            <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                            <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] dark:border-[#31303D] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                 <div className="overflow-hidden bg-white cursor-pointer relative">
                                     <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                     <div
@@ -510,7 +510,7 @@ export default function Home({ isloading }) {
                                 </div>
 
                                 <div className='p-2'>
-                                    <h1 className='font-medium cursor-pointer text-[13px] mb-1 line-clamp-2'>{item.title}</h1>
+                                    <h1 className='font-medium cursor-pointer dark:text-white text-[13px] mb-1 line-clamp-2'>{item.title}</h1>
                                     <p className='mb-2 text-[15px] text-[#2663EB]'>{item.price}</p>
                                     <div className='bg-[#ffff00] w-max rounded-lg mb-4'>
                                         <p className='px-1 text-[12px]'>{item.oyprice}</p>
@@ -539,8 +539,8 @@ export default function Home({ isloading }) {
                         <div className='cursor-pointer'>
                             <Link to={'/quloqchinlar'}>
                                 <span className='flex items-center'>
-                                    <h1 className='text-2xl font-semibold'>{t("quloqchinlar")}</h1>
-                                    <svg className='w-6' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
+                                    <h1 className='text-2xl font-semibold dark:text-white'>{t("quloqchinlar")}</h1>
+                                    <svg className='w-6 dark:fill-white' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640">
                                         <path d="M471.1 297.4C483.6 309.9 483.6 330.2 471.1 342.7L279.1 534.7C266.6 547.2 246.3 547.2 233.8 534.7C221.3 522.2 221.3 501.9 233.8 489.4L403.2 320L233.9 150.6C221.4 138.1 221.4 117.8 233.9 105.3C246.4 92.8 266.7 92.8 279.2 105.3L471.2 297.3z" />
                                     </svg>
                                 </span>
@@ -557,7 +557,7 @@ export default function Home({ isloading }) {
                         ))
                     ) : (
                         quloqchin.map((item, index) => (
-                            <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                            <div key={index} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] dark:border-[#31303D] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                 <div className="overflow-hidden bg-white cursor-pointer relative">
                                     <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                     <div
@@ -571,7 +571,7 @@ export default function Home({ isloading }) {
                                 </div>
 
                                 <div className='p-2'>
-                                    <h1 className='font-medium cursor-pointer text-[13px] mb-1 line-clamp-2'>{item.title}</h1>
+                                    <h1 className='font-medium cursor-pointer text-[13px] mb-1 line-clamp-2 dark:text-white'>{item.title}</h1>
                                     <p className='mb-2 text-[15px] text-[#2663EB]'>{item.price}</p>
                                     <div className='bg-[#ffff00] w-max rounded-lg mb-4'>
                                         <p className='px-1 text-[12px]'>{item.oyprice}</p>

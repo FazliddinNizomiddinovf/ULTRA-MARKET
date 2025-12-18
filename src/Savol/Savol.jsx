@@ -56,7 +56,7 @@ export default function Savol({ isloading }) {
                 </div>
             ) : (
                 <div className='text-center mb-10' data-aos="fade-right">
-                    <h1 className='text-2xl font-semibold'>{t("hammamarketbuyichaberiladigansavollar")}</h1>
+                    <h1 className='text-2xl font-semibold dark:text-white'>{t("hammamarketbuyichaberiladigansavollar")}</h1>
                 </div>
             )}
 
@@ -71,9 +71,9 @@ export default function Savol({ isloading }) {
                 <div className='grid grid-cols-2 gap-5 items-start max-lx:grid-cols-1'>
                     {savollar.map((item, index) => (
                         <div key={index} onClick={() => toggleOpen(index)} data-aos={index % 2 === 0 ? "fade-right" : "fade-left"} className='rounded-lg border border-gray-400 group transition-all duration-300 cursor-pointer p-3'>
-                            <h1 className='font-semibold group-hover:underline'>{item.title}</h1>
+                            <h1 className='font-semibold group-hover:underline dark:text-white'>{item.title}</h1>
                             {openIndex === index && (
-                                <p className="mt-2 text-gray-700 whitespace-pre-line">{item.text}</p>
+                                <p className="mt-2 text-gray-700 whitespace-pre-line dark:text-gray-400">{item.text}</p>
                             )}
                         </div>
                     ))}

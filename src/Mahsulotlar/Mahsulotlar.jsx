@@ -46,7 +46,7 @@ export default function Mahsulotlar({ isloading }) {
                             <Skeleton width="380px" height="33px" borderRadius="3px" />
                         ) : (
                             <div className='cursor-pointer'>
-                                <h1 className='text-2xl font-semibold max-xs:text-base'>{t("marketdagivarchamahsulotlar")}</h1>
+                                <h1 className='text-2xl font-semibold dark:text-white max-xs:text-base'>{t("marketdagivarchamahsulotlar")}</h1>
                             </div>
                         )
                     }
@@ -59,7 +59,7 @@ export default function Mahsulotlar({ isloading }) {
                             ))
                         ) : (
                             soat.slice(0, yana).map((item) => (
-                                <div key={item.id} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                                <div key={item.id} className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] dark:border-[#31303D] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                     <div className="overflow-hidden bg-white cursor-pointer relative">
                                         <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                         <div
@@ -73,7 +73,7 @@ export default function Mahsulotlar({ isloading }) {
                                     </div>
 
                                     <div className='p-2'>
-                                        <h1 className='font-medium cursor-pointer text-[13px] mb-1 line-clamp-2'>{item.title}</h1>
+                                        <h1 className='font-medium cursor-pointer dark:text-white text-[13px] mb-1 line-clamp-2'>{item.title}</h1>
                                         <p className='mb-2 text-[15px] text-[#2663EB]'>{item.price}</p>
                                         <div className='bg-[#ffff00] w-max rounded-lg mb-4'>
                                             <p className='px-1 text-[12px]'>{item.oyprice}</p>

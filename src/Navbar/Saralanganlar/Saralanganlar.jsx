@@ -37,7 +37,7 @@ export default function Saralanganlar({ api, isloading }) {
                 isloading ? (
                     <Skeleton width="260px" height="35px" className="mb-5" />
                 ) : (
-                    <h1 className="text-2xl font-medium mb-3 max-xxs:text-lg">{t("saralanganmahsulotlar")}</h1>
+                    <h1 className="text-2xl font-medium mb-3 max-xxs:text-lg dark:text-white">{t("saralanganmahsulotlar")}</h1>
                 )
             }
 
@@ -53,11 +53,11 @@ export default function Saralanganlar({ api, isloading }) {
                         ) : (
                             <div>
                                 <div className='flex justify-center items-center'>
-                                    <svg className='w-52 mb-6 flex justify-center items-center fill-[#004aad] max-xxs:w-32' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M273 151.1L288 171.8L303 151.1C328 116.5 368.2 96 410.9 96C484.4 96 544 155.6 544 229.1L544 231.7C544 249.3 540.6 267.3 534.5 285.4C512.7 276.8 488.9 272 464 272C358 272 272 358 272 464C272 492.5 278.2 519.6 289.4 544C288.9 544 288.5 544 288 544C272.5 544 257.2 539.4 244.9 529.9C171.9 474.2 32 343.9 32 231.7L32 229.1C32 155.6 91.6 96 165.1 96C207.8 96 248 116.5 273 151.1zM320 464C320 384.5 384.5 320 464 320C543.5 320 608 384.5 608 464C608 543.5 543.5 608 464 608C384.5 608 320 543.5 320 464zM544 464C544 455.2 536.8 448 528 448L400 448C391.2 448 384 455.2 384 464C384 472.8 391.2 480 400 480L528 480C536.8 480 544 472.8 544 464z" /></svg>
+                                    <svg className='w-52 mb-6 flex justify-center items-center fill-[#004aad] max-xxs:w-32 dark:fill-[#2762EA]' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M273 151.1L288 171.8L303 151.1C328 116.5 368.2 96 410.9 96C484.4 96 544 155.6 544 229.1L544 231.7C544 249.3 540.6 267.3 534.5 285.4C512.7 276.8 488.9 272 464 272C358 272 272 358 272 464C272 492.5 278.2 519.6 289.4 544C288.9 544 288.5 544 288 544C272.5 544 257.2 539.4 244.9 529.9C171.9 474.2 32 343.9 32 231.7L32 229.1C32 155.6 91.6 96 165.1 96C207.8 96 248 116.5 273 151.1zM320 464C320 384.5 384.5 320 464 320C543.5 320 608 384.5 608 464C608 543.5 543.5 608 464 608C384.5 608 320 543.5 320 464zM544 464C544 455.2 536.8 448 528 448L400 448C391.2 448 384 455.2 384 464C384 472.8 391.2 480 400 480L528 480C536.8 480 544 472.8 544 464z" /></svg>
                                 </div>
-                                <h1 className='text-2xl font-semibold mb-3 max-xxs:text-lg'>{t("sizdaxozirchasaralanganmahsulotlarmavjudemas")}</h1>
+                                <h1 className='text-2xl font-semibold mb-3 max-xxs:text-lg dark:text-white'>{t("sizdaxozirchasaralanganmahsulotlarmavjudemas")}</h1>
                                 <Link to={'/mahsulotlar'}>
-                                    <button className="py-2 px-3 rounded-lg bg-[#004aad] text-white max-xxs:text-sm">{t("mahsulotlargautish")}</button>
+                                    <button className="py-2 px-3 rounded-lg bg-[#004aad] dark:bg-[#2762EA] text-white max-xxs:text-sm">{t("mahsulotlargautish")}</button>
                                 </Link>
                             </div>
                         )
@@ -73,7 +73,7 @@ export default function Saralanganlar({ api, isloading }) {
                             ))
                         ) : (
                             likedItems.map((item) => (
-                                <div className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
+                                <div className='w-[270px] max-xmm:w-[240px] max-xl:w-[270px] dark:border-[#31303D] max-lx:w-[280px] max-mmd:w-[225px] max-ms:w-[290px] max-xss:w-[290px] max-xss:mb-5 !cursor-pointer rounded-xl inline-block overflow-hidden border transition-all duration-500 border-gray-300 hover:-translate-y-1 hover:shadow-lg relative group'>
                                     <div className="overflow-hidden cursor-pointer relative">
                                         <img className="w-full object-cover transition-all duration-500 group-hover:scale-105" src={item.img} alt={item.title} />
                                         <div
@@ -87,7 +87,7 @@ export default function Saralanganlar({ api, isloading }) {
                                     </div>
 
                                     <div className='p-2'>
-                                        <h1 className='font-medium cursor-pointer text-[13px] mb-1 line-clamp-2'>{item.title}</h1>
+                                        <h1 className='font-medium cursor-pointer text-[13px] dark:text-white mb-1 line-clamp-2'>{item.title}</h1>
                                         <p className='mb-2 text-[15px] text-[#2663EB]'>{item.price}</p>
                                         <div className='bg-[#ffff00] w-max rounded-lg mb-4'>
                                             <p className='px-1 text-[12px]'>{item.oyprice}</p>

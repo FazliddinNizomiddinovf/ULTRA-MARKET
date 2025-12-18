@@ -57,7 +57,7 @@ export default function Profil({ isloading }) {
                 isloading ? (
                     <Skeleton width="650px" height="400px" borderRadius="12px" />
                 ) : (
-                    <div className='py-5 px-10 shadow-2xl rounded-xl max-xxs:px-4'>
+                    <div className='py-5 px-10 shadow-2xl bg-white rounded-xl max-xxs:px-4 dark:bg-gray-300'>
                         {
                             save ? (
                                 <div className='text-center'>
@@ -77,17 +77,17 @@ export default function Profil({ isloading }) {
                                     <h1 className='text-center text-4xl mb-5 px-10 font-semibold max-mmd:text-lg max-mmd:px-4 max-xs:px-0 max-xxs:font-bold'>{t("profilyaratishyokitahrirlash")}</h1>
                                     <span>
                                         <p className='mb-2 text-base font-medium'>{t("ismingiz")}</p>
-                                        <input value={name} onChange={(e) => setname(e.target.value)} className={`py-2 px-3 mb-7 rounded-lg w-full border border-gray-300 outline-none ${!profilsave ? 'border-red-500' : name.trim() === '' ? 'border-gray-300' : name.length <= 3 ? 'border-red-500' : 'border-green-500'}`} type="text" placeholder={t("ismingiz")} />
+                                        <input value={name} onChange={(e) => setname(e.target.value)} className={`py-2 px-3 mb-7 rounded-lg dark:border-white w-full border border-gray-300 outline-none ${!profilsave ? 'border-red-500' : name.trim() === '' ? 'border-gray-300' : name.length <= 3 ? 'border-red-500' : 'border-green-500'}`} type="text" placeholder={t("ismingiz")} />
                                     </span>
                                     <span>
                                         <p className='mb-2 text-base font-medium'>{t("emailingiz")}</p>
-                                        <input value={email} onChange={(e) => setemail(e.target.value)} className={`py-2 px-3 mb-7 rounded-lg w-full border border-gray-300 outline-none ${email === '' ? 'border-gray-300' : regexEmail.test(email) ? 'border-green-500 text-green-500' : 'border-red-500 text-red-500'}`} type="text" placeholder={t("emailingiz")} />
+                                        <input value={email} onChange={(e) => setemail(e.target.value)} className={`py-2 px-3 mb-7 rounded-lg dark:border-white w-full border border-gray-300 outline-none ${email === '' ? 'border-gray-300' : regexEmail.test(email) ? 'border-green-500 text-green-500' : 'border-red-500 text-red-500'}`} type="text" placeholder={t("emailingiz")} />
                                     </span>
                                     <span>
                                         <p className='mb-2 text-base font-medium'>{t("rasmyuklang")}</p>
-                                        <input onChange={handsave} className={`py-2 px-3 mb-7 rounded-lg w-full border border-gray-300 outline-none ${profilsave ? 'border-gray-300' : img === '' ? 'border-red-500' : 'border-green-500'}`} type="file" placeholder='Emailingiz' />
+                                        <input onChange={handsave} className={`py-2 px-3 mb-7 rounded-lg w-full border border-gray-300 dark:bg-white outline-none ${profilsave ? 'border-gray-300' : img === '' ? 'border-red-500' : 'border-green-500'}`} type="file" placeholder='Emailingiz' />
                                     </span>
-                                    <button onClick={profilsave} className='py-2 px-4 w-full rounded-lg gap-1 mb-3 border-none text-white font-semibold text-lg bg-[#2762EA] flex items-center justify-center text-center'><svg className='w-6 fill-white' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M160 144C151.2 144 144 151.2 144 160L144 480C144 488.8 151.2 496 160 496L480 496C488.8 496 496 488.8 496 480L496 237.3C496 233.1 494.3 229 491.3 226L416 150.6L416 240C416 257.7 401.7 272 384 272L224 272C206.3 272 192 257.7 192 240L192 144L160 144zM240 144L240 224L368 224L368 144L240 144zM96 160C96 124.7 124.7 96 160 96L402.7 96C419.7 96 436 102.7 448 114.7L525.3 192C537.3 204 544 220.3 544 237.3L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 160zM256 384C256 348.7 284.7 320 320 320C355.3 320 384 348.7 384 384C384 419.3 355.3 448 320 448C284.7 448 256 419.3 256 384z" /></svg>{t("saqlash")}</button>
+                                    <button onClick={profilsave} className='py-2 px-4 w-full rounded-lg gap-1 mb-3 border-none text-white font-semibold text-lg bg-[#2762EA] dark:bg-[#0953f2] flex items-center justify-center text-center'><svg className='w-6 fill-white' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M160 144C151.2 144 144 151.2 144 160L144 480C144 488.8 151.2 496 160 496L480 496C488.8 496 496 488.8 496 480L496 237.3C496 233.1 494.3 229 491.3 226L416 150.6L416 240C416 257.7 401.7 272 384 272L224 272C206.3 272 192 257.7 192 240L192 144L160 144zM240 144L240 224L368 224L368 144L240 144zM96 160C96 124.7 124.7 96 160 96L402.7 96C419.7 96 436 102.7 448 114.7L525.3 192C537.3 204 544 220.3 544 237.3L544 480C544 515.3 515.3 544 480 544L160 544C124.7 544 96 515.3 96 480L96 160zM256 384C256 348.7 284.7 320 320 320C355.3 320 384 348.7 384 384C384 419.3 355.3 448 320 448C284.7 448 256 419.3 256 384z" /></svg>{t("saqlash")}</button>
                                 </>
                             )
                         }
