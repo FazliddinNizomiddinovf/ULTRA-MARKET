@@ -88,7 +88,7 @@ export default function Navbar({ isloading }) {
     return (
         <>
             <ScrolTop />
-            <div className={`fixed top-0 left-0 w-full z-50 ${dark ? 'bg-[#09081B]' : 'bg-white'}`}>
+            <div className={`fixed top-0 left-0 w-full z-50`}>
                 <div>
                     {/* <div className="">
                     <div className=""> */}

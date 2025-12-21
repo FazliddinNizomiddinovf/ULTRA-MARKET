@@ -84,17 +84,28 @@ body {
 }
 @keyframes float {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-25px); } /* 20px tepaga */
+  50% { transform: translateY(-25px); }
 }
 
 .animate {
   animation: float 2s ease-in-out infinite;
 }
+:root {
+  --navbar-bg: white;
+  --body-bg: white;
+}
 
+.dark{
+  --navbar-bg: #09081B;
+  --body-bg: #09081B;
+}
+
+body {
+  background-color: var(--body-bg);
+}
 .savol{
   background-image: url(/salov.webp);
-  background-repeat: no-repeat;
-  
+ background-repeat: no-repeat;  
 }
 @keyframes spinFade {
   0% {
