@@ -252,7 +252,7 @@ export default function Navbar({ isloading }) {
                                             main ? (
                                                 <svg onClick={() => setmain(false)} className="max-3 w-4 hidden dark:fill-white max-llx:hidden max-md:flex" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M183.1 137.4C170.6 124.9 150.3 124.9 137.8 137.4C125.3 149.9 125.3 170.2 137.8 182.7L275.2 320L137.9 457.4C125.4 469.9 125.4 490.2 137.9 502.7C150.4 515.2 170.7 515.2 183.2 502.7L320.5 365.3L457.9 502.6C470.4 515.1 490.7 515.1 503.2 502.6C515.7 490.1 515.7 469.8 503.2 457.3L365.8 320L503.1 182.6C515.6 170.1 515.6 149.8 503.1 137.3C490.6 124.8 470.3 124.8 457.8 137.3L320.5 274.7L183.1 137.4z" /></svg>
                                             ) : (
-                                                <svg onClick={() => setmain(true)} stroke="currentColor" className="max-3 dark:fill-white hidden max-llx:hidden max-md:flex" fill="white" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+                                                <svg onClick={() => setmain(true)} stroke="currentColor" className="max-3 dark:text-white hidden max-llx:hidden max-md:flex" fill="white" stroke-width="2" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" height="1em" width="1em" xmlns="http://www.w3.org/2000/svg"><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
                                             )
                                         }
                                     </div>
@@ -262,22 +262,22 @@ export default function Navbar({ isloading }) {
                     }
                     {
                         main ? (
-                            <div className="w-[100%] hidden max-md:block fixed bg-white">
+                            <div className="w-[100%] hidden max-md:block fixed bg-white dark:bg-[#111111]">
                                 <div className="p-5 max-md:px-14 max-mmd:px-5">
                                     <ul>
-                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] dark:text-gray-200 text-gray-600 hover:text-black transition-all duration-300 ">
                                             <Link to={'/'}>{t('bosh')}</Link>
                                         </li>
-                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] dark:text-gray-200 text-gray-600 hover:text-black transition-all duration-300 ">
                                             <Link to={'/dukon'}>{t('dukon')}</Link>
                                         </li>
-                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] dark:text-gray-200 text-gray-600 hover:text-black transition-all duration-300 ">
                                             <Link to={'/savol-javob'}>{t('savol')}</Link>
                                         </li>
-                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] dark:text-gray-200 text-gray-600 hover:text-black transition-all duration-300 ">
                                             <Link to={'/biz-haqimizda'}>{t('biz')}</Link>
                                         </li>
-                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] text-gray-600 hover:text-black transition-all duration-300 ">
+                                        <li onClick={() => setmain(false)} className="cursor-pointer mb-3 max-lxx:text-[13px] max-md:text-[10px] max-lg:text-[10px] dark:text-gray-200 text-gray-600 hover:text-black transition-all duration-300 ">
                                             <Link to={'/biz-bilan-boglanish'}>{t('boglanish')}</Link>
                                         </li>
                                     </ul>
@@ -445,7 +445,7 @@ export default function Navbar({ isloading }) {
                                         <div className="w-[300%]">
                                             <div className="border border-gray-400 w-[100%] rounded-lg mb-3">
                                                 <span className="flex gap-3 px-3 py-1.5">
-                                                    <input value={query} onChange={(e) => setquery(e.target.value)} className="outline-none max-xl:w-full max-sm:text-[12px] max-xcc:text-sm bg-transparent border-spacing-0 w-[330px]" type="text" placeholder="Mahsulot yoki kategorylar..." />
+                                                    <input value={query} onChange={(e) => setquery(e.target.value)} className="outline-none max-xl:w-full dark:text-white max-sm:text-[12px] max-xcc:text-sm bg-transparent border-spacing-0 w-[330px]" type="text" placeholder="Mahsulot yoki kategorylar..." />
                                                     <svg className="w-7 cursor-pointer fill-gray-400 max-xcc:w-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M480 272C480 317.9 465.1 360.3 440 394.7L566.6 521.4C579.1 533.9 579.1 554.2 566.6 566.7C554.1 579.2 533.8 579.2 521.3 566.7L394.7 440C360.3 465.1 317.9 480 272 480C157.1 480 64 386.9 64 272C64 157.1 157.1 64 272 64C386.9 64 480 157.1 480 272zM272 416C351.5 416 416 351.5 416 272C416 192.5 351.5 128 272 128C192.5 128 128 192.5 128 272C128 351.5 192.5 416 272 416z" /></svg>
                                                 </span>
                                             </div>
@@ -598,10 +598,10 @@ export default function Navbar({ isloading }) {
                                             </Link>
                                             <div>
                                                 <ul>
-                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300">{t("tv")}</li>
-                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300">{t("pulut")}</li>
-                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300">{t("antine")}</li>
-                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300">{t("tunir")}</li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/smart-tv'}>{t("tv")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/plut'}>{t("pulut")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/antena'}>{t("antine")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/tyunir'}>{t("tunir")}</Link></li>
                                                 </ul>
                                             </div>
                                         </div>
@@ -613,7 +613,7 @@ export default function Navbar({ isloading }) {
                                                 </div>
                                             </Link>
                                             <div>
-                                                <ul><Link to={''}></Link>
+                                                <ul>
                                                     <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/ipad'}>{t("ipad")}</Link></li>
                                                     <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/elektron-kitob'}>{t("ekitob")}</Link></li>
                                                     <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/bollar-uchun-planshetlar'}>{t("telebollar")}</Link></li>
@@ -629,9 +629,11 @@ export default function Navbar({ isloading }) {
                                             </Link>
                                             <div>
                                                 <ul>
-                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300">{t("muzlatkich")}</li>
-                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300">{t("pechlar")}</li>
-                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300">{t("koniddonir")}</li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/muzlatkich'}>{t("muzlatkich")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/pechlar'}>{t("pechlar")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/konitsonirlar'}>{t("koniddonir")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/kirmoshina'}>{t("kirmoshina")}</Link></li>
+                                                    <li className="cursor-pointer mb-1 dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/uyisitkich'}>{t("uyisitkich")}</Link></li>
                                                 </ul>
                                             </div>
                                         </div>

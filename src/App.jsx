@@ -70,6 +70,16 @@ import 'swiper/css/navigation'
 import Ipad from './Filterpgs/Filterplanshet/Planshets/Ipad'
 import Elektronk from './Filterpgs/Filterplanshet/Planshets/Elektronk'
 import Children from './Filterpgs/Filterplanshet/Planshets/Children'
+import { Antenna } from 'lucide-react'
+import Tunir from './Filterpgs/Filtertelevezor/Televezorpg/Tunir'
+import Smarttv from './Filterpgs/Filtertelevezor/Televezorpg/Smarttv'
+import Pulit from './Filterpgs/Filtertelevezor/Televezorpg/Pulit'
+import Antina from './Filterpgs/Filtertelevezor/Televezorpg/Antina'
+import Muzlatkich from './Filterpgs/Filtermaishiytexnika/Texnikapgs/Muzlatkich'
+import Kirmoshina from './Filterpgs/Filtermaishiytexnika/Texnikapgs/Kirmoshina'
+import Pech from './Filterpgs/Filtermaishiytexnika/Texnikapgs/Pech'
+import Pechka from './Filterpgs/Filtermaishiytexnika/Texnikapgs/Pechka'
+import Konitsonir from './Filterpgs/Filtermaishiytexnika/Texnikapgs/Konitsonir'
 
 function App() {
   const [isloading, setloading] = useState(true)
@@ -137,6 +147,15 @@ function App() {
         { path: '/elektron-kitob', element: <Elektronk isloading={isloading} /> },
         { path: '/ipad', element: <Ipad isloading={isloading} /> },
         { path: '/bollar-uchun-planshetlar', element: <Children isloading={isloading} /> },
+        { path: '/antena', element: <Antina isloading={isloading} /> },
+        { path: '/tyunir', element: <Tunir isloading={isloading} /> },
+        { path: '/smart-tv', element: <Smarttv isloading={isloading} /> },
+        { path: '/plut', element: <Pulit isloading={isloading} /> },
+        { path: '/muzlatkich', element: <Muzlatkich isloading={isloading} /> },
+        { path: '/kirmoshina', element: <Kirmoshina isloading={isloading} /> },
+        { path: '/pechlar', element: <Pech isloading={isloading} /> },
+        { path: '/uyisitkich', element: <Pechka isloading={isloading} /> },
+        { path: '/konitsonirlar', element: <Konitsonir isloading={isloading} /> },
 
         { path: '/products-add', element: <Mahsulotuyaratish isloading={isloading} /> },
         { path: '*', element: <Notfound isloading={isloading} /> }

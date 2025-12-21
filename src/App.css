@@ -10,32 +10,6 @@
 .swiper-pagination-bullet{
   display: none !important;
 }
-:root {
-  /* Light mode default colors */
-  --bg-primary: #ffffff;
-  --bg-secondary: #f8f9fa;
-  --text-primary: #000000;
-  --text-secondary: #6c757d;
-  --accent-color: #004aad;
-  --card-bg: #ffffff;
-  --border-color: #dee2e6;
-  --scrollbar-thumb: #004aad;
-  --scrollbar-track: #f1f1f1;
-}
-
-[data-theme="dark"] {
-  /* Dark mode colors */
-  --bg-primary: #121212;
-  --bg-secondary: #1e1e1e;
-  --text-primary: #ffffff;
-  --text-secondary: #b0b0b0;
-  --accent-color: #bb86fc;
-  --card-bg: #252525;
-  --border-color: #2e2e2e;
-  --scrollbar-thumb: #bb86fc;
-  --scrollbar-track: #2e2e2e;
-}
-
 *{
   margin: 0;
   padding: 0;

@@ -87,7 +87,7 @@ export default function Savat({ isloading }) {
                   ) : (
                     cart.map((item, index) => (
                       <div key={index} className='flex justify-between gap-8'>
-                        <div className='w-full mb-2 flex items-center justify-between py-3 px-3 border border-gray-300 rounded-lg'>
+                        <div className='w-full mb-2 flex items-center justify-between py-3 px-3 border border-gray-300 dark:border-[#31303D] rounded-lg'>
                           <div className='flex gap-8 items-center max-ms:block max-ms:items-start'>
                             <div className='w-[100px] h-[100px] max-ms:w-full max-ms:h-[320px] rounded-lg border border-gray-100 overflow-hidden flex justify-center items-center'>
                               <img className='w-full object-cover' src={item.img} alt="" />
@@ -116,7 +116,7 @@ export default function Savat({ isloading }) {
                 isloading ? (
                   <Skeleton width={'430px'} height={380} borderRadius={8} />
                 ) : (
-                  < div className='w-[480px] py-3 px-3 border border-gray-300 rounded-lg max-xl:w-full'>
+                  < div className='w-[480px] py-3 px-3 border border-gray-300 dark:border-[#31303D] rounded-lg max-xl:w-full'>
                     <h1 className='text-lg font-semibold mb-3 dark:text-white'>{t("sizningmalumotingiz")}</h1>
                     <span className='flex justify-between mb-3'>
                       <p className='text-gray-400 font-medium'>{t("miqdori")}: {totalCount}</p>
@@ -135,7 +135,7 @@ export default function Savat({ isloading }) {
                       <svg className='w-5 fill-[#015AC1] dark:fill-[#0148ee]' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640"><path d="M32 160C32 124.7 60.7 96 96 96L384 96C419.3 96 448 124.7 448 160L448 192L498.7 192C515.7 192 532 198.7 544 210.7L589.3 256C601.3 268 608 284.3 608 301.3L608 448C608 483.3 579.3 512 544 512L540.7 512C530.3 548.9 496.3 576 456 576C415.7 576 381.8 548.9 371.3 512L268.7 512C258.3 548.9 224.3 576 184 576C143.7 576 109.8 548.9 99.3 512L96 512C60.7 512 32 483.3 32 448L32 160zM544 352L544 301.3L498.7 256L448 256L448 352L544 352zM224 488C224 465.9 206.1 448 184 448C161.9 448 144 465.9 144 488C144 510.1 161.9 528 184 528C206.1 528 224 510.1 224 488zM456 528C478.1 528 496 510.1 496 488C496 465.9 478.1 448 456 448C433.9 448 416 465.9 416 488C416 510.1 433.9 528 456 528z" /></svg>
                     </span>
                     <p className='flex gap-1 mb-3 dark:text-white'>{t("ultramarketda")} <p className='text-green-500'>25%</p> {t("chegirmagacha")}</p>
-                    <div className='py-2 px-2 border rounded-lg mb-3 border-gray-300'>
+                    <div className='py-2 px-2 border rounded-lg mb-3 border-gray-300 dark:border-[#31303D]'>
                       <input value={promo} onChange={(e) => setPromo(e.target.value)} className='border w-full mb-3 rounded-md py-2 border-gray-400 outline-none px-2' type="text" placeholder={t("promocodnikiriting")} />
                       <button onClick={handlepromocode} className='w-full py-2 font-semibold text-[#015AC1] dark:bg-[#0148ee] dark:text-white rounded-md bg-[#DBE9FE] hover:bg-[#b1cefb] transition-all duration-200'>{t("promocodniqullash")}</button>
                     </div>
