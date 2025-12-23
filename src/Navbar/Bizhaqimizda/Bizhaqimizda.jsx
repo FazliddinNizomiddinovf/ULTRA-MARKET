@@ -168,7 +168,7 @@ export default function Bizhaqimizda({ isloading }) {
                     isloading ? (
                         <Skeleton className='mb-5' borderRadius={8} width={'100%'} height={120} />
                     ) : (
-                        <Marquee pauseOnHover={true} gradient={true} speed={50} gradientColor='white' gradientWidth={'120px'} className="flex mb-5 !gap-10 overflow-hidden dark:shadow-[#09081B]">
+                        <Marquee pauseOnHover={true} speed={50} gradientColor='white' className="flex mb-5 !gap-10 overflow-hidden dark:shadow-[#09081B]">
                             <div className='flex gap-10'>
                                 <div className='border cursor-pointer w-full h-28 border-gray-500 dark:bg-[#94A3B8] flex justify-center items-center text-center rounded-lg'>
                                     <a href="https://iqtidoracademy.uz/">
@@ -203,7 +203,7 @@ export default function Bizhaqimizda({ isloading }) {
                     isloading ? (
                         <Skeleton className='mb-5' borderRadius={8} width={'100%'} height={120} />
                     ) : (
-                        <Marquee direction="right" pauseOnHover={true} gradient={true} speed={50} gradientColor='white' gradientWidth={'120px'} className="flex !gap-10 overflow-hidden">
+                        <Marquee direction="right" pauseOnHover={true} speed={50} gradientWidth={'120px'} className="flex !gap-10 overflow-hidden">
                             <div className='flex gap-10'>
                                 <div className='border cursor-pointer w-full h-28 border-gray-500 flex dark:bg-[#94A3B8] justify-center items-center text-center rounded-lg'>
                                     <a href="https://iqtidoracademy.uz/">

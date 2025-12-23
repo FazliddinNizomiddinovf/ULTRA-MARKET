@@ -45,7 +45,7 @@ export default function Smartfonlar({ api, isloading }) {
                     <div className='py-5'>
                         <div className='cursor-pointer'>
                             <span className='flex items-center'>
-                                <h1 className='text-2xl font-semibold dark:text-white'>Barcha smartfonlar</h1>
+                                <h1 className='text-2xl font-semibold dark:text-white'>{t("barchasmartfonlar")}</h1>
                             </span>
                         </div>
                     </div>

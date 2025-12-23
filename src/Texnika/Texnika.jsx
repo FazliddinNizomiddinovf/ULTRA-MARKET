@@ -45,7 +45,7 @@ export default function Texnika({ api, isloading }) {
                     <div className='py-5'>
                         <div className='cursor-pointer'>
                             <span className='flex items-center'>
-                                <h1 className='text-2xl font-semibold dark:text-white'>Barcha maishiy texnikalar</h1>
+                                <h1 className='text-2xl font-semibold dark:text-white'>{t("barchamaishiytexnika")}</h1>
                             </span>
                         </div>
                     </div>
