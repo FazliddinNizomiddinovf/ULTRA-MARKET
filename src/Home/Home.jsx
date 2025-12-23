@@ -394,13 +394,13 @@ export default function Home({ isloading }) {
                     <Skeleton width="100%" height="400px" borderRadius="16px" />
                 ) : (
                     <div className='my-10'>
-                        <div className='w-full rounded-2xl  max-lxx:h-[300px] h-[400px] bg-gray-100 max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
+                        <div className='w-full rounded-2xl max-lxx:h-[300px] h-[400px] bg-gray-100 dark:bg-[#0e1a47] max-lxx:flex max-lxx:justify-center max-lxx:items-center'>
                             <div className='px-5 flex gap-3 justify-center h-[100%] items-center'>
                                 <img className='h-[198px] max-xs:hidden object-cover cursor-pointer max-lxx:h-[80px] max-md:hidden' src="/marketing.png" alt="Ultra Market" />
                                 <div className='max-md:text-center'>
-                                    <h1 className='text-3xl font-semibold mb-3 text-[#004aad] max-xs:text-lg max-xs:text-center max-lxx:text-lg'>{t("ultra")}</h1>
-                                    <p className='font-normal mb-3 text-[#004aad max-xs:text-center text-sm'>{t("uyinchoqlar")}</p>
-                                    <NavLink to='/mahsulotlar'><button className='px-4 py-3 max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("kurish")}</button></NavLink>
+                                    <h1 className='text-3xl font-semibold mb-3 text-[#004aad] dark:text-[#2663EB]  max-xs:text-lg max-xs:text-center max-lxx:text-lg'>{t("ultra")}</h1>
+                                    <p className='font-normal mb-3 dark:text-white max-xs:text-center text-sm'>{t("uyinchoqlar")}</p>
+                                    <NavLink to='/mahsulotlar'><button className='px-4 py-3 dark:bg-[#2663EB]  max-lxx:px-2 max-lxx:py-2 max-lxx:text-base rounded-lg bg-[#004aad] text-white cursor-pointer transition-all duration-300 hover:bg-[#0154c1]'>{t("kurish")}</button></NavLink>
                                 </div>
                             </div>
                         </div>

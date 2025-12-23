@@ -88,7 +88,7 @@ export default function Navbar({ isloading }) {
     return (
         <>
             <ScrolTop />
-            <div className={`fixed top-0 left-0 w-full z-50 ${dark ? 'bg-[#09081B]' : 'bg-white'}`}>
+            <div className={`fixed top-0 left-0 bg-white dark:bg-[#09081B] w-full z-50`}>
                 <div>
                     {/* <div className="">
                     <div className=""> */}
@@ -288,7 +288,7 @@ export default function Navbar({ isloading }) {
                         )
                     }
 
-                    <div className="w-full container px-10 py-3 max-mmd:px-0">
+                    <div className="w-full container px-10 py-3 bg-white dark:bg-[#09081B] max-mmd:px-0">
                         <div className="container mx-auto flex justify-between !items-center max-lx:grid max-lx:grid-cols-2 max-mmd:grid max-mmd:grid-cols-1 gap-3">
                             <div className="flex gap-10 items-center max-mmd:justify-between">
                                 <div className="containeroverflow-hidden rounded-lg">
@@ -512,7 +512,7 @@ export default function Navbar({ isloading }) {
                 {
                     modals ? (
                         <div onClick={handleModals} className="px-14 max-mmd:px-4">
-                            <div className="w-[100%] rounded-2xl container z-50 dark:bg-[#1E293B] shadow-2xl max-ll:rounded-lg max-xxl:h-[400px] max-xxl:overflow-y-scroll">
+                            <div className="w-[100%] rounded-2xl container z-50 bg-white dark:bg-[#1E293B] shadow-2xl max-ll:rounded-lg max-xxl:h-[400px] max-xxl:overflow-y-scroll">
                                 <div className="py-5 px-4">
                                     <div className="flex justify-between items-center mb-5">
                                         <div>
