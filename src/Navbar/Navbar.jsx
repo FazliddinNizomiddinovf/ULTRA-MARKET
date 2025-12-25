@@ -438,8 +438,8 @@ export default function Navbar({ isloading }) {
                                 }
                                 <div className="hidden max-sm:block">
                                     {isloading ? (
-                                        <div className="w-[100%]">
-                                            <Skeleton height={50} borderRadius={8} />
+                                        <div className="w-[300%]">
+                                            <Skeleton height={35} borderRadius={8} />
                                         </div>
                                     ) : (
                                         <div className="w-[300%]">

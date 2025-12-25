@@ -35,7 +35,7 @@ export default function Saralanganlar({ api, isloading }) {
         <div className="py-10 px-10 max-mmd:py-24 max-mmd:px-3">
             {
                 isloading ? (
-                    <Skeleton width="260px" height="35px" className="mb-5" />
+                    <Skeleton width="250px" height="30px" className="mb-5" />
                 ) : (
                     <h1 className="text-2xl font-medium mb-3 max-xxs:text-lg dark:text-white">{t("saralanganmahsulotlar")}</h1>
                 )
@@ -46,8 +46,10 @@ export default function Saralanganlar({ api, isloading }) {
                     {
                         isloading ? (
                             <div>
-                                <Skeleton width="208px" height="208px" borderRadius={50} className="mb-5" />
-                                <Skeleton width="570px" height="35px" className="mb-5" borderRadius={10} />
+                                <Skeleton width="170px" height="170px" borderRadius={50} className="mb-5" />
+                                <div className="w-[570px] mb-5 max-xxs:w-[320px]">
+                                    <Skeleton height={35} borderRadius={10} />
+                                </div>
                                 <Skeleton width="200px" height="50px" className="mb-5" borderRadius={10} />
                             </div>
                         ) : (

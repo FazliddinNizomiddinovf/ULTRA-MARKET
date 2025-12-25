@@ -47,10 +47,10 @@ export default function Savat({ isloading }) {
               isloading ? (
                 <div>
                   <div className='flex justify-center items-center'>
-                    <Skeleton className='mb-5' width={'350px'} height={350} borderRadius={15} />
+                    <Skeleton className='mb-5' width={300} height={300} borderRadius={15} />
                   </div>
-                  <div className='flex justify-center items-center'>
-                    <Skeleton className='mb-5' width={'500px'} height={40} borderRadius={8} />
+                  <div className="w-[570px] mb-5 max-xxs:w-[320px]">
+                    <Skeleton height={35} borderRadius={10} />
                   </div>
                   <div className='flex justify-center items-center'>
                     <Skeleton className='mb-5' width={'200px'} height={45} borderRadius={8} />

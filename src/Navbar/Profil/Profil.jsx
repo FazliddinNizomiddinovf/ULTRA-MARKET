@@ -55,7 +55,9 @@ export default function Profil({ isloading }) {
         <div className='py-10 px-10 w-full flex justify-center items-center max-lx:py-20 max-mmd:py-28 max-mmd:px-0'>
             {
                 isloading ? (
-                    <Skeleton width="650px" height="400px" borderRadius="12px" />
+                    <div className='max-ll:px-10 overflow-hidden flex justify-center items-center rounded-xl'>
+                        <Skeleton width="650px" height="400px" borderRadius="12px" />
+                    </div>
                 ) : (
                     <div className='py-5 px-10 shadow-2xl bg-white rounded-xl max-xxs:px-4 dark:bg-gray-300'>
                         {
