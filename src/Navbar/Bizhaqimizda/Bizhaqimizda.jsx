@@ -60,7 +60,7 @@ export default function Bizhaqimizda({ isloading }) {
                         </div>
                     ) : (
                         <div className='grid grid-cols-2 gap-10 max-ms:grid-cols-1'>
-                            <div data-aos="fade-right" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 cursor-pointer'>
+                            <div data-aos="fade-right" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 dark:border-[#31303D] cursor-pointer'>
                                 <div className='flex gap-4 max-xc:flex-col max-xc:items-center'>
                                     <div className='relative w-[200px] max-xc:flex max-xc:justify-center transition-all duration-300 -translate-y-3 -translate-x-3 group-hover:translate-x-0 group-hover:translate-y-0 max-xc:translate-x-0 max-xc:translate-y-0'>
                                         <img className='w-full grayscale group-hover:grayscale-0 object-cover rounded-lg' src="/zafaraka.jpg" alt="" />
@@ -71,7 +71,7 @@ export default function Bizhaqimizda({ isloading }) {
                                     </span>
                                 </div>
                             </div>
-                            <div data-aos="fade-left" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 cursor-pointer'>
+                            <div data-aos="fade-left" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 dark:border-[#31303D] cursor-pointer'>
                                 <div className='flex gap-4 max-xc:flex-col max-xc:items-center'>
                                     <div className='relative w-[200px] max-xc:flex max-xc:justify-center transition-all duration-300 -translate-y-3 -translate-x-3 group-hover:translate-x-0 group-hover:translate-y-0 max-xc:translate-x-0 max-xc:translate-y-0'>
                                         <img className='w-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/abdufattoxaka.jpg" alt="" />
@@ -82,7 +82,7 @@ export default function Bizhaqimizda({ isloading }) {
                                     </span>
                                 </div>
                             </div>
-                            <div data-aos="fade-right" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 cursor-pointer'>
+                            <div data-aos="fade-right" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 dark:border-[#31303D] cursor-pointer'>
                                 <div className='flex gap-4 max-xc:flex-col max-xc:items-center'>
                                     <div className='relative w-[200px] max-xc:flex max-xc:justify-center transition-all duration-300 -translate-y-3 -translate-x-3 group-hover:translate-x-0 group-hover:translate-y-0 max-xc:translate-x-0 max-xc:translate-y-0'>
                                         <img className='w-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/javohiraka.jpg" alt="" />
@@ -93,7 +93,7 @@ export default function Bizhaqimizda({ isloading }) {
                                     </span>
                                 </div>
                             </div>
-                            <div data-aos="fade-left" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 cursor-pointer'>
+                            <div data-aos="fade-left" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 dark:border-[#31303D] cursor-pointer'>
                                 <div className='flex gap-4 max-xc:flex-col max-xc:items-center'>
                                     <div className='relative w-[200px] max-xc:flex max-xc:justify-center transition-all duration-300 -translate-y-3 -translate-x-3 group-hover:translate-x-0 group-hover:translate-y-0 max-xc:translate-x-0 max-xc:translate-y-0'>
                                         <img className='w-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/bekmuhammadaka.jpg" alt="" />
@@ -104,7 +104,7 @@ export default function Bizhaqimizda({ isloading }) {
                                     </span>
                                 </div>
                             </div>
-                            <div data-aos="fade-right" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 cursor-pointer'>
+                            <div data-aos="fade-right" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 dark:border-[#31303D] cursor-pointer'>
                                 <div className='flex gap-4 max-xc:flex-col max-xc:items-center'>
                                     <div className='relative w-[200px] max-xc:flex max-xc:justify-center transition-all duration-300 -translate-y-3 -translate-x-3 group-hover:translate-x-0 group-hover:translate-y-0 max-xc:translate-x-0 max-xc:translate-y-0'>
                                         <img className='w-full h-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/asliddinaka.jpg" alt="" />
@@ -115,7 +115,7 @@ export default function Bizhaqimizda({ isloading }) {
                                     </span>
                                 </div>
                             </div>
-                            <div data-aos="fade-left" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 cursor-pointer'>
+                            <div data-aos="fade-left" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 dark:border-[#31303D] cursor-pointer'>
                                 <div className='flex gap-4 max-xc:flex-col max-xc:items-center'>
                                     <div className='relative w-[200px] max-xc:flex max-xc:justify-center transition-all duration-300 -translate-y-3 -translate-x-3 group-hover:translate-x-0 group-hover:translate-y-0 max-xc:translate-x-0 max-xc:translate-y-0'>
                                         <img className='w-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/hilolaopa.jpg" alt="" />
@@ -126,7 +126,7 @@ export default function Bizhaqimizda({ isloading }) {
                                     </span>
                                 </div>
                             </div>
-                            <div data-aos="fade-right" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 cursor-pointer'>
+                            <div data-aos="fade-right" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 dark:border-[#31303D] cursor-pointer'>
                                 <div className='flex gap-4 max-xc:flex-col max-xc:items-center'>
                                     <div className='relative w-[200px] max-xc:flex max-xc:justify-center transition-all duration-300 -translate-y-3 -translate-x-3 group-hover:translate-x-0 group-hover:translate-y-0 max-xc:translate-x-0 max-xc:translate-y-0'>
                                         <img className='w-full h-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/shamsiddinaka.jpg" alt="" />
@@ -137,7 +137,7 @@ export default function Bizhaqimizda({ isloading }) {
                                     </span>
                                 </div>
                             </div>
-                            <div data-aos="fade-left" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 cursor-pointer'>
+                            <div data-aos="fade-left" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 dark:border-[#31303D] cursor-pointer'>
                                 <div className='flex gap-4 max-xc:flex-col max-xc:items-center'>
                                     <div className='relative w-[200px] max-xc:flex max-xc:justify-center transition-all duration-300 -translate-y-3 -translate-x-3 group-hover:translate-x-0 group-hover:translate-y-0 max-xc:translate-x-0 max-xc:translate-y-0'>
                                         <img className='w-full h-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/shamsiddinaka.jpg" alt="" />
