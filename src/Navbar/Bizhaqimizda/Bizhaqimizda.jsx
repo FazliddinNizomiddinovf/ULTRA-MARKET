@@ -128,7 +128,7 @@ export default function Bizhaqimizda({ isloading }) {
                             </div>
                             <div data-aos="fade-right" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 dark:border-[#31303D] cursor-pointer'>
                                 <div className='flex gap-4 max-xc:flex-col max-xc:items-center'>
-                                    <div className='relative w-[200px] max-xc:flex max-xc:justify-center transition-all duration-300 -translate-y-3 -translate-x-3 group-hover:translate-x-0 group-hover:translate-y-0 max-xc:translate-x-0 max-xc:translate-y-0'>
+                                    <div className='relative h-[235px] max-xc:flex max-xc:justify-center transition-all duration-300 -translate-y-3 -translate-x-3 group-hover:translate-x-0 group-hover:translate-y-0 max-xc:translate-x-0 max-xc:translate-y-0'>
                                         <img className='w-full h-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/shamsiddinaka.jpg" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
@@ -139,8 +139,8 @@ export default function Bizhaqimizda({ isloading }) {
                             </div>
                             <div data-aos="fade-left" className='group max-xc:flex max-xc:items-center max-xc:p-5 max-xc:text-center max-xc:justify-center rounded-lg border border-gray-300 dark:border-[#31303D] cursor-pointer'>
                                 <div className='flex gap-4 max-xc:flex-col max-xc:items-center'>
-                                    <div className='relative w-[200px] max-xc:flex max-xc:justify-center transition-all duration-300 -translate-y-3 -translate-x-3 group-hover:translate-x-0 group-hover:translate-y-0 max-xc:translate-x-0 max-xc:translate-y-0'>
-                                        <img className='w-full h-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/shamsiddinaka.jpg" alt="" />
+                                    <div className='relative h-[235px] w-[200px] max-xc:flex max-xc:justify-center transition-all duration-300 -translate-y-3 -translate-x-3 group-hover:translate-x-0 group-hover:translate-y-0 max-xc:translate-x-0 max-xc:translate-y-0'>
+                                        <img className='w-full h-full grayscale transition-all duration-300 group-hover:grayscale-0 object-cover rounded-lg' src="/fazliddin.png" alt="" />
                                     </div>
                                     <span className='py-10 max-xc:py-5'>
                                         <h1 className='mb-3 text-[20px] font-medium dark:text-white'>{t("fazliddin")}</h1>
