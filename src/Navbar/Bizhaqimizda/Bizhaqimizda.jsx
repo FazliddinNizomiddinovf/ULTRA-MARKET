@@ -48,15 +48,15 @@ export default function Bizhaqimizda({ isloading }) {
                 }
                 {
                     isloading ? (
-                        <div className='grid grid-cols-2 gap-10'>
-                            <Skeleton className='' borderRadius={8} width={'550px'} height={235} />
-                            <Skeleton className='' borderRadius={8} width={'550px'} height={235} />
-                            <Skeleton className='' borderRadius={8} width={'550px'} height={235} />
-                            <Skeleton className='' borderRadius={8} width={'550px'} height={235} />
-                            <Skeleton className='' borderRadius={8} width={'550px'} height={235} />
-                            <Skeleton className='' borderRadius={8} width={'550px'} height={235} />
-                            <Skeleton className='' borderRadius={8} width={'550px'} height={235} />
-                            <Skeleton className='' borderRadius={8} width={'550px'} height={235} />
+                        <div className='grid grid-cols-2 gap-10 max-ms:grid-cols-1 w-full'>
+                            <Skeleton className='w-full h-[235px] max-ms:h-[200px] max-xxs:h-[300px]' borderRadius={8}/>
+                            <Skeleton className='w-full h-[235px] max-ms:h-[200px] max-xxs:h-[300px]' borderRadius={8}/>
+                            <Skeleton className='w-full h-[235px] max-ms:h-[200px] max-xxs:h-[300px]' borderRadius={8}/>
+                            <Skeleton className='w-full h-[235px] max-ms:h-[200px] max-xxs:h-[300px]' borderRadius={8}/>
+                            <Skeleton className='w-full h-[235px] max-ms:h-[200px] max-xxs:h-[300px]' borderRadius={8}/>
+                            <Skeleton className='w-full h-[235px] max-ms:h-[200px] max-xxs:h-[300px]' borderRadius={8}/>
+                            <Skeleton className='w-full h-[235px] max-ms:h-[200px] max-xxs:h-[300px]' borderRadius={8}/>
+                            <Skeleton className='w-full h-[235px] max-ms:h-[200px] max-xxs:h-[300px]' borderRadius={8}/>
                         </div>
                     ) : (
                         <div className='grid grid-cols-2 gap-10 max-ms:grid-cols-1'>

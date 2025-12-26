@@ -60,12 +60,12 @@ export default function Savol({ isloading }) {
                 </div>
             )}
 
-            {/* Savollar */}
             {isloading ? (
-                <div className='grid grid-cols-2 gap-5 items-center'>
+                <div className='grid grid-cols-2 gap-5 items-center max-xxs:grid-cols-1'>
                     {[...Array(10)].map((_, i) => (
-                        <Skeleton key={i} width={570} height={50} borderRadius={8} />
-                    ))}
+                        <div key={i} className="w-full max-w-[570px] max-lx:max-w-full">
+                            <Skeleton height={50} borderRadius={8} />
+                        </div>))}
                 </div>
             ) : (
                 <div className='grid grid-cols-2 gap-5 items-start max-lx:grid-cols-1'>

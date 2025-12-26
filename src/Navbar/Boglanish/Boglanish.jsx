@@ -16,9 +16,9 @@ export default function Boglanish({ isloading }) {
 
     return (
         <div className='py-10 px-10 max-lx:py-20 max-mmd:py-28 max-mmd:px-0 duration-300'>
-            
+
             {isloading ? (
-                <Skeleton className=' !absolute !left-0' borderRadius={0} width={'100%'} height={500} />
+                <Skeleton className=' !absolute !left-0 w-full h-[500px] max-mmd:h-[400px] max-ms:h-[300px]' borderRadius={0} />
             ) : (
                 <div className="w-full flex justify-center gap-3 items-center text-center absolute left-0 h-[500px] max-mmd:h-[400px] max-ms:h-[300px] bg-gradient-to-b from-slate-900 to-slate-600 dark:from-[#051026] dark:to-[#010713] duration-300">
                     <h1 data-aos="zoom-in" className='text-[70px] font-bold text-white max-mmd:text-[40px] max-xxs:text-[30px]'>{t("bizbilan")}</h1>
@@ -29,10 +29,16 @@ export default function Boglanish({ isloading }) {
             <div className='mt-[550px] max-mmd:mt-[330px]'>
 
                 {isloading ? (
-                    <div className=' block text-center justify-center items-center'>
-                        <Skeleton className=' mb-3' borderRadius={8} width={700} height={50} />
-                        <Skeleton className=' mb-2' borderRadius={8} width={900} height={50} />
-                        <Skeleton className='mb-10' borderRadius={8} width={400} height={50} />
+                    <div className="flex flex-col items-center text-center gap-3">
+                        <div className="w-[700px] max-mmd:w-[90%] max-xxs:w-full">
+                            <Skeleton height={40} borderRadius={8} />
+                        </div>
+                        <div className="w-[700px] max-mmd:w-[90%] max-xxs:w-full">
+                            <Skeleton height={40} borderRadius={8} />
+                        </div>
+                        <div className="w-[400px] max-mmd:w-[70%] max-xxs:w-[90%] mb-10">
+                            <Skeleton height={40} borderRadius={8} />
+                        </div>
                     </div>
                 ) : (
                     <div className='text-center'>

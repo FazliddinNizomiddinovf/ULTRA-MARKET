@@ -9,7 +9,7 @@ export default function Map({ isloading }) {
                 isloading ? (
                     <div>
                         <div className='flex justify-center items-center text-center'><Skeleton width={200} height={35} className='mb-5' borderRadius={5} /></div>
-                        <Skeleton width={'100%'} height={600} borderRadius={12} />
+                        <Skeleton width={'100%'} height={500} borderRadius={12} />
                     </div>
                 ) : (
                     <div>

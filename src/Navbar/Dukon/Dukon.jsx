@@ -47,10 +47,10 @@ export default function Dukon({ isloading }) {
             </div>
             {
                 isloading ? (
-                    <div className='grid grid-cols-3 gap-10 mb-10'>
-                        <Skeleton width={'360px'} height={100} borderRadius={8} />
-                        <Skeleton width={'360px'} height={100} borderRadius={8} />
-                        <Skeleton width={'360px'} height={100} borderRadius={8} />
+                    <div className="grid grid-cols-3 gap-10 mb-10 max-lx:grid-cols-2 max-md:grid-cols-1">
+                        <Skeleton className='w-full h-[100px] rounded-lg max-sm:h-[90px]' />
+                        <Skeleton className='w-full h-[100px] rounded-lg max-sm:h-[90px]' />
+                        <Skeleton className='w-full h-[100px] rounded-lg max-sm:h-[90px]' />
                     </div>
                 ) : (
                     <div data-aos="fade-right" className='grid grid-cols-3 gap-10 mb-10 max-lx:grid-cols-2 max-md:grid-cols-1'>
@@ -94,10 +94,10 @@ export default function Dukon({ isloading }) {
             <div className='mb-10' data-aos="fade-right">
                 {
                     isloading ? (
-                        <div className='grid grid-cols-3 gap-10 mb-10'>
-                            <Skeleton width={'360px'} height={100} borderRadius={8} />
-                            <Skeleton width={'360px'} height={100} borderRadius={8} />
-                            <Skeleton width={'360px'} height={100} borderRadius={8} />
+                        <div className="grid grid-cols-3 gap-10 mb-10 max-lg:grid-cols-2 max-md:grid-cols-1">
+                            <Skeleton className="w-full h-[100px] rounded-lg" />
+                            <Skeleton className="w-full h-[100px] rounded-lg max-md:hidden" />
+                            <Skeleton className="w-full h-[100px] rounded-lg max-md:hidden" />
                         </div>
                     ) : (
                         <div>
