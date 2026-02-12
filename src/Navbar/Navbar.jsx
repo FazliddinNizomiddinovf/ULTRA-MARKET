@@ -541,7 +541,7 @@ export default function Navbar({ isloading }) {
                                                 <li className="cursor-pointer mb-[1px] dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/realmi'}>{t("realmi")}</Link></li>
                                                 <li className="cursor-pointer mb-[1px] dark:text-gray-300 dark:hover:text-white dark:transition-all dark:duration-300"><Link to={'/iphone'}>{t("iphone")}</Link></li>
                                             </ul>
-                                        </div>
+                                            </div>
                                         <div className="">
                                             <Link to={'/smart-watchs'}>
                                                 <div className="flex gap-2 items-center mb-1 cursor-pointer">
